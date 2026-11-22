@@ -1,0 +1,15 @@
+{
+  "out": "public/vo/kenapa-stres",
+  "module": "src/KenapaStres/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa sih kita bisa stres? padahal cuma lihat chat dari bos.",
+    "janji": "ternyata itu alarm tubuh. ini tiga hal yang terjadi.",
+    "p1": "pertama, otak bunyiin alarm. masalah dianggap ancaman, kayak ketemu macan.",
+    "p2": "kedua, adrenalin keluar. jantung deg-degan, napas chepat, otot tegang.",
+    "p3": "ketiga, kortisol naik. gula darah naik buat energi, badan siap tempur.",
+    "twist": "eh, stres nggak selalu jahat. stres sebentar bikin fokus. yang bahaya kalau terus-terusan.",
+    "tips": "jadi tarik napas pelan, tidur cukup, gerak badan, dan cerita ke orang yang kamu percaya.",
+    "bantuan": "kalau berminggu-minggu sampai ganggu aktivitas, ngobrol ke psikolog ya.",
+    "komen": "kamu paling sering stres karena kerjaan, atau karena duit? tulis di komen."
+  }
+}

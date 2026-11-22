@@ -9,6 +9,7 @@ import { ThreeCanvas } from "@remotion/three";
 import React, { useLayoutEffect } from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { BRAND_BG, BRAND_HANDLE, BRAND_LOGO, BRAND_YELLOW } from "./BrandClosing";
+import { HAND, Sprite } from "./BrandClosingPixel";
 import { BoneOverride, Character3D } from "./Character3D";
 import { FONT } from "./WordText";
 
@@ -17,7 +18,12 @@ const { fontFamily: PIXEL_FONT } = loadFont("normal", {
   subsets: ["latin"],
 });
 
-export const CHANNEL_TAGLINE = "jangan lupa subscribe, update setiap hari";
+export const CHANNEL_TAGLINE = "biar makin paham hal-hal kecil di sekitar kita";
+/** Dua ajakan di banner: subscribe (YouTube) + follow (TikTok/IG/FB). */
+export const CHANNEL_CTAS = [
+  { icon: "▶", label: "jangan lupa subscribe", bg: "#ff3b3b", fg: "#ffffff" },
+  { icon: "+", label: "jangan lupa follow", bg: "#ffffff", fg: BRAND_BG },
+] as const;
 
 const BG =
   "radial-gradient(ellipse at 50% 50%, #2b3c8a 0%, rgba(20,28,70,0) 55%), linear-gradient(180deg, #0a0f2c 0%, #121a46 55%, #090d26 100%)";
@@ -72,7 +78,177 @@ const PixelStar: React.FC<{ x: number; y: number; s: number; c?: string }> = ({
 // area aman YouTube (terlihat di semua perangkat)
 const SAFE = { x: (2560 - 1546) / 2, y: (1440 - 423) / 2, w: 1546, h: 423 };
 
-export const ChannelBanner: React.FC<{ showGuides?: boolean }> = ({ showGuides = false }) => (
+export type BannerVariant = "buttons" | "bubble" | "cursor" | "clean";
+
+/** Butiran halus (grain) supaya warna flat tidak terasa digital/AI. */
+const Grain: React.FC<{ opacity?: number; blend?: React.CSSProperties["mixBlendMode"] }> = ({
+  opacity = 0.18,
+  blend = "multiply",
+}) => (
+  <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, opacity, mixBlendMode: blend }}>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={7} stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain)" />
+  </svg>
+);
+
+/** Banner editorial: kuning flat + grain, wordmark besar, si biru mengintip dari bawah, ajakan sebagai teks biasa. */
+const CleanBanner: React.FC<{ showGuides: boolean }> = ({ showGuides }) => (
+    <AbsoluteFill style={{ background: BG, overflow: "hidden" }}>
+      <Grain opacity={0.12} blend="overlay" />
+      {/* si biru mengintip dari tepi bawah area aman */}
+      <div style={{ position: "absolute", left: SAFE.x + SAFE.w - 470, top: SAFE.y + 24 }}>
+        <ThreeCanvas width={560} height={960} camera={{ fov: 27.6 }}>
+          <Cam pos={[-0.2, 1.4, 3.4]} look={[0, 1.22, 0]} />
+          <Lights />
+          <Character3D
+            t={0.6}
+            clips={[{ clip: "Idle_Loop", at: 0 }]}
+            bones={{ Head: [0.02, -0.12, 0.1] }}
+            face={{ eyeOpen: 1, smile: 0.8, sleepy: 0 }}
+            rotationY={-0.25}
+          />
+        </ThreeCanvas>
+      </div>
+
+      <div style={{ position: "absolute", left: SAFE.x + 30, top: SAFE.y + 52, fontFamily: FONT }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <Img src={staticFile(BRAND_LOGO)} style={{ width: 132, height: 132 }} />
+          <div
+            style={{
+              fontSize: 150,
+              fontWeight: 800,
+              letterSpacing: -8,
+              lineHeight: 1,
+              color: BRAND_YELLOW,
+            }}
+          >
+            day.one.eight
+          </div>
+        </div>
+        <div style={{ marginTop: 22, fontSize: 46, fontWeight: 600, color: "#ffffff", letterSpacing: -0.5 }}>
+          {CHANNEL_TAGLINE}
+        </div>
+        <div
+          style={{
+            marginTop: 26,
+            display: "flex",
+            alignItems: "center",
+            gap: 24,
+            fontSize: 34,
+            color: "rgba(255,255,255,0.75)",
+          }}
+        >
+          <span>
+            <b style={{ color: "#fff" }}>subscribe</b> di youtube
+          </span>
+          <span style={{ width: 2, height: 32, background: "#fff", opacity: 0.35 }} />
+          <span>
+            <b style={{ color: "#fff" }}>follow</b> di tiktok, instagram, facebook
+          </span>
+        </div>
+      </div>
+
+      {showGuides ? (
+        <div
+          style={{
+            position: "absolute",
+            left: SAFE.x,
+            top: SAFE.y,
+            width: SAFE.w,
+            height: SAFE.h,
+            outline: "4px dashed #ff3b6b",
+          }}
+        />
+      ) : null}
+    </AbsoluteFill>
+);
+
+/** Balon ucapan si biru, ekornya menunjuk ke wajah (kiri-atas). */
+const SpeechBubble: React.FC = () => {
+  const chip = (bg: string, fg: string): React.CSSProperties => ({
+    background: bg,
+    color: fg,
+    padding: "2px 14px",
+    borderRadius: 10,
+    margin: "0 6px",
+  });
+  return (
+    <div style={{ position: "relative", marginTop: 18 }}>
+      <svg
+        width={70}
+        height={60}
+        style={{ position: "absolute", left: -52, top: 4 }}
+      >
+        <path d="M70 14 L0 0 L70 46 Z" fill="#ffffff" />
+      </svg>
+      <div
+        style={{
+          background: "#ffffff",
+          color: BRAND_BG,
+          borderRadius: 28,
+          padding: "12px 28px",
+          fontFamily: FONT,
+          fontWeight: 800,
+          fontSize: 40,
+          boxShadow: "0 8px 0 rgba(0,0,0,0.35)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        jangan lupa<span style={chip("#ff3b3b", "#fff")}>▶ subscribe</span>&amp;
+        <span style={chip(BRAND_YELLOW, BRAND_BG)}>+ follow</span>ya!
+      </div>
+    </div>
+  );
+};
+
+const CtaButtons: React.FC<{ cursor?: boolean }> = ({ cursor = false }) => (
+  <div style={{ position: "relative", marginTop: 22, display: "flex", gap: 18 }}>
+    {CHANNEL_CTAS.map((c) => (
+      <div
+        key={c.label}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+          padding: "10px 24px",
+          borderRadius: 14,
+          background: c.bg,
+          color: c.fg,
+          fontFamily: FONT,
+          fontWeight: 800,
+          fontSize: 36,
+          boxShadow: "0 6px 0 rgba(0,0,0,0.35)",
+        }}
+      >
+        <span style={{ fontSize: c.icon === "+" ? 44 : 30, lineHeight: 1 }}>{c.icon}</span>
+        {c.label}
+      </div>
+    ))}
+    {cursor ? (
+      <>
+        {/* kursor tangan pixel (sama dengan closing video) sedang menekan subscribe */}
+        <div style={{ position: "absolute", left: 420, top: 44 }}>
+          <Sprite map={HAND} px={6} colors={{ "#": "#111111", W: "#ffffff" }} />
+        </div>
+        {/* kilau pixel di tombol subscribe */}
+        <PixelStar x={-26} y={-24} s={8} c={BRAND_YELLOW} />
+        <PixelStar x={470} y={-30} s={6} c="#fff6c2" />
+        <PixelStar x={500} y={40} s={5} c={BRAND_YELLOW} />
+      </>
+    ) : null}
+  </div>
+);
+
+export const ChannelBanner: React.FC<{ showGuides?: boolean; variant?: BannerVariant }> = ({
+  showGuides = false,
+  variant = "clean",
+}) =>
+  variant === "clean" ? (
+    <CleanBanner showGuides={showGuides} />
+  ) : (
   <AbsoluteFill style={{ background: BG }}>
     {/* dekorasi di luar area aman: hanya terlihat di TV/desktop */}
     {[
@@ -153,7 +329,7 @@ export const ChannelBanner: React.FC<{ showGuides?: boolean }> = ({ showGuides =
       </div>
       <div
         style={{
-          marginTop: 22,
+          marginTop: 16,
           fontFamily: FONT,
           fontWeight: 600,
           fontSize: 50,
@@ -163,9 +339,10 @@ export const ChannelBanner: React.FC<{ showGuides?: boolean }> = ({ showGuides =
       >
         {CHANNEL_TAGLINE}
       </div>
+      {variant === "bubble" ? <SpeechBubble /> : <CtaButtons cursor={variant === "cursor"} />}
       <div
         style={{
-          marginTop: 26,
+          marginTop: 22,
           padding: "10px 26px",
           borderRadius: 999,
           background: BRAND_YELLOW,

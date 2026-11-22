@@ -18,6 +18,10 @@ import { HpGelap } from "./HpGelap";
 import { FPS as HG_FPS, TOTAL_SECONDS as HG_TOTAL } from "./HpGelap/script";
 import { UpilAsin } from "./UpilAsin";
 import { FPS as UA_FPS, TOTAL_SECONDS as UA_TOTAL } from "./UpilAsin/script";
+import { KenapaStres } from "./KenapaStres";
+import { Kesemutan } from "./Kesemutan";
+import { FPS as KSM_FPS, TOTAL_SECONDS as KSM_TOTAL } from "./Kesemutan/script";
+import { FPS as KS_FPS, TOTAL_SECONDS as KS_TOTAL } from "./KenapaStres/script";
 import { LaparMarah } from "./LaparMarah";
 import { FPS as LM_FPS, TOTAL_SECONDS as LM_TOTAL } from "./LaparMarah/script";
 import { FPS as NM_FPS, TOTAL_SECONDS as NM_TOTAL } from "./NiupMakanan/script";
@@ -134,6 +138,22 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Composition
+        id="KenapaStres"
+        component={KenapaStres}
+        durationInFrames={Math.round(KS_TOTAL * KS_FPS)}
+        fps={KS_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Kesemutan"
+        component={Kesemutan}
+        durationInFrames={Math.round(KSM_TOTAL * KSM_FPS)}
+        fps={KSM_FPS}
+        width={1080}
+        height={1920}
+      />
       <Folder name="Brand">
         <Composition
           id="BrandClosing"
@@ -166,7 +186,7 @@ export const RemotionRoot: React.FC = () => {
         />
       </Folder>
       <Folder name="YouTube">
-        <Still id="ChannelBanner" component={ChannelBanner} width={2560} height={1440} defaultProps={{ showGuides: false }} />
+        <Still id="ChannelBanner" component={ChannelBanner} width={2560} height={1440} defaultProps={{ showGuides: false, variant: "clean" as const }} />
         <Still id="ProfilePicture" component={ProfilePicture} width={800} height={800} />
         <Still id="ChannelWatermark" component={ChannelWatermark} width={150} height={150} />
       </Folder>

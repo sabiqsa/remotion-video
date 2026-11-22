@@ -55,7 +55,7 @@ const pixelBox = (bg: string, shadow: string | null, depth = P) => ({
 
 /* ------------------------------ sprites ------------------------------ */
 
-const HAND = [
+export const HAND = [
   "....##......",
   "...#WW#.....",
   "...#WW#.....",
@@ -74,7 +74,7 @@ const HAND = [
 
 const CHECK = ["......##", ".....##.", "##..##..", ".####...", "..##...."];
 
-const Sprite: React.FC<{ map: string[]; px: number; colors: Record<string, string> }> = ({
+export const Sprite: React.FC<{ map: string[]; px: number; colors: Record<string, string> }> = ({
   map,
   px,
   colors,

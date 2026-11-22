@@ -1,0 +1,15 @@
+{
+  "out": "public/vo/kesemutan",
+  "module": "src/Kesemutan/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa kaki bisa kesemutan? padahal cuma duduk sila sebentar.",
+    "janji": "tenang, bukan semut beneran. ini tiga sebabnya.",
+    "p1": "pertama, saraf ketekan, misalnya karena duduk sila.",
+    "p2": "kedua, darah ke saraf terhambat, sinyalnya macet.",
+    "p3": "ketiga, pas dilepas, saraf kirim sinyal berantakan. itu rasa tusuk-tusuk.",
+    "twist": "eh, ini normal, dan hilang sendiri dalam beberapa menit.",
+    "tips": "jadi ganti posisi tiap sebentar, dan gerakin kaki pelan-pelan.",
+    "dokter": "tapi kalau sering sampai lemas atau mati rasa, cek ke dokter ya.",
+    "komen": "kamu paling sering kesemutan di kaki, atau di tangan? tulis di komen."
+  }
+}

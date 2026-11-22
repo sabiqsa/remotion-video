@@ -26,7 +26,7 @@ Panduan membuat video Remotion yang konsisten dengan brand @day.one.eight dan ti
    ```bash
    npx remotion render <Id> out/<NN>-<nama>/<nama>.mp4 --codec=h264 --crf=18 --audio-bitrate=320k
    ```
-   **Folder hasil berurut per konten:** `out/<NN>-<nama>/` dengan `NN` = nomor urut 2 digit (lanjutan folder bernomor tertinggi di `out/`, mis. `04-…`). Isinya `<nama>.mp4`, `caption.txt` (baris 1 `NN – <nama>.mp4 (m:ss)`, lalu judul/caption/sumber/tag/komentar pin TikTok + blok YouTube Shorts), dan opsional `cover.png`. Aset non-konten (`karakter/`, `youtube/`, `voice-*`) tetap di akar `out/`.
+   **Folder hasil berurut per konten:** `out/<NN>-<nama>/` dengan `NN` = nomor urut 2 digit (lanjutan folder bernomor tertinggi di `out/`, mis. `04-…`). Isinya `<nama>.mp4`, `caption.txt` (baris 1 `NN – <nama>.mp4 (m:ss)`, lalu **satu versi untuk semua platform**: Judul, Caption, Sumber (daftar tautan), `Tag TikTok / Reels / FB:`, `Tag YouTube Shorts:` (tambah `#shorts`), Komentar pin — jangan dipisah per platform, yang beda hanya baris tag), dan opsional `cover.png`. Aset non-konten (`karakter/`, `youtube/`, `voice-*`) tetap di akar `out/`.
    **Cover wajib** di setiap video (`out/<NN>-<nama>/cover.png`, 1080×1920) = **frame asli dari video**, bukan desain terpisah, supaya cover pasti sesuai isi konten. Rancang hook agar judulnya **sama dengan judul upload** (mis. "habis ngopi kok *ngantuk?*") dan ada momen aksi yang menggambarkannya; cover diambil di detik saat judul sudah tampil penuh + aksi paling jelas (mis. kepala jatuh, si angin dicoret "bukan aku!"). Catat detiknya sebagai `export const COVER_AT` (+ perintah still di komentarnya) di `script.ts`. Judul & wajah karakter wajib di **tengah 1080×1440** (grid profil TikTok memotong cover jadi 3:4; rak Shorts juga memotong tengah) — cek dengan `sips -c 1440 1080`. Masukkan momen cover ke rencana review. Perintah (frame = detik × 60; jangan pakai komposisi 1-frame + `<Freeze>` — Sequence di dalamnya terpotong durasi 1 frame sehingga teks hilang):
    ```bash
    npx remotion still <Id> out/<NN>-<nama>/cover.png --frame=<COVER_AT×60> --image-format=png
@@ -182,9 +182,23 @@ Kredit sumber ditampilkan sebagai **watermark kecil yang diam sepanjang konten**
 
 - Posisi default `top: 262` (tepat di bawah penanda n/5), 26px, putih 45%, rata tengah. Teks konten mulai di `top: 320`.
 - Hilang saat closing.
-- **Di layar maksimal 2 sumber utama** (mis. `alodokter.com · halodoc.com`); daftar lengkap ditaruh di **deskripsi**. Buat `src/<NamaVideo>/caption.md` dengan dua versi: **TikTok/Reels** (tautan tak bisa diklik → 2–3 nama situs, ringkasan poin, disclaimer "info umum, bukan pengganti saran dokter", ajakan follow @day.one.eight, hashtag) dan **YouTube** (daftar tautan artikel yang benar-benar dipakai). Jangan mengarang judul artikel — pakai judul/slug dari halaman yang dibuka.
+- **Di layar maksimal 2 sumber utama** (mis. `alodokter.com · halodoc.com`); daftar lengkap ditaruh di **deskripsi**. Buat `src/<NamaVideo>/caption.md` (isi sama dengan `caption.txt`) berisi **satu caption** untuk semua platform: ringkasan poin, disclaimer "info umum, bukan pengganti saran dokter", ajakan komen + follow @day.one.eight, lalu daftar tautan artikel yang benar-benar dipakai; hanya hashtag yang dibedakan (TikTok/Reels/FB vs YouTube Shorts). Jangan mengarang judul artikel — pakai judul/slug dari halaman yang dibuka.
 - Untuk topik kesehatan/keuangan/hukum, tandai klaim yang belum pasti di scene-nya.
 - `SourceCard` (kartu terpisah) masih tersedia di `assets/` bila user memintanya.
+
+## Produk affiliate (wajib tiap video)
+
+Setiap video disertai rekomendasi produk untuk affiliate (TikTok Shop keranjang kuning, Shopee Affiliate, link bio/deskripsi YouTube). Tambahkan bagian video baru di **akhir `out/affiliate-produk.txt`** (satu file untuk semua video, format sama: `NN – judul`, "Nyambung ke:", produk bernomor dengan ★ untuk pilihan utama, "Cari:", alasan, judul keranjang, kalimat, catatan). Masukkan juga ke rencana review.
+
+- **3–5 produk yang benar-benar relate** dengan isi video, urut dari paling nyambung: produk yang jadi solusi/tips di video ("tidur cukup" → penutup mata tidur), lalu prop yang tampil di scene (laptop → stand laptop). Tulis alasan relate + scene/detik-nya.
+- Per produk: **kategori generik** (bukan merek), **kata kunci pencarian** siap salin untuk TikTok Shop/Shopee, dan **kriteria pilih** (rating ≥ 4.8, terjual ribuan, toko Mall/Star; izin **BPOM** untuk makanan, minuman, kosmetik, suplemen; SNI untuk elektronik bila ada).
+- **Jangan mengarang** merek, harga, komisi, atau link — user memilih produk sendiri di dashboard affiliate.
+- **Etika & aturan platform**: tanpa klaim menyembuhkan/mengobati ("bantu suasana rileks", bukan "obat stres"); untuk topik kesehatan jangan rekomendasikan obat (tetes mata, semprot hidung), suplemen/teh berklaim, produk investasi/pinjaman — pilih produk gaya hidup; alat rumah tangga umum (termometer) dan minyak gosok ber-BPOM boleh tanpa klaim. Topik sensitif (kesehatan mental, anak, keuangan) cukup 2–3 produk yang aman. Bila tidak ada produk yang wajar, tulis "tidak disarankan pasang produk" — jangan dipaksakan.
+- **Copy jualan halus**, bukan hard-sell, dan **narasi/visual video tidak diubah** kecuali user minta:
+  - judul produk keranjang kuning (≤ 30 karakter, nyambung ke video),
+  - 1 kalimat untuk komentar/caption TikTok ("yang mau tidur lebih nyenyak, aku taruh di keranjang kuning ya"),
+  - baris deskripsi YouTube dengan pengungkapan: "link affiliate — aku dapat komisi kecil tanpa biaya tambahan buat kamu".
+- Komentar pin tetap ajakan komen (interaksi); baris produk jadi komentar kedua atau di caption.
 
 ## Watermark anti re-upload (wajib, standar sejak video 06)
 
@@ -295,7 +309,7 @@ Komponen di `src/brand/ChannelArt.tsx`, folder Studio **YouTube**. Export dengan
 | `ProfilePicture` | 800×800 | Wajah si biru tersenyum di tengah — aman untuk crop lingkaran. |
 | `ChannelWatermark` | 150×150 PNG transparan | Logo bulan, untuk YouTube Studio → Branding. |
 
-Tagline default: `CHANNEL_TAGLINE` = "jangan lupa subscribe, update setiap hari". Kepala si biru (kerangka skala 1) ada di y≈1.6 — pakai itu untuk membidik kamera close-up.
+Tagline default: `CHANNEL_TAGLINE` = "biar makin paham hal-hal kecil di sekitar kita". Banner utama = `variant: "clean"` (bg biru awal + grain, logo + wordmark kuning, si biru mengintip kanan, ajakan subscribe/follow sebagai teks biasa — hindari tombol palsu, kilau, emoji). Kepala si biru (kerangka skala 1) ada di y≈1.6 — pakai itu untuk membidik kamera close-up.
 
 ## 3D (opsional)
 
