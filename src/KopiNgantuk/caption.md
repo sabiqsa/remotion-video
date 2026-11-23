@@ -2,7 +2,7 @@
 
 03 – kopi-ngantuk.mp4
 Judul: Kenapa Habis Ngopi Malah Ngantuk? ☕😴
-Caption: review jujur americano: rating melek 1/5 ☕😴
+Deskripsi: Udah ngopi, kok malah tambah ngantuk? ☕😴 Si biru bahas singkat kenapa kafein kadang gak mempan dan kenapa rasa kantuknya bisa balik lebih berat. Info umum, bukan pengganti saran dokter. Kamu tim kopi pagi atau tim kopi sore? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
 
 kenapa habis ngopi malah ngantuk? ternyata bukan salah kopinya doang. 5 alasannya:
 1. adenosin numpuk — kafein cuma nahan sinyal ngantuk, pas efeknya habis ngantuknya datang borongan

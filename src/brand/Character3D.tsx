@@ -110,6 +110,17 @@ export type Character3DProps = {
   position?: [number, number, number];
   rotationY?: number;
   scale?: number;
+  /**
+   * Dipanggil setelah pose frame ini dihitung (sebelum digambar) dengan posisi dunia kedua mata
+   * (kiri layar dulu) dan arah hadap kepala. Dipakai untuk menempelkan efek 3D (mis. air mata) tepat
+   * di mata — atur objek secara imperatif di callback ini.
+   */
+  onPosed?: (info: {
+    eyes: THREE.Vector3[];
+    headForward: THREE.Vector3;
+    /** posisi dunia tangan (tulang hand_r = tangan kanan karakter = kiri layar, hand_l = kanan layar) */
+    hands: { r: THREE.Vector3 | null; l: THREE.Vector3 | null };
+  }) => void;
 };
 
 const clipTime = (seg: ClipSegment, t: number, duration: number) => {
@@ -133,6 +144,7 @@ export const Character3D: React.FC<Character3DProps> = ({
   tint,
   position = [0, 0, 0],
   rotationY = 0,
+  onPosed,
   scale = 1,
 }) => {
   const model: CharacterModel = look === "cartoon" ? "mannequin" : modelProp;
@@ -245,6 +257,12 @@ export const Character3D: React.FC<Character3DProps> = ({
     }
     if (rig.cartoon) applyFace(rig.cartoon, face);
     rig.root.updateMatrixWorld(true);
+    if (onPosed && rig.cartoon) {
+      const eyes = rig.cartoon.eyes.map((e) => e.getWorldPosition(new THREE.Vector3()));
+      const q = rig.cartoon.eyes[0].getWorldQuaternion(new THREE.Quaternion());
+      const hand = (name: string) => rig.boneMap.get(name)?.getWorldPosition(new THREE.Vector3()) ?? null;
+      onPosed({ eyes, headForward: new THREE.Vector3(0, 0, 1).applyQuaternion(q), hands: { r: hand("hand_r"), l: hand("hand_l") } });
+    }
     // ThreeCanvas hanya menggambar saat frame berganti; model dimuat async,
     // jadi gambar ulang di sini lalu lepaskan delayRender.
     advance(performance.now());
@@ -252,7 +270,7 @@ export const Character3D: React.FC<Character3DProps> = ({
       released.current = true;
       continueRender(handle);
     }
-  }, [rig, t, clips, bones, face, advance, handle]);
+  }, [rig, t, clips, bones, face, advance, handle, onPosed]);
 
   if (!rig) return null;
   return (

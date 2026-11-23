@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/kentut-bau",
+  "module": "src/KentutBau/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa kentut bisa bau banget?",
+    "p1": "pertama, hampir semua gas kentut sebenarnya gak bau.",
+    "p2": "kedua, baunya dari sedikit gas belerang buatan bakteri usus, mirip telur busuk.",
+    "p3": "ketiga, makin bau habis makan telur, daging, brokoli, atau bawang.",
+    "tips": "kentut sampai dua puluh kali sehari itu normal. tapi kalau bau banget dan perut sakit, cek dokter.",
+    "komen": "kamu tim ngaku, atau tim nuduh orang lain? tulis di komen."
+  }
+}

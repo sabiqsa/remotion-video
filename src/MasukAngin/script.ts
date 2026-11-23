@@ -172,5 +172,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook yang dipakai sebagai cover (judul tampil penuh + aksi karakter):
- *  npx remotion still MasukAngin out/02-masuk-angin/cover.png --frame=150 --image-format=png */
+ *  npx remotion still MasukAngin out/Nov-Week-3-2026/02-masuk-angin/cover.png --frame=150 --image-format=png */
 export const COVER_AT = 2.5;

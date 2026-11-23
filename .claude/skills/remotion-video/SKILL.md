@@ -24,12 +24,12 @@ Panduan membuat video Remotion yang konsisten dengan brand @day.one.eight dan ti
 5. **Verifikasi tanpa merender video**: `npx tsc --noEmit`, `npx eslint src/<NamaVideo>`, grep anti-floating (di bawah), lalu cek visual lewat Remotion Studio atau still (`npx remotion still <Id> out.jpg --frame=N --scale=0.3`) di setiap scene + closing. Periksa terutama: teks tidak meluber/terpotong, blok highlight tidak terbelah dua baris, elemen tidak menabrak teks. Jangan jalankan `npx remotion render`.
 6. **Serah terima**: sebutkan file yang dibuat, ID komposisi, durasi, apa yang belum dicek (mis. suara belum didengar), dan perintah render siap salin:
    ```bash
-   npx remotion render <Id> out/<NN>-<nama>/<nama>.mp4 --codec=h264 --crf=18 --audio-bitrate=320k
+   npx remotion render <Id> "out/<Bln>-Week-<w>-<tahun>/<n>-<Judul>.mp4" --codec=h264 --crf=18 --audio-bitrate=320k
    ```
-   **Folder hasil berurut per konten:** `out/<NN>-<nama>/` dengan `NN` = nomor urut 2 digit (lanjutan folder bernomor tertinggi di `out/`, mis. `04-…`). Isinya `<nama>.mp4`, `caption.txt` (baris 1 `NN – <nama>.mp4 (m:ss)`, lalu **satu versi untuk semua platform**: Judul, Caption, Sumber (daftar tautan), `Tag TikTok / Reels / FB:`, `Tag YouTube Shorts:` (tambah `#shorts`), Komentar pin — jangan dipisah per platform, yang beda hanya baris tag), dan opsional `cover.png`. Aset non-konten (`karakter/`, `youtube/`, `voice-*`) tetap di akar `out/`.
-   **Cover wajib** di setiap video (`out/<NN>-<nama>/cover.png`, 1080×1920) = **frame asli dari video**, bukan desain terpisah, supaya cover pasti sesuai isi konten. Rancang hook agar judulnya **sama dengan judul upload** (mis. "habis ngopi kok *ngantuk?*") dan ada momen aksi yang menggambarkannya; cover diambil di detik saat judul sudah tampil penuh + aksi paling jelas (mis. kepala jatuh, si angin dicoret "bukan aku!"). Catat detiknya sebagai `export const COVER_AT` (+ perintah still di komentarnya) di `script.ts`. Judul & wajah karakter wajib di **tengah 1080×1440** (grid profil TikTok memotong cover jadi 3:4; rak Shorts juga memotong tengah) — cek dengan `sips -c 1440 1080`. Masukkan momen cover ke rencana review. Perintah (frame = detik × 60; jangan pakai komposisi 1-frame + `<Freeze>` — Sequence di dalamnya terpotong durasi 1 frame sehingga teks hilang):
+   **Folder hasil per minggu upload** (sejak 24 Nov 2026): `out/<Bln>-Week-<w>-<tahun>/` (mis. `out/Nov-Week-4-2026/` untuk 24–30 Nov), berisi `<n>-<Judul upload>.mp4` + `<n>-<Judul upload>-cover.png` dengan **n = nomor urut mulai 1 tiap minggu** sesuai jadwal, lalu judul upload lengkap tanpa emoji/tanda tanya (mis. `1-Kenapa Jari Keriput di Air.mp4`; YouTube memakai nama file sebagai judul awal). Jadwal 11:30 & 19:00 WIB ada di caption, bukan di nama file. Selalu kutip path di perintah render/still karena ada spasi dan **satu `caption.txt` gabungan** untuk seminggu: blok per slot berurut jadwal (`Sel 24 Nov · 11:30 WIB — <n>-<Judul>.mp4 (m:ss)`, lalu Judul, Deskripsi, Sumber, Tag TikTok / Reels / FB, Tag YouTube Shorts, Komentar pin). `src/<NamaVideo>/caption.md` tetap dibuat per video. Video 01–14 lama ada di `out/Nov-Week-3-2026/<NN>-<nama>/`. **Nama folder `out/` sama dengan folder Studio. Di `src/Root.tsx` komposisi juga dikelompokkan per minggu** dengan `<Folder name="<Bln>-Week-<w>-<tahun>">` (mis. `Nov-Week-4-2026`; nama folder Remotion hanya huruf, angka, tanda hubung) — video baru masuk ke folder minggu uploadnya; video 01–14 ada di `Nov-Week-3-2026`. Aset non-konten (`karakter/`, `youtube/`, `voice-*`, `affiliate-produk.txt`) tetap di akar `out/`.
+   **Cover wajib** di setiap video (`out/<Bln>-Week-…/<n>-<Judul>-cover.png`, 1080×1920) = **frame asli dari video**, bukan desain terpisah, supaya cover pasti sesuai isi konten. Rancang hook agar judulnya **sama dengan judul upload** (mis. "habis ngopi kok *ngantuk?*") dan ada momen aksi yang menggambarkannya; cover diambil di detik saat judul sudah tampil penuh + aksi paling jelas (mis. kepala jatuh, si angin dicoret "bukan aku!"). Catat detiknya sebagai `export const COVER_AT` (+ perintah still di komentarnya) di `script.ts`. Judul & wajah karakter wajib di **tengah 1080×1440** (grid profil TikTok memotong cover jadi 3:4; rak Shorts juga memotong tengah) — cek dengan `sips -c 1440 1080`. Masukkan momen cover ke rencana review. Perintah (frame = detik × 60; jangan pakai komposisi 1-frame + `<Freeze>` — Sequence di dalamnya terpotong durasi 1 frame sehingga teks hilang):
    ```bash
-   npx remotion still <Id> out/<NN>-<nama>/cover.png --frame=<COVER_AT×60> --image-format=png
+   npx remotion still <Id> "out/<Bln>-Week-<w>-<tahun>/<n>-<Judul>-cover.png" --frame=<COVER_AT×60> --image-format=png
    ```
    **Cek judul upload sebelum cover dikunci** (skill `yt-package`, profil suara di `.claude/youtube/voice.md`). Tulis beberapa calon judul + teks hook layar, lalu lint sebagai pasangan:
    ```bash
@@ -45,7 +45,7 @@ Panduan membuat video Remotion yang konsisten dengan brand @day.one.eight dan ti
 | FPS | **60** |
 | Codec saran | H.264, CRF 18 |
 | Safe zone | atas 150px, bawah 380px, kanan 140px, kiri 80px (UI TikTok/Reels menutupi area ini) |
-| Durasi | **maksimal 50 detik** total (termasuk closing 4 dtk → konten ≤46 dtk; sasaran 46–50 dtk) — preferensi channel, menggantikan aturan lama 50–59 dtk. Narasi Voicebox ±13 karakter/dtk + jeda ±0.65 dtk per scene; bila lewat, pangkas naskah (jangan percepat tempo). Isi dengan poin + komedi, bukan jeda kosong |
+| Durasi | **konten maksimal 30 detik + closing 4 dtk** (total ≤34 dtk; sasaran konten 27–30 dtk) — preferensi channel sejak 23 Nov 2026, menggantikan batas 50 dtk. Narasi Voicebox ±13 karakter/dtk + jeda ±0.3 dtk per scene; bila lewat, pangkas naskah/scene (jangan percepat tempo). Isi dengan poin + komedi, bukan jeda kosong |
 | Audio | **−14 LUFS** terintegrasi, true peak **≤ −1.5 dBTP**, AAC 320 kbps (`--audio-bitrate=320k`). Lebih pelan dari itu → TikTok menaikkan volume & menekan puncak → kresek. |
 
 Tulis semua waktu dalam **detik** dan konversi dengan `sec(detik, fps)`. Angka frame mentah yang ditulis untuk 30fps akan jadi dua kali lebih cepat di 60fps.
@@ -56,14 +56,14 @@ Penonton memutuskan lanjut atau tidak di 3 detik pertama, jadi jangan buka denga
 
 | Bagian | Durasi | Isi |
 |---|---|---|
-| Hook | 0–3 dtk | Pertanyaan/klaim yang relate ("habis makan langsung *ngantuk?*") + aksi visual tegas (mis. kepala jatuh + getar kamera sekali), lalu satu baris pembalik kecil ("bukan karena kamu malas kok") |
-| Janji isi | ~2 dtk | "ada *5 alasan*" — penanda poin mulai muncul |
-| Poin | 4–4.5 dtk per poin | Penanda "n/5" di atas, judul poin + 1 kalimat isi, opsional `tip:` atau catatan kejujuran ("(teori ini masih diteliti)") |
-| Daftar cepat (opsional) | ~0.7 dtk per item | Item berganti cepat dengan tag alasan singkat |
-| Penutup isi | ~3 dtk | Kesimpulan + ajakan aman ("tapi kalau sering & berat, *cek ke dokter*") |
+| Hook | 0–3 dtk | Pertanyaan/klaim yang relate ("habis makan langsung *ngantuk?*") = judul upload + aksi visual tegas (mis. kepala jatuh + getar kamera sekali). Satu caption saja |
+| Janji isi | ≤1.5 dtk (boleh digabung ke hook) | "ini *3 sebabnya*" — penanda poin mulai muncul |
+| Poin | **maks 3 poin**, ±4 dtk per poin | Penanda "n/3" di atas, judul poin + 1 kalimat pendek isi |
+| Penutup isi | ~3 dtk | Tips/kesimpulan + ajakan aman ("kalau sering, *cek ke dokter*"), digabung dalam satu scene |
+| Ajakan komen | ~3 dtk | "kamu tim X atau tim Y?" (opsional bila waktu habis — pindahkan ke komentar pin) |
 | Closing | 4 dtk | `BrandClosingPixel` |
 
-Ganti sesuatu di layar tiap 3–5 detik (poin baru, pose kamera baru, prop baru) supaya perhatian ter-reset.
+Anggaran konten 30 dtk: hook 3 + janji 1.5 + 3 poin × 4.5 + penutup 3.5 + komen 3.5 + jeda ≈ 30, lalu closing 4 (total ≤34). Twist/daftar cepat hanya bila masih muat. Ganti sesuatu di layar tiap 3–5 detik (poin baru, pose kamera baru, prop baru) supaya perhatian ter-reset.
 
 ## Gaya teks: caption viral
 
@@ -107,12 +107,14 @@ Konten edukasi lebih ditonton sampai habis & dikomentari bila ada momen interakt
 
 ## Gerak anti-generik
 
-Yang membuat motion graphic terasa "template" adalah gerak yang tidak punya alasan: benda melayang naik-turun, berputar terus, kamera mengorbit tanpa henti. Gerak yang bagus **bercerita pada ketukan**: sesuatu terjadi, mendarat, lalu diam supaya penonton sempat membaca.
+> **Aturan utama (permintaan user, 23 Nov 2026):** setiap video wajib **3D interaktif dan tidak kaku**. Si biru berakting di set 3D sepanjang video, kamera dan panel ikut hidup, dan selalu ada aksi baru tiap ±0.5–1 dtk. Detailnya ada di bagian **Kepadatan gerak** di bawah; acuannya `src/KentutBau/`. Prinsip anti-generik di bawah tetap berlaku: geraknya padat tapi selalu ada alasannya, bukan melayang.
+
+Yang membuat motion graphic terasa "template" adalah gerak yang tidak punya alasan: benda melayang naik-turun, berputar terus, kamera mengorbit tanpa henti. Gerak yang bagus **bercerita pada ketukan**: sesuatu terjadi, mendarat, lalu aksi berikutnya menyusul.
 
 Prinsip:
-- **Masuk → diam → keluar.** Setiap elemen punya momen masuk yang jelas, lalu benar-benar diam sampai keluar/scene berganti. Gunakan `prog()`/`envelope()` dari `motion.ts`, atau helper `keyed()` (nilai berpindah antar target pada detik tertentu) seperti di `src/KenapaNgantuk/Scene3D.tsx`.
+- **Masuk → aksi → keluar.** Setiap elemen punya momen masuk yang jelas dan tidak melayang tanpa alasan. Selama tampil, ia boleh (dan sebaiknya) bereaksi pada ketukan berikutnya: goyang teredam, isi bergerak, ditekan, berubah. Jangan dibiarkan membeku lebih dari ±1 dtk. Gunakan `prog()`/`envelope()` dari `motion.ts`, atau helper `keyed()` (nilai berpindah antar target pada detik tertentu) seperti di `src/KenapaNgantuk/Scene3D.tsx`.
 - **Tidak ada idle loop berbasis waktu.** Hindari `Math.sin(frame / x)` / `Math.cos(frame ...)` dan rotasi `frame * k` terus-menerus. Kalau objek perlu "hidup", beri aksi diskret: punch, satu kali goyang lalu berhenti, ganti pose, jatuh lalu memantul sekali.
-- **Kamera bergerak karena ada alasan.** Satu pose kamera per scene, pindah 0.35 dtk (`EASE.inOut`) tepat saat scene baru mulai, lalu diam. Getaran kamera hanya untuk benturan (kepala jatuh, benda mendarat) — pola teredam 0.3 dtk.
+- **Kamera bergerak karena ada alasan.** Satu pose dasar per scene, masuk dengan whip 0.35 dtk saat scene baru mulai, lalu dorongan kecil di tiap kata kunci (lihat Kepadatan gerak). Tanpa orbit terus-menerus. Getaran kamera hanya untuk benturan (kepala jatuh, benda mendarat) — pola teredam 0.3 dtk.
 - **Karakter beraksi pada ketukan**: menyuap sekali, kepala jatuh ke meja, mendongak/menguap sekali, tersentak bangun, melambai dua kali. Klip idle karakter (`Sitting_Idle_Loop`, `Idle_Loop`) boleh berjalan terus karena itu gerak tubuh alami, bukan dekorasi — yang dilarang adalah props/kamera/background yang melayang.
 - **Props** pop masuk (`EASE.back`) + satu putaran masuk, lalu diam; mengecil cepat di akhir scene.
 - **Easing tegas.** Masuk `EASE.out`, keluar `EASE.in`, hindari linear; overshoot hanya untuk aksen.
@@ -128,6 +130,21 @@ Prinsip:
 | Fade-in lambat semua elemen | Muncul per kata + highlight + stagger berirama |
 | Background "bernapas" | Background statis |
 | Karakter mengangguk berulang | Aksi diskret per ketukan |
+
+### Kepadatan gerak (wajib sejak video "kentut bau", 23 Nov 2026)
+
+User menilai video yang hanya "masuk → diam lama" terasa **kaku**. "Diam" artinya elemen tidak melayang tanpa alasan, **bukan** layar membeku. Targetnya: **selalu ada aksi baru tiap ±0.5–1 dtk**, masing-masing terikat ke kata narasi atau ketukan. Contoh lengkap ada di `src/KentutBau/`.
+
+- **Karakter berakting sepanjang scene**, tidak cuma satu aksi. Contohnya menoleh curiga kiri-kanan, kipas-kipas 2×, menunjuk panel, condong lalu mundur jijik, jempol, angguk sekali, menunjuk tombol lalu melambai. Ganti klip `Sitting_Idle_Loop` ↔ `Sitting_Talking_Loop` antar scene. Badan "mendarat" (punch kecil) di tiap pergantian scene.
+- **Kamera**: whip (menyentak dari samping lalu mendarat, arah bergantian) di tiap scene baru + dorongan kecil (`PUNCHES`) di kata kunci, selain macro di hook.
+- **Transisi**: kilasan garis kecepatan tipis (`WhipCuts`) + SFX `whoosh` pelan di tiap pergantian scene.
+- **Panel hidup**: isi bergerak selama dijelaskan (cairan terisi bergelombang + gelembung naik, makhluk mengunyah, partikel keluar dari sumbernya lalu naik, angka penghitung bergaya slot), lalu berhenti. Item daftar terbang masuk dari samping + berputar + memantul, bukan cuma scale.
+- **Secondary motion**: `wobble()` (goyang teredam ±0.6 dtk, berhenti sendiri) untuk teks komik, chip, tombol yang ditekan, label yang mendarat (squash).
+- **Efek yang menempel di wajah** (air mata, keringat menetes, ingus, dll.) dibuat **3D** dan diposisikan lewat `Character3D onPosed` (posisi dunia kedua mata, tiap frame). Jangan menebak posisi mata dari `toScreen(FACE)`, karena kepala menunduk/menoleh lalu hasilnya meleset dan tidak simetris. Contohnya `TearSide` di `src/BawangNangis/Scene3D.tsx`.
+- **Tanda komik dekat kepala** (`?!`, `sniff~`, 🤢, 👍) mengikuti posisi wajah/tangan lewat `toScreen`.
+- **Hadiah visual** di momen lega: konfeti sekali jatuh (gravitasi) lalu habis.
+- **SFX untuk tiap aksi** (whoosh, tick, huff, crunch, boing). Volume kecil 0.18–0.35 supaya narasi tetap dominan.
+- `Math.sin` boleh **hanya di dalam jendela aksi yang terbatas** (kipas 0.64 dtk, kunyah selama kalimatnya, wobble teredam), tidak pernah sepanjang video. Grep anti-floating tetap harus bersih dari `sin(frame…)`.
 
 Cek mandiri sebelum serah terima (hasil harus kosong, atau setiap baris punya alasan cerita):
 ```bash
@@ -168,6 +185,7 @@ Alternatif: user membuat suara sendiri di tool TTS pihak ketiga dari transkrip `
 - Pakai `import { Audio } from "@remotion/media"`, **bukan** `Audio`/`Html5Audio` dari `remotion` — yang lama tidak terdaftar di timeline Studio sehingga tidak terdengar.
 - Bungkus dengan `<Sequence from={frame} layout="none">` tepat di frame saat visualnya terjadi (perhatikan kuantisasi bila animasi `stepped`).
 - Efek suara pendek perlu durasi file ≥0.5 dtk (dipadding hening) agar sempat diputar di preview. `assets/scripts/make_sfx.py` membangkitkan `click.wav` tanpa dependency; salin ke `scripts/` lalu `python3 scripts/make_sfx.py`.
+- **Cek puncak setelah render** (`ebur128=peak=true`). Kalau melewati −1.5 dBFS, cari detiknya dengan `astats` per 0.1 dtk. Biasanya penyebabnya SFX yang jatuh tepat di kata narasi, misalnya klik tombol komen di kata "ketularan" atau dengung nyamuk di hook. Turunkan volume SFX itu ke 0.12–0.5, lalu render ulang.
 - Suara belum bisa diverifikasi tanpa didengar — sebutkan itu saat serah terima dan minta user mengecek di Studio.
 
 ## Watermark sumber
@@ -182,7 +200,7 @@ Kredit sumber ditampilkan sebagai **watermark kecil yang diam sepanjang konten**
 
 - Posisi default `top: 262` (tepat di bawah penanda n/5), 26px, putih 45%, rata tengah. Teks konten mulai di `top: 320`.
 - Hilang saat closing.
-- **Di layar maksimal 2 sumber utama** (mis. `alodokter.com · halodoc.com`); daftar lengkap ditaruh di **deskripsi**. Buat `src/<NamaVideo>/caption.md` (isi sama dengan `caption.txt`) berisi **satu caption** untuk semua platform: ringkasan poin, disclaimer "info umum, bukan pengganti saran dokter", ajakan komen + follow @day.one.eight, lalu daftar tautan artikel yang benar-benar dipakai; hanya hashtag yang dibedakan (TikTok/Reels/FB vs YouTube Shorts). Jangan mengarang judul artikel — pakai judul/slug dari halaman yang dibuka.
+- **Di layar maksimal 2 sumber utama** (mis. `alodokter.com · halodoc.com`); daftar lengkap ditaruh di **deskripsi**. Buat `src/<NamaVideo>/caption.md` (isi sama dengan `caption.txt`) berisi **satu deskripsi** untuk semua platform (baris `Deskripsi:`). Isinya **jangan mengulang narasi/voiceover poin per poin** (permintaan user, 23 Nov 2026), tapi 2–3 kalimat yang menggambarkan isi video: hook situasi yang relate, "si biru bahas singkat …" (topik yang dibahas tanpa membeberkan jawabannya), disclaimer "info umum, bukan pengganti saran dokter" untuk topik kesehatan, lalu pertanyaan tim + ajakan komen + follow @day.one.eight. Setelah itu daftar tautan artikel yang benar-benar dipakai. Hanya hashtag yang dibedakan (TikTok/Reels/FB vs YouTube Shorts). Jangan mengarang judul artikel — pakai judul/slug dari halaman yang dibuka.
 - Untuk topik kesehatan/keuangan/hukum, tandai klaim yang belum pasti di scene-nya.
 - `SourceCard` (kartu terpisah) masih tersedia di `assets/` bila user memintanya.
 
@@ -258,8 +276,9 @@ import { BoneOverride, Character3D } from "../brand/Character3D";
 - **Kamera macro** (contoh `src/MataKedutan/`): kanvas 3D penuh 1080×1920 dengan `camera.setViewOffset(1080, 2520, 0, 0, 1080, 1920)` + fov 66.6 → pose kamera gaya lama (kanvas mulai `top: 600`) tetap berlaku. Zoom ke mata: dorong 0.3 dtk `EASE.inOut` ke ±0.24 di depan mata, tahan, tarik keluar 0.45–0.6 dtk; tambah letterbox + vignette + blur tepi (`backdrop-filter` bermasker radial) selama macro. Mata kartun berdiameter ±0.06 pada `scale 1.75`; ukur posisinya dari still (triangulasi dua sudut + ukuran di layar), dan beri geser per zoom bila pose kepala sedang berubah (tersentak/condong).
 - **Warna** bisa diganti lewat `colors={{ shirt, pants, skin, hair, shoes, collar }}` (mis. variasi tokoh kedua), tapi default tetap si biru.
 - **Gaya wajib berganti tiap video** (permintaan user): jangan kaos biru + rambut spiky terus. Pilih kombinasi rambut + outfit + warna `colors.shirt` (+ aksesori bila cocok tema) yang **berbeda dari 2–3 video terakhir** (cek `const WARDROBE` di `src/*/Scene3D.tsx`), sebutkan di rencana review, dan cek still close-up wajah: rambut `comma` bisa menutupi mata saat macro.
+- **Kostum lengkap per video**: kombinasikan `hair` + `outfit` + warna (`colors.shirt`, `colors.pants`, `colors.hair`, `colors.shoes`) + `accessories` yang nyambung ke topik (mis. headphones untuk musik, sunglasses untuk matahari, chef_hat untuk dapur). Kombinasi utuhnya tidak boleh sama dengan video mana pun di minggu yang sama; rencanakan rotasi kostum untuk seminggu sekaligus (tabel di `out/<Bln>-Week-…/karakter.txt`).
 - **Wardrobe** (`wardrobe={{ hair, outfit, accessories }}`, semua dibangun dari kode di `wardrobe.ts` + `cartoonBody.ts`, boleh diganti per scene/tokoh). Lihat still `WardrobeSheet` (folder Brand) atau `assets/wardrobe-katalog.jpg` sebelum memilih:
-  - `hair`: `bowl` (default), `comma` (comma hair), `spiky`, `curly`, `side`, `ponytail`, `bald`; warnanya ikut `colors.hair`.
+  - `hair`: `bowl` (default), `comma` (comma hair), `spiky`, `curly`, `side`, `ponytail`, `bald`; warnanya ikut `colors.hair`. **Jangan pakai `bald`** (permintaan user, 23 Nov 2026). Gilir 6 gaya berambut, dan gaya rambut tidak boleh sama dengan video sebelumnya.
   - `outfit`: `tee` (default), `hoodie` (tudung, tali, saku kanguru, rib), `shirt` (kemeja putih lengan panjang), `jacket`, `doctor` (jas dokter + scrub), `bowtie` (baju mustard + kerah putih + dasi kupu-kupu merah), `dino` (piyama dino hijau: perut krem, duri oranye di punggung, ekor; pasangkan `colors={{ pants: "#5cc56b", shoes: "#ff9f1a" }}` agar celana ikut hijau), `chef` (baju koki putih: dua baris kancing + saputangan leher merah, tanpa kerah; contoh `src/NiupMakanan/`). Warna bawaan di `OUTFIT_COLORS`; `colors.shirt` menimpanya.
   - `accessories`: `glasses_round`, `glasses_square`, `sunglasses`, `cap`, `mask`, `headphones`, `stethoscope` (pasangkan dengan `outfit: "doctor"`), `dino_hood` (tudung dino bermata + duri; pasangkan dengan `outfit: "dino"`), `chef_hat` (topi koki gembung; pasangkan dengan `outfit: "chef"`).
   - Contoh: `wardrobe={{ hair: "comma", outfit: "hoodie", accessories: ["glasses_round"] }}`. Item baru dibuat dengan bentuk dasar three.js (bukan model unduhan) supaya gayanya tetap sama; cek tiap item baru dengan still close-up karena kepala besar menutupi area leher/dada atas — detail dada taruh ≥0.07 di bawah `neck_01` dan sedikit di depan permukaan badan.

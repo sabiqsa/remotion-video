@@ -140,5 +140,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + berdiri oleng + semut di kaki + wajah meringis):
- *  npx remotion still Kesemutan out/14-kesemutan/cover.png --frame=216 --image-format=png */
+ *  npx remotion still Kesemutan out/Nov-Week-3-2026/14-kesemutan/cover.png --frame=216 --image-format=png */
 export const COVER_AT = 3.6;

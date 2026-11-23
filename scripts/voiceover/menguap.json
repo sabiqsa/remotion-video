@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/menguap",
+  "module": "src/Menguap/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa menguap bisa nular?",
+    "p1": "pertama, waktu lihat orang menguap, otak kita otomatis ikut meniru.",
+    "p2": "kedua, makin akrab sama orangnya, makin gampang ketularan.",
+    "p3": "ketiga, menguap diduga bantu mendinginkan otak, tapi ini masih diteliti.",
+    "tips": "coba tahan, jangan ikut menguap sampai video ini habis.",
+    "komen": "kamu ikut menguap gak? tim ketularan, atau tim kebal? tulis di komen."
+  }
+}

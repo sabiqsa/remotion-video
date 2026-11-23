@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/nyamuk",
+  "module": "src/Nyamuk/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa nyamuk lebih suka gigit kamu?",
+    "p1": "pertama, nyamuk nyium napas kita, karbon dioksida, dari jauh.",
+    "p2": "kedua, bau kulit dari bakteri tiap orang beda, dan ini paling nentuin.",
+    "p3": "ketiga, badan yang panas dan keringetan lebih gampang ketahuan.",
+    "tips": "biar aman, pakai losion anti nyamuk, mandi habis keringetan, dan nyalakan kipas.",
+    "komen": "kamu tim magnet nyamuk, atau tim gak pernah digigit? tulis di komen."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/bawang-nangis",
+  "module": "src/BawangNangis/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa motong bawang bikin kita nangis?",
+    "p1": "pertama, waktu dipotong, sel bawang pecah dan enzimnya keluar.",
+    "p2": "kedua, enzim itu bikin gas pedih, lalu terbang ke mata.",
+    "p3": "ketiga, saraf mata kaget, jadi air mata keluar buat membilas.",
+    "tips": "biar gak nangis, dinginkan bawangnya dulu di kulkas, pakai pisau tajam, dan nyalakan kipas.",
+    "komen": "kamu tim pakai kacamata renang, atau tim pasrah nangis? tulis di komen."
+  }
+}

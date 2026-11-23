@@ -20,6 +20,26 @@ import { UpilAsin } from "./UpilAsin";
 import { FPS as UA_FPS, TOTAL_SECONDS as UA_TOTAL } from "./UpilAsin/script";
 import { KenapaStres } from "./KenapaStres";
 import { Kesemutan } from "./Kesemutan";
+import { JariKeriput } from "./JariKeriput";
+import { SuaraRekaman } from "./SuaraRekaman";
+import { Cegukan } from "./Cegukan";
+import { FPS as CG_FPS, TOTAL_SECONDS as CG_TOTAL } from "./Cegukan/script";
+import { KentutBau } from "./KentutBau";
+import { FPS as KB_FPS, TOTAL_SECONDS as KB_TOTAL } from "./KentutBau/script";
+import { BawangNangis } from "./BawangNangis";
+import { FPS as BN_FPS, TOTAL_SECONDS as BN_TOTAL } from "./BawangNangis/script";
+import { Nyamuk } from "./Nyamuk";
+import { FPS as NY_FPS, TOTAL_SECONDS as NY_TOTAL } from "./Nyamuk/script";
+import { PerutBunyi } from "./PerutBunyi";
+import { FPS as PB_FPS, TOTAL_SECONDS as PB_TOTAL } from "./PerutBunyi/script";
+import { EsKrim } from "./EsKrim";
+import { FPS as EK_FPS, TOTAL_SECONDS as EK_TOTAL } from "./EsKrim/script";
+import { Menguap } from "./Menguap";
+import { FPS as MG_FPS, TOTAL_SECONDS as MG_TOTAL } from "./Menguap/script";
+import { LupaPintu } from "./LupaPintu";
+import { FPS as LP_FPS, TOTAL_SECONDS as LP_TOTAL } from "./LupaPintu/script";
+import { FPS as SR_FPS, TOTAL_SECONDS as SR_TOTAL } from "./SuaraRekaman/script";
+import { FPS as JK_FPS, TOTAL_SECONDS as JK_TOTAL } from "./JariKeriput/script";
 import { FPS as KSM_FPS, TOTAL_SECONDS as KSM_TOTAL } from "./Kesemutan/script";
 import { FPS as KS_FPS, TOTAL_SECONDS as KS_TOTAL } from "./KenapaStres/script";
 import { LaparMarah } from "./LaparMarah";
@@ -42,118 +62,202 @@ import { FPS, TOTAL_SECONDS } from "./KenapaNgantuk/script";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="KenapaNgantuk"
-        component={KenapaNgantuk}
-        durationInFrames={Math.round(TOTAL_SECONDS * FPS)}
-        fps={FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="MasukAngin"
-        component={MasukAngin}
-        durationInFrames={Math.round(MA_TOTAL * MA_FPS)}
-        fps={MA_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="KopiNgantuk"
-        component={KopiNgantuk}
-        durationInFrames={Math.round(KN_TOTAL * KN_FPS)}
-        fps={KN_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="HujanSore"
-        component={HujanSore}
-        durationInFrames={Math.round(HS_TOTAL * HS_FPS)}
-        fps={HS_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="MataKedutan"
-        component={MataKedutan}
-        durationInFrames={Math.round(MK_TOTAL * MK_FPS)}
-        fps={MK_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="HoaksViral"
-        component={HoaksViral}
-        durationInFrames={Math.round(HV_TOTAL * HV_FPS)}
-        fps={HV_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="GigitKuku"
-        component={GigitKuku}
-        durationInFrames={Math.round(GK_TOTAL * GK_FPS)}
-        fps={GK_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="NiupMakanan"
-        component={NiupMakanan}
-        durationInFrames={Math.round(NM_TOTAL * NM_FPS)}
-        fps={NM_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="LaparMarah"
-        component={LaparMarah}
-        durationInFrames={Math.round(LM_TOTAL * LM_FPS)}
-        fps={LM_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="Inflasi"
-        component={Inflasi}
-        durationInFrames={Math.round(IF_TOTAL * IF_FPS)}
-        fps={IF_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="HpGelap"
-        component={HpGelap}
-        durationInFrames={Math.round(HG_TOTAL * HG_FPS)}
-        fps={HG_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="UpilAsin"
-        component={UpilAsin}
-        durationInFrames={Math.round(UA_TOTAL * UA_FPS)}
-        fps={UA_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="KenapaStres"
-        component={KenapaStres}
-        durationInFrames={Math.round(KS_TOTAL * KS_FPS)}
-        fps={KS_FPS}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="Kesemutan"
-        component={Kesemutan}
-        durationInFrames={Math.round(KSM_TOTAL * KSM_FPS)}
-        fps={KSM_FPS}
-        width={1080}
-        height={1920}
-      />
+      <Folder name="Nov-Week-3-2026">
+        <Composition
+          id="KenapaNgantuk"
+          component={KenapaNgantuk}
+          durationInFrames={Math.round(TOTAL_SECONDS * FPS)}
+          fps={FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="MasukAngin"
+          component={MasukAngin}
+          durationInFrames={Math.round(MA_TOTAL * MA_FPS)}
+          fps={MA_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="KopiNgantuk"
+          component={KopiNgantuk}
+          durationInFrames={Math.round(KN_TOTAL * KN_FPS)}
+          fps={KN_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="HujanSore"
+          component={HujanSore}
+          durationInFrames={Math.round(HS_TOTAL * HS_FPS)}
+          fps={HS_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="MataKedutan"
+          component={MataKedutan}
+          durationInFrames={Math.round(MK_TOTAL * MK_FPS)}
+          fps={MK_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="HoaksViral"
+          component={HoaksViral}
+          durationInFrames={Math.round(HV_TOTAL * HV_FPS)}
+          fps={HV_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="GigitKuku"
+          component={GigitKuku}
+          durationInFrames={Math.round(GK_TOTAL * GK_FPS)}
+          fps={GK_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="NiupMakanan"
+          component={NiupMakanan}
+          durationInFrames={Math.round(NM_TOTAL * NM_FPS)}
+          fps={NM_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="LaparMarah"
+          component={LaparMarah}
+          durationInFrames={Math.round(LM_TOTAL * LM_FPS)}
+          fps={LM_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Inflasi"
+          component={Inflasi}
+          durationInFrames={Math.round(IF_TOTAL * IF_FPS)}
+          fps={IF_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="HpGelap"
+          component={HpGelap}
+          durationInFrames={Math.round(HG_TOTAL * HG_FPS)}
+          fps={HG_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="UpilAsin"
+          component={UpilAsin}
+          durationInFrames={Math.round(UA_TOTAL * UA_FPS)}
+          fps={UA_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="KenapaStres"
+          component={KenapaStres}
+          durationInFrames={Math.round(KS_TOTAL * KS_FPS)}
+          fps={KS_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Kesemutan"
+          component={Kesemutan}
+          durationInFrames={Math.round(KSM_TOTAL * KSM_FPS)}
+          fps={KSM_FPS}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Nov-Week-4-2026">
+        <Composition
+          id="JariKeriput"
+          component={JariKeriput}
+          durationInFrames={Math.round(JK_TOTAL * JK_FPS)}
+          fps={JK_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="SuaraRekaman"
+          component={SuaraRekaman}
+          durationInFrames={Math.round(SR_TOTAL * SR_FPS)}
+          fps={SR_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Cegukan"
+          component={Cegukan}
+          durationInFrames={Math.round(CG_TOTAL * CG_FPS)}
+          fps={CG_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="KentutBau"
+          component={KentutBau}
+          durationInFrames={Math.round(KB_TOTAL * KB_FPS)}
+          fps={KB_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="BawangNangis"
+          component={BawangNangis}
+          durationInFrames={Math.round(BN_TOTAL * BN_FPS)}
+          fps={BN_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Nyamuk"
+          component={Nyamuk}
+          durationInFrames={Math.round(NY_TOTAL * NY_FPS)}
+          fps={NY_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="PerutBunyi"
+          component={PerutBunyi}
+          durationInFrames={Math.round(PB_TOTAL * PB_FPS)}
+          fps={PB_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="EsKrim"
+          component={EsKrim}
+          durationInFrames={Math.round(EK_TOTAL * EK_FPS)}
+          fps={EK_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Menguap"
+          component={Menguap}
+          durationInFrames={Math.round(MG_TOTAL * MG_FPS)}
+          fps={MG_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="LupaPintu"
+          component={LupaPintu}
+          durationInFrames={Math.round(LP_TOTAL * LP_FPS)}
+          fps={LP_FPS}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
       <Folder name="Brand">
         <Composition
           id="BrandClosing"

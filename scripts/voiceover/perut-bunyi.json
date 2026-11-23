@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/perut-bunyi",
+  "module": "src/PerutBunyi/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa perut bunyi pas lagi lapar?",
+    "p1": "pertama, otot perut dan usus terus meremas, dorong udara dan cairan, jadi bunyi.",
+    "p2": "kedua, pas kosong, usus jalanin gelombang bersih-bersih tiap satu sampai dua jam.",
+    "p3": "ketiga, gak ada makanan yang meredam, jadi suaranya makin nyaring.",
+    "tips": "ini normal kok. biar reda, ngemil sedikit atau minum air.",
+    "komen": "kamu tim pura-pura batuk, atau tim cuek aja? tulis di komen."
+  }
+}

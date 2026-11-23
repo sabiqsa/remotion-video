@@ -146,5 +146,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook yang dipakai sebagai cover (judul tampil penuh + hujan mengguyur si biru):
- *  npx remotion still HujanSore out/04-hujan-sore/cover.png --frame=252 --image-format=png */
+ *  npx remotion still HujanSore out/Nov-Week-3-2026/04-hujan-sore/cover.png --frame=252 --image-format=png */
 export const COVER_AT = 4.2;

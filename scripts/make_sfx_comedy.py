@@ -404,6 +404,73 @@ def kaching():
     return out
 
 
+def pret():
+    # "prrrt" kartun: dengung kasar bernada turun dengan getar 38 Hz (bukan rekaman asli)
+    n = int(SR * 0.45)
+    noise = lp_noise(n, 0.3, 7)
+    out, ph = [], 0.0
+    for i in range(n):
+        t = i / SR
+        f = 150 - 70 * (t / 0.45)
+        ph += 2 * math.pi * f / SR
+        tone = (1 if math.sin(ph) > 0 else -1) * 0.35 + math.sin(ph) * 0.65
+        flutter = 0.55 + 0.45 * (1 if math.sin(2 * math.pi * 38 * t) > 0 else 0)
+        out.append((tone + noise[i] * 0.5) * flutter * env(t, 0.015, 0.2))
+    return out
+
+
+def tok():
+    # pisau mengetuk talenan kayu: ketukan pendek bernada kayu + klik
+    n = int(SR * 0.18)
+    noise = lp_noise(n, 0.5, 11)
+    out = []
+    for i in range(n):
+        t = i / SR
+        v = math.sin(2 * math.pi * 520 * t) * 0.7 + math.sin(2 * math.pi * 1180 * t) * 0.3
+        out.append((v * env(t, 0.001, 0.035)) + noise[i] * env(t, 0.0005, 0.008) * 0.8)
+    return out
+
+
+def shing():
+    # kilau pisau: dengung logam tinggi yang naik sedikit lalu memudar
+    n = int(SR * 0.6)
+    noise = lp_noise(n, 0.9, 13)
+    out, ph1, ph2 = [], 0.0, 0.0
+    for i in range(n):
+        t = i / SR
+        f = 3200 + 900 * min(1.0, t / 0.08)
+        ph1 += 2 * math.pi * f / SR
+        ph2 += 2 * math.pi * f * 1.51 / SR
+        v = math.sin(ph1) * 0.6 + math.sin(ph2) * 0.3 + noise[i] * 0.25 * env(t, 0.002, 0.05)
+        out.append(v * env(t, 0.01, 0.18))
+    return out
+
+
+def nging():
+    # dengung nyamuk: nada tinggi bergetar, mendekat (keras) lalu menjauh
+    n = int(SR * 0.9)
+    out, ph = [], 0.0
+    for i in range(n):
+        t = i / SR
+        f = 620 + 40 * math.sin(2 * math.pi * 7 * t) + 60 * math.sin(math.pi * t / 0.9)
+        ph += 2 * math.pi * f / SR
+        saw = (ph / math.pi) % 2 - 1
+        amp = math.sin(math.pi * t / 0.9) ** 1.5
+        out.append((saw * 0.6 + math.sin(2 * ph) * 0.25) * amp)
+    return out
+
+
+def plak():
+    # tepukan telapak ke lengan: ledakan noise pendek + badan rendah
+    n = int(SR * 0.22)
+    noise = lp_noise(n, 0.7, 17)
+    out = []
+    for i in range(n):
+        t = i / SR
+        out.append(noise[i] * env(t, 0.0005, 0.025) + math.sin(2 * math.pi * 180 * t) * env(t, 0.001, 0.05) * 0.5)
+    return out
+
+
 if __name__ == "__main__":
     for name, fn in [("whoosh", whoosh), ("thud", thud), ("boing", boing), ("burp", burp),
                      ("srek", srek), ("tick", tick), ("ding", ding), ("pop", pop), ("slurp", slurp),
@@ -413,7 +480,7 @@ if __name__ == "__main__":
                      ("crunch", crunch), ("squish", squish),
                      ("blow", blow), ("sneeze", sneeze), ("steam", steam),
                      ("growl", growl), ("huff", huff),
-                     ("sting", sting), ("kaching", kaching)]:
+                     ("sting", sting), ("kaching", kaching), ("pret", pret), ("tok", tok), ("shing", shing), ("nging", nging), ("plak", plak)]:
         # python3 scripts/make_sfx_comedy.py rain thunder  → hanya file itu
         if len(sys.argv) > 1 and name not in sys.argv[1:]:
             continue

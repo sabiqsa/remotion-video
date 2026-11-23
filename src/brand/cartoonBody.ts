@@ -234,13 +234,17 @@ const buildHead = (c: CartoonColors, w: Wardrobe) => {
   }
   vein.visible = false;
 
-  // tetes keringat di pelipis
+  // tetes keringat di kedua pelipis (simetris, dicerminkan kiri-kanan)
   const sweat = new THREE.Group();
-  sweat.position.set(0.33 * K, 0.2 * K, 0.3 * K);
   head.add(sweat);
   const drop = mat("#8fd3ff", { roughness: 0.1, transparent: true, opacity: 0.9 });
-  add(new THREE.SphereGeometry(0.035 * K, 14, 12), drop, [0, 0, 0], [1, 1, 1], [0, 0, 0], sweat);
-  add(new THREE.ConeGeometry(0.033 * K, 0.06 * K, 12), drop, [0, 0.045, 0], [1, 1, 1], [0, 0, 0], sweat);
+  for (const s of [-1, 1]) {
+    const side = new THREE.Group();
+    side.position.set(s * 0.33 * K, 0.2 * K, 0.3 * K);
+    sweat.add(side);
+    add(new THREE.SphereGeometry(0.035 * K, 14, 12), drop, [0, 0, 0], [1, 1, 1], [0, 0, 0], side);
+    add(new THREE.ConeGeometry(0.033 * K, 0.06 * K, 12), drop, [0, 0.045, 0], [1, 1, 1], [0, 0, 0], side);
+  }
   sweat.visible = false;
 
   return {
@@ -650,5 +654,5 @@ export const applyFace = (rig: CartoonRig, face: FaceState = {}) => {
   rig.buck.scale.set(1, Math.max(0.01, buck), 1);
 
   rig.sweat.visible = sweat > 0.05;
-  rig.sweat.scale.setScalar(Math.max(0.01, sweat));
+  rig.sweat.children.forEach((c) => c.scale.setScalar(Math.max(0.01, sweat)));
 };

@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/lupa-pintu",
+  "module": "src/LupaPintu/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa pas masuk kamar, kita lupa mau ngapain?",
+    "p1": "pertama, buat otak, pintu itu tanda ganti episode.",
+    "p2": "kedua, rencana tadi ketinggalan di episode sebelumnya, jadi susah diingat.",
+    "p3": "ketiga, makanya pas balik ke tempat tadi, tiba-tiba inget lagi.",
+    "tips": "biar gak lupa, ucapin tujuanmu sebelum pindah ruangan.",
+    "komen": "kamu tim balik lagi, atau tim pasrah lupa? tulis di komen."
+  }
+}

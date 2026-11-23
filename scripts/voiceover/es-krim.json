@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/es-krim",
+  "module": "src/EsKrim/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa makan es krim bikin kepala nyut-nyutan?",
+    "p1": "pertama, dingin kena langit-langit mulut, pembuluh darahnya menyempit, lalu melebar tiba-tiba.",
+    "p2": "kedua, sinyalnya lewat saraf yang sama dengan dahi, jadi sakitnya kerasa di kepala.",
+    "p3": "ketiga, tenang, biasanya hilang dalam beberapa detik dan gak berbahaya.",
+    "tips": "biar gak kena, makan pelan-pelan, atau tempel lidah ke langit-langit mulut.",
+    "komen": "kamu tim makan pelan, atau tim langsung gigit? tulis di komen."
+  }
+}

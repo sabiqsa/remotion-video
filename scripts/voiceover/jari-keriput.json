@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/jari-keriput",
+  "module": "src/JariKeriput/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa jari keriput kalau kelamaan di air?",
+    "p1": "pertama, bukan karena nyerap air, tapi kerjaan saraf.",
+    "p2": "kedua, pembuluh darah di ujung jari menyempit, kulitnya jadi berkerut.",
+    "p3": "ketiga, diduga biar jari nggak licin, kayak kembangan ban. tapi masih diteliti.",
+    "tips": "ini normal, nanti hilang sendiri. tapi kalau keriput padahal kering, cek dokter.",
+    "komen": "kamu tim brendam lama, atau tim mandi kilat? tulis di komen."
+  }
+}

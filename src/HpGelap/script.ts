@@ -133,5 +133,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + wajah syok diterangi HP + stempel "MINUS?!"):
- *  npx remotion still HpGelap out/11-hp-gelap/cover.png --frame=258 --image-format=png */
+ *  npx remotion still HpGelap out/Nov-Week-3-2026/11-hp-gelap/cover.png --frame=258 --image-format=png */
 export const COVER_AT = 4.3;

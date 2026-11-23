@@ -2,7 +2,7 @@
 
 04 – hujan-sore.mp4 (0:51)
 Judul: Kenapa Hujan Sering Turun Sore? Ternyata Awan Punya Jam Kerja ☁️🕒
-Caption: Siangnya panas banget, sorenya malah hujan? Ternyata ada prosesnya: matahari manasin tanah sejak pagi → udara hangat & lembap naik, mendingin, lalu mengembun jadi awan → awannya numpuk berjam-jam sampai sore, lalu tumpah jadi hujan. Data 7 tahun dari 31 stasiun di Indonesia: puncak hujan umumnya sore, paling jarang pagi (tapi tiap daerah bisa beda). Hujan sore sering bawa petir & angin kencang — waspada ya. Di tempatmu hujannya jam berapa? Tulis di komen 👇
+Deskripsi: Siangnya panas banget, sorenya tiba-tiba hujan? ☁️🕒 Si biru bahas singkat kenapa awan di daerah tropis seperti "punya jam kerja" dan sering pecah jadi hujan di sore hari. Di tempatmu hujannya jam berapa? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
 
 Sumber:
 - ANTARA: Mengapa hujan lebih sering turun pada sore dan malam hari? — https://www.antaranews.com/berita/5766433/mengapa-hujan-lebih-sering-turun-pada-sore-dan-malam-hari

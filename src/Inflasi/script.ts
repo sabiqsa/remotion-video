@@ -128,5 +128,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + dolly zoom wajah syok + label Rp4.000):
- *  npx remotion still Inflasi out/10-inflasi/cover.png --frame=126 --image-format=png */
+ *  npx remotion still Inflasi out/Nov-Week-3-2026/10-inflasi/cover.png --frame=126 --image-format=png */
 export const COVER_AT = 2.1;

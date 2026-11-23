@@ -2,7 +2,7 @@
 
 05 – mata-kedutan.mp4 (0:51)
 Judul: Mata Kedutan Pertanda Rezeki? Ternyata Cuma Kurang Tidur 👁️😴
-Caption: Kedutan kiri katanya bakal dapet cuan… tapi kata sains, pemicunya biasanya ini: kurang tidur, kebanyakan kafein, dan stres + kelamaan natap layar (mata capek & kering). Namanya miokimia — umumnya nggak berbahaya dan hilang sendiri. Tidur cukup, kurangi kopi, istirahatin mata dari layar. Tapi kalau lebih dari 2 minggu, kelopak sampai menutup sendiri, menjalar ke wajah, atau mata merah/bengkak/penglihatan berubah, cek ke dokter ya. Info umum, bukan pengganti saran dokter. Kamu biasanya kedutan kiri atau kanan? Tulis di komen 👇
+Deskripsi: Mata kedutan katanya pertanda rezeki? 👁️😴 Si biru bahas singkat apa kata sains soal kedutan kelopak mata, pemicu yang paling sering, dan kapan perlu diperiksa. Info umum, bukan pengganti saran dokter. Kamu biasanya kedutan kiri atau kanan? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
 
 Sumber:
 - Alodokter: Mata Kedutan — https://alodokter.com/mata-kedutan

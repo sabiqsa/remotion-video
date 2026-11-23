@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/cegukan",
+  "module": "src/Cegukan/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa kita bisa chegukan?",
+    "p1": "pertama, otot diafragma di bawah paru-paru tiba-tiba kejang.",
+    "p2": "kedua, pita suara langsung menutup, jadi keluar bunyi hik.",
+    "p3": "ketiga, pemichunya makan kecepetan, minum soda, atau makanan pedas.",
+    "tips": "coba tahan napas sebentar, atau minum air dingin pelan-pelan. lebih dari dua hari, cek dokter.",
+    "komen": "kamu tim tahan napas, atau tim dikagetin? tulis di komen."
+  }
+}

@@ -2,7 +2,7 @@
 
 13 – kenapa-stres.mp4 (0:50)
 Judul: Kenapa Bisa Stres? Ini 3 Hal yang Terjadi di Tubuhmu 😵‍💫
-Caption: Kenapa sih kita bisa stres, padahal cuma lihat chat dari bos? 😵 Ternyata stres itu alarm tubuh, dan ada 3 hal yang terjadi. Pertama, otak bunyiin alarm: masalah dianggap ancaman, kayak ketemu macan 🐯 Kedua, adrenalin keluar: jantung deg-degan, napas cepat, otot tegang. Ketiga, kortisol naik: gula darah naik buat energi, badan siap tempur. Eh, stres nggak selalu jahat. Stres sebentar bisa bikin fokus, yang bahaya kalau terus-terusan: susah tidur, gampang sakit. Cara redain: tarik napas pelan, tidur cukup, gerak badan, dan cerita ke orang yang kamu percaya. Kalau berminggu-minggu sampai ganggu aktivitas, ngobrol ke psikolog itu normal kok. Info umum, bukan pengganti saran profesional. Kamu paling sering stres karena kerjaan atau duit? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi: Cuma lihat chat dari bos, jantung langsung deg-degan? 😵‍💫 Si biru bahas singkat apa yang terjadi di otak dan tubuh waktu stres, plus cara cepat menenangkannya. Info umum, bukan pengganti saran dokter. Kamu paling sering stres karena kerjaan atau duit? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
 
 Sumber:
 - Alodokter, stres — https://www.alodokter.com/stres

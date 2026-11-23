@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/suara-rekaman",
+  "module": "src/SuaraRekaman/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa suaramu aneh di rekaman?",
+    "p1": "pertama, waktu ngomong, kamu dengar suara lewat udara dan tulang kepala.",
+    "p2": "kedua, mikrofon cuma nangkep yang lewat udara, jadi suaramu lebih tipis.",
+    "p3": "ketiga, otak kaget karena nggak terbiasa. namanya voice confrontation.",
+    "tips": "dan tenang, suara di rekaman itu yang orang lain dengar.",
+    "komen": "kamu tim pede dengar suara sendiri, atau tim langsung skip? tulis di komen."
+  }
+}

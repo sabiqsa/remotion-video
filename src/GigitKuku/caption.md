@@ -2,7 +2,7 @@
 
 07 – gigit-kuku.mp4 (0:53)
 Judul: Kenapa Suka Gigitin Kuku? Padahal Nggak Laper 🦖💅
-Caption: Nama kerennya onikofagia — dan kamu nggak sendirian (diperkirakan ±3 dari 10 orang). Pemicunya biasanya: cemas/stres (cara otak nenangin diri), bosan (tangan nganggur), dan lagi mikir keras. Masalahnya, kuku itu sarang kuman — bisa infeksi, kulit sekitar kuku luka, sampai gigi retak. Coba potong kuku pendek, pakai kutek pahit, atau sibukin tangan pakai squishy. Kalau susah banget berhenti sampai luka, nggak apa-apa minta bantuan profesional — dan jangan marahin diri sendiri ya 💛 Info umum, bukan pengganti saran dokter. Kamu biasanya gigit kuku pas lagi apa? Tulis di komen 👇
+Deskripsi: Suka gigitin kuku tanpa sadar, padahal gak lagi laper? 🦖💅 Si biru bahas singkat kenapa kebiasaan ini muncul, risikonya buat kesehatan, dan cara pelan-pelan berhentinya. Info umum, bukan pengganti saran dokter. Kamu biasanya gigit kuku pas lagi apa? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
 
 Sumber:
 - Alodokter: Sering Menggigit Kuku? Ini Cara Mengatasinya — https://www.alodokter.com/sering-menggigit-kuku-ini-cara-mengatasinya

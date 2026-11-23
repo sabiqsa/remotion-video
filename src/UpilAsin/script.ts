@@ -141,5 +141,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + si biru ketahuan ngupil + stempel "KETAHUAN"):
- *  npx remotion still UpilAsin out/12-upil-asin/cover.png --frame=138 --image-format=png */
+ *  npx remotion still UpilAsin out/Nov-Week-3-2026/12-upil-asin/cover.png --frame=138 --image-format=png */
 export const COVER_AT = 2.3;
