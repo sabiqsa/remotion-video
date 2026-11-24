@@ -2,7 +2,11 @@
 
 07 – gigit-kuku.mp4 (0:53)
 Judul: Kenapa Suka Gigitin Kuku? Padahal Nggak Laper 🦖💅
-Deskripsi: Suka gigitin kuku tanpa sadar, padahal gak lagi laper? 🦖💅 Si biru bahas singkat kenapa kebiasaan ini muncul, risikonya buat kesehatan, dan cara pelan-pelan berhentinya. Info umum, bukan pengganti saran dokter. Kamu biasanya gigit kuku pas lagi apa? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa suka gigit kuku? Padahal nggak lagi laper 🦖💅
+Ternyata kebiasaan gigit kuku punya nama medis dan pemicunya sering nggak disadari. Plus risikonya dan cara pelan-pelan berhenti.
+Kamu biasanya gigit kuku pas lagi apa? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Alodokter: Sering Menggigit Kuku? Ini Cara Mengatasinya — https://www.alodokter.com/sering-menggigit-kuku-ini-cara-mengatasinya

@@ -2,7 +2,11 @@
 
 Sab 28 Nov · 11:30 WIB — 9-Kenapa Menguap Bisa Nular.mp4 (0:30)
 Judul: Kenapa Menguap Bisa Nular? 🥱
-Deskripsi: Satu orang menguap, semua ikut menguap 🥱 Si biru dan dua temannya bahas singkat kenapa menguap bisa "menular", kenapa paling gampang ketularan dari orang terdekat, dan teori yang masih diteliti ilmuwan. Bonus tantangan: coba tahan jangan menguap sampai video habis 😏 Kamu tim ketularan atau tim kebal? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa menguap bisa nular? Lihat orang menguap, kok kita ikut menguap 🥱
+Ternyata paling gampang ketularan dari orang terdekat, dan ada teori menarik yang masih diteliti. Bonus: coba tahan jangan menguap sampai video habis 😏
+Kamu tim ketularan atau tim kebal? Tulis di komen ya 👇
+Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Scientific American, contagious yawning: evidence of empathy? — https://www.scientificamerican.com/blog/thoughtful-animal/contagious-yawning-evidence-of-empathy/

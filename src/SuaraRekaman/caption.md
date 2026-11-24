@@ -2,7 +2,11 @@
 
 Sel 24 Nov · 19:00 WIB — 2-Kenapa Suaramu Aneh di Rekaman.mp4 (0:30)
 Judul: Kenapa Suaramu Aneh di Rekaman? 🎙️😳
-Deskripsi: Dengar voice note sendiri terus langsung malu? 🎙️😳 Tenang, hampir semua orang ngerasain. Si biru jelasin singkat kenapa suara kita terdengar beda waktu direkam, dan versi mana yang sebenarnya didengar orang lain. Kamu tim pede atau tim langsung skip? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa suara kita terdengar aneh dan beda di rekaman atau voice note? 🎙️😳
+Ternyata kamu dengar suaramu sendiri lewat dua jalur, padahal mic cuma nangkep satu. Plus: versi mana yang sebenarnya didengar orang lain.
+Kamu tim pede dengar suara sendiri atau tim langsung skip? Tulis di komen ya 👇
+Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Scientific American, why does my voice sound different? — https://www.scientificamerican.com/article/why-does-my-voice-sound-different/

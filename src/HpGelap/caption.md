@@ -2,7 +2,11 @@
 
 11 – hp-gelap.mp4 (0:50)
 Judul: Kenapa Main HP di Gelap Bahaya? 📱🌙
-Deskripsi: Main HP di tempat gelap katanya bikin mata minus? 📱🌙 Si biru bahas singkat mana yang mitos, apa yang beneran terjadi pada mata dan tidurmu, plus kebiasaan yang lebih aman. Info umum, bukan pengganti saran dokter. Kamu tim main HP sampai ketiduran atau tim HP di-charge jauh? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa main HP di tempat gelap bahaya? Benarkah bikin mata minus? 📱🌙
+Ternyata ada yang mitos dan ada yang beneran terjadi pada mata dan tidurmu. Plus kebiasaan main HP malam yang lebih aman.
+Kamu tim main HP sampai ketiduran atau tim HP di-charge jauh? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - NEJM 2016, Transient Smartphone "Blindness" — https://openaccess.city.ac.uk/id/eprint/15027/1/Smartphone%20blindness%20nejmc%20June%202016.pdf

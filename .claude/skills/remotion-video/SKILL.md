@@ -131,6 +131,15 @@ Prinsip:
 | Background "bernapas" | Background statis |
 | Karakter mengangguk berulang | Aksi diskret per ketukan |
 
+### Retensi Shorts (dari analytics, 24 Nov 2026)
+
+Data "upil asin": 63,7% penonton bertahan (36,3% swipe), rata-rata ditonton 0:26 dari 48,8 dtk, like ±1,8%, dan penayangan berhenti naik setelah ±3 jam. Karena itu setiap video wajib:
+- **Frame 0 tidak boleh kosong.** Judul hook diberi `instant: true` (`WordText`), sehingga tampil penuh bersama blok kuning sejak frame pertama. Aksi hook (PRET!, KRUUUK!, potong, dan sejenisnya) mulai ≤0.15 dtk, jangan di detik ke-1.
+- **Penutup pendek:** `CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS` (2.9 dtk), bukan 4 dtk. Isinya tetap utuh.
+- **Ajakan share:** catatan di scene komen ditulis "komen & tag temenmu 👇".
+- Durasi total tetap ±30 dtk.
+- Setelah retensi per detik muncul di YouTube Studio (±2 hari), cari detik penonton kabur lalu perbaiki pola di sana.
+
 ### Kepadatan gerak (wajib sejak video "kentut bau", 23 Nov 2026)
 
 User menilai video yang hanya "masuk → diam lama" terasa **kaku**. "Diam" artinya elemen tidak melayang tanpa alasan, **bukan** layar membeku. Targetnya: **selalu ada aksi baru tiap ±0.5–1 dtk**, masing-masing terikat ke kata narasi atau ketukan. Contoh lengkap ada di `src/KentutBau/`.
@@ -200,7 +209,13 @@ Kredit sumber ditampilkan sebagai **watermark kecil yang diam sepanjang konten**
 
 - Posisi default `top: 262` (tepat di bawah penanda n/5), 26px, putih 45%, rata tengah. Teks konten mulai di `top: 320`.
 - Hilang saat closing.
-- **Di layar maksimal 2 sumber utama** (mis. `alodokter.com · halodoc.com`); daftar lengkap ditaruh di **deskripsi**. Buat `src/<NamaVideo>/caption.md` (isi sama dengan `caption.txt`) berisi **satu deskripsi** untuk semua platform (baris `Deskripsi:`). Isinya **jangan mengulang narasi/voiceover poin per poin** (permintaan user, 23 Nov 2026), tapi 2–3 kalimat yang menggambarkan isi video: hook situasi yang relate, "si biru bahas singkat …" (topik yang dibahas tanpa membeberkan jawabannya), disclaimer "info umum, bukan pengganti saran dokter" untuk topik kesehatan, lalu pertanyaan tim + ajakan komen + follow @day.one.eight. Setelah itu daftar tautan artikel yang benar-benar dipakai. Hanya hashtag yang dibedakan (TikTok/Reels/FB vs YouTube Shorts). Jangan mengarang judul artikel — pakai judul/slug dari halaman yang dibuka.
+- **Di layar maksimal 2 sumber utama** (mis. `alodokter.com · halodoc.com`); daftar lengkap ditaruh di **deskripsi**. Buat `src/<NamaVideo>/caption.md` (isi sama dengan `caption.txt`) berisi **satu deskripsi** untuk semua platform: `Deskripsi:` lalu 4 baris. Formatnya mengikuti skill `yt-seo` (24 Nov 2026) dan **tidak boleh mengulang narasi poin per poin**:
+  1. **Baris 1 = kata kunci pencarian:** pertanyaan judul dengan kata yang benar-benar diketik orang, plus sinonimnya (mis. "bunyi atau keroncongan", "sakit kepala (brain freeze)", "doorway effect"). Pakai gaya "Ternyata…/Padahal…" dari `voice.md`, lalu 1–2 emoji.
+  2. **Baris 2 = penggoda isi:** buat penasaran tanpa membocorkan jawaban ("Ternyata … Plus: …"), sebutkan tips atau bonus kalau ada. Jangan tulis "si biru" (penonton baru tidak kenal), dan jangan mengarang angka.
+  3. **Baris 3:** pertanyaan tim A/B lalu "Tulis di komen ya 👇".
+  4. **Baris 4:** "Info umum, bukan pengganti saran dokter." (khusus topik kesehatan), lalu "Follow @day.one.eight buat fakta kecil lainnya!".
+
+  Lakukan **query test** sebelum serah terima: tulis 3 kueri yang seharusnya dimenangkan video ini, lalu pastikan kata-katanya ada di judul atau 2 baris pertama. Setelah itu daftar tautan artikel yang benar-benar dipakai. Hanya hashtag yang dibedakan (TikTok/Reels/FB vs YouTube Shorts). Jangan mengarang judul artikel — pakai judul/slug dari halaman yang dibuka.
 - Untuk topik kesehatan/keuangan/hukum, tandai klaim yang belum pasti di scene-nya.
 - `SourceCard` (kartu terpisah) masih tersedia di `assets/` bila user memintanya.
 

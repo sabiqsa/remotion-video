@@ -24,6 +24,12 @@ const { fontFamily: PIXEL_FONT } = loadFont("normal", {
 });
 
 export const PIXEL_CLOSING_SECONDS = 4;
+/**
+ * Versi pendek (sejak 24 Nov 2026): 1 dtk diam di akhir dibuang. Tap selesai 2.8 dtk dan suara ajakan
+ * selesai ±2.73 dtk, jadi isinya tetap utuh. Penutup lebih singkat = lebih sedikit orang swipe di logo,
+ * sehingga rata-rata durasi tonton naik.
+ */
+export const PIXEL_CLOSING_SHORT_SECONDS = 2.9;
 const STEPS = 12; // langkah per detik
 const P = 8; // ukuran 1 "pixel" layar dalam px
 const LOGO = 320;

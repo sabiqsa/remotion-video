@@ -2,7 +2,11 @@
 
 Jum 27 Nov · 11:30 WIB — 7-Kenapa Perut Bunyi Pas Lapar.mp4 (0:31)
 Judul: Kenapa Perut Bunyi Pas Lapar? 🍽️🔊
-Deskripsi: Lagi rapat hening, tiba-tiba "KRUUUK!" 😳🍽️ Si biru bahas singkat kenapa perut bisa bunyi, kenapa paling nyaring pas lapar, dan cara cepat meredakannya. Info umum, bukan pengganti saran dokter. Kamu tim pura-pura batuk atau tim cuek aja? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa perut bunyi atau keroncongan pas lapar? 🍽️🔊
+Ternyata ususmu lagi "bersih-bersih", dan pas kosong suaranya makin nyaring. Plus cara cepat biar perut berhenti bunyi.
+Kamu tim pura-pura batuk atau tim cuek aja? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Scientific American, why does your stomach growl? — https://www.scientificamerican.com/article/why-does-your-stomach-gro/

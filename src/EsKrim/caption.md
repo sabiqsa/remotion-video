@@ -2,7 +2,11 @@
 
 Jum 27 Nov · 19:00 WIB — 8-Kenapa Makan Es Krim Bikin Kepala Nyut.mp4 (0:32)
 Judul: Kenapa Makan Es Krim Bikin Kepala Nyut? 🍦🥶
-Deskripsi: Gigit es krim kegedean, tiba-tiba kepala "NYUT!" 🍦🥶 Si biru bahas singkat apa yang sebenarnya terjadi di mulut dan kepala waktu brain freeze, kenapa sakitnya kerasa di dahi, dan trik simpel biar gak kena lagi. Info umum, bukan pengganti saran dokter. Kamu tim makan pelan atau tim langsung gigit? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa makan es krim bikin kepala nyut atau sakit kepala (brain freeze)? 🍦🥶
+Ternyata sakitnya mulai dari langit-langit mulut, tapi otak "salah alamat". Plus trik simpel biar nggak kena brain freeze lagi.
+Kamu tim makan pelan atau tim langsung gigit? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Johns Hopkins Medicine, how to ease brain freeze — https://www.hopkinsmedicine.org/health/expert-qa/how-to-ease-brain-freeze

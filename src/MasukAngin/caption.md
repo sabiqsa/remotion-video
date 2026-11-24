@@ -2,7 +2,11 @@
 
 02 – masuk-angin.mp4 (1:03)
 Judul: Kenapa Bisa Masuk Angin? Ini 5 Penyebab Aslinya 🌬️🤒
-Deskripsi: Jendela udah ditutup rapat, tapi tetap "masuk angin"? 🌬️🤒 Si biru bahas singkat apa sebenarnya "masuk angin" menurut medis dan siapa "tersangka" aslinya. Info umum, bukan pengganti saran dokter. Kamu tim kerokan atau tim minyak angin? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa bisa masuk angin? Padahal jendela udah ditutup rapat 🌬️🤒
+Ternyata "masuk angin" bukan istilah medis, dan pelakunya bukan angin. Ini penyebab aslinya, plus kapan perlu ke dokter.
+Kamu tim kerokan atau tim minyak angin? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Alodokter, masuk angin dalam sudut pandang medis — https://www.alodokter.com/masuk-angin-dalam-sudut-pandang-medis

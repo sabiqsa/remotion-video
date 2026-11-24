@@ -2,7 +2,11 @@
 
 05 – mata-kedutan.mp4 (0:51)
 Judul: Mata Kedutan Pertanda Rezeki? Ternyata Cuma Kurang Tidur 👁️😴
-Deskripsi: Mata kedutan katanya pertanda rezeki? 👁️😴 Si biru bahas singkat apa kata sains soal kedutan kelopak mata, pemicu yang paling sering, dan kapan perlu diperiksa. Info umum, bukan pengganti saran dokter. Kamu biasanya kedutan kiri atau kanan? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Mata kedutan pertanda rezeki? Ternyata pemicunya lebih sering kurang tidur 👁️😴
+Ini penjelasan sains soal kedutan kelopak mata, pemicu yang paling sering, dan kapan kedutan perlu diperiksa.
+Kamu biasanya kedutan mata kiri atau kanan? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Alodokter: Mata Kedutan — https://alodokter.com/mata-kedutan

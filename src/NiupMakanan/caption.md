@@ -2,7 +2,11 @@
 
 08 – niup-makanan.mp4 (0:45)
 Judul: Kenapa Makanan Panas Gaboleh Ditiup? 💨🍜
-Deskripsi: Dari kecil dilarang niup makanan panas, ternyata ada alasannya 💨🍜 Si biru bahas singkat apa yang ikut terbang dari napas kita ke makanan dan cara lebih aman buat mendinginkannya. Kamu tim tiup atau tim sabar? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa makanan panas nggak boleh ditiup? Ternyata ada alasan ilmiahnya 💨🍜
+Ternyata napas kita ikut bawa sesuatu dari mulut ke makanan. Plus cara lebih aman buat mendinginkan makanan panas, terutama buat bayi.
+Kamu tim tiup atau tim sabar nunggu dingin? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Dawson dkk. (2017), Bacterial Transfer Associated with Blowing Out Candles on a Birthday Cake, Journal of Food Research — https://econpapers.repec.org/RePEc:ags:aesjfr:405433

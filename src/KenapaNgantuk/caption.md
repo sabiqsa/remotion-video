@@ -2,7 +2,11 @@
 
 01 – kenapa-ngantuk.mp4 (1:11)
 Judul: Kenapa Habis Makan Langsung Ngantuk? Ini 5 Alasannya 😴🍛
-Deskripsi: Habis makan langsung ngantuk, padahal kerjaan masih numpuk? 😴🍛 Si biru bahas singkat apa yang terjadi di tubuh setelah makan sampai mata berat, plus trik simpel biar tetap melek. Info umum, bukan pengganti saran dokter. Kamu paling ngantuk habis makan siang atau habis makan malam? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa habis makan langsung ngantuk? Padahal bukan karena kamu malas 😴🍛
+Ternyata ada beberapa hal yang terjadi di tubuh setelah makan, dari hormon sampai porsi makanmu. Plus trik simpel biar tetap melek habis makan siang.
+Kamu paling ngantuk habis makan siang atau makan malam? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Alodokter, habis makan ngantuk? ternyata ini penyebabnya — https://www.alodokter.com/habis-makan-ngantuk-ternyata-ini-penyebabnya

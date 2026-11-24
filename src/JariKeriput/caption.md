@@ -2,7 +2,11 @@
 
 Sel 24 Nov · 11:30 WIB — 1-Kenapa Jari Keriput di Air.mp4 (0:31)
 Judul: Kenapa Jari Keriput di Air? 🖐️💧
-Deskripsi: Pernah heran kenapa ujung jari jadi keriput kayak kismis habis berendam? 🖐️💧 Si biru bahas singkat apa yang sebenarnya terjadi di jari kita, kenapa tubuh melakukannya, dan kapan keriput begini perlu dicek. Info umum, bukan pengganti saran dokter. Kamu tim berendam lama atau tim mandi kilat? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa jari keriput di air? Ternyata bukan karena kulit menyerap air 🖐️💧
+Keriput habis berendam atau berenang itu kerjaan saraf, dan ada dugaan kenapa tubuh melakukannya. Cek juga kapan jari keriput perlu diperiksa.
+Kamu tim berendam lama atau tim mandi kilat? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Hello Sehat, penyebab jari keriput setelah berendam di air — https://hellosehat.com/hidup-sehat/fakta-unik/penyebab-jari-keriput-setelah-berendam-di-air

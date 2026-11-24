@@ -7,10 +7,10 @@ const H = sceneById("hook").start;
 
 export const BEATS = {
   // hook: rapat hening → KRUUUK! → rekan menoleh → si biru membeku, pegang perut
-  growl: H + 0.9,
-  turn: H + 1.2,
-  freeze: H + 1.05,
-  hold: H + 1.45,
+  growl: H + 0.12,
+  turn: H + 0.45,
+  freeze: H + 0.25,
+  hold: H + 0.7,
   // p1: gelombang remasan → gelembung udara → blub; tepuk perut
   squeeze: beat("p1", "meremas", 2.7),
   push: beat("p1", "dorong", 3.1),

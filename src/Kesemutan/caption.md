@@ -2,7 +2,11 @@
 
 14 – kesemutan.mp4 (0:42)
 Judul: Kenapa Bisa Kesemutan? Ternyata Bukan Semut 🐜🦶
-Deskripsi: Duduk sila sebentar, pas berdiri kaki langsung "mati" dan nyut-nyutan? 🐜🦶 Si biru bahas singkat apa yang terjadi di saraf waktu kesemutan, cara cepat ngilanginnya, dan kapan perlu cek ke dokter. Info umum, bukan pengganti saran dokter. Kamu paling sering kesemutan di kaki atau di tangan? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa bisa kesemutan? Ternyata bukan karena semut 🐜🦶
+Ini yang terjadi di saraf waktu kaki atau tangan kesemutan, cara cepat ngilanginnya, dan kapan kesemutan perlu dicek ke dokter.
+Kamu paling sering kesemutan di kaki atau di tangan? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Alodokter, sering kesemutan, ini penyebabnya — https://www.alodokter.com/sering-kesemutan-ini-penyebabnya

@@ -2,7 +2,11 @@
 
 06 – hoaks-viral.mp4 (0:52)
 Judul: Kenapa Hoaks Lebih Cepat Viral daripada Fakta? Ternyata Ada Penelitiannya 🤓🚀
-Deskripsi: Kenapa kabar bohong bisa nyebar lebih cepat daripada fakta? 🤓🚀 Si biru bahas singkat temuan penelitian besar soal hoaks di media sosial dan kenapa otak kita gampang kepancing. Kamu pernah ketipu hoaks apa? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa hoaks lebih cepat viral daripada fakta? Ternyata ada penelitiannya 🤓🚀
+Studi besar di media sosial menemukan kabar bohong menyebar lebih cepat dan lebih jauh. Ini alasannya, plus cara simpel biar nggak ikut nyebarin hoaks.
+Kamu pernah ketipu hoaks apa? Tulis di komen ya 👇
+Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - MIT News: Study: On Twitter, false news travels faster than true stories — https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308

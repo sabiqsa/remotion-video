@@ -16,6 +16,11 @@ export type Line = {
   style: LineStyle;
   /** kata di narasi; bila ada voiceover, baris muncul tepat saat kata ini diucapkan */
   sync?: string;
+  /**
+   * true = baris sudah tampil penuh (termasuk blok kuning) sejak frame 0, tanpa muncul per kata.
+   * Dipakai untuk judul hook supaya frame pertama tidak kosong (penonton memutuskan swipe di <1 dtk).
+   */
+  instant?: boolean;
 };
 
 export const YELLOW = "#FFD400";
@@ -59,6 +64,8 @@ const WordLine: React.FC<{ line: Line; t: number; frame: number; fps: number }> 
 }) => {
   const tokens = tokenize(line.text);
   const base = STYLE[line.style];
+  // baris instan: anggap sudah lama muncul, jadi semua kata & blok kuning tampil penuh sejak frame 0
+  if (line.instant) line = { ...line, at: -2 };
 
   if (line.style === "tip") {
     const p = pr(t, line.at, 0.3, EASE.back);

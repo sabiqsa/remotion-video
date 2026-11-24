@@ -2,7 +2,11 @@
 
 Rab 25 Nov · 11:30 WIB — 3-Kenapa Bisa Cegukan.mp4 (0:30)
 Judul: Kenapa Bisa Cegukan? 😮‍💨
-Deskripsi: Lagi makan enak, tiba-tiba "hik!" 😮‍💨 Si biru bahas singkat apa yang terjadi di badan waktu cegukan, pemicu yang paling sering, cara meredakannya, dan kapan perlu ke dokter. Info umum, bukan pengganti saran dokter. Kamu tim tahan napas atau tim dikagetin? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa bisa cegukan? Ini penyebab cegukan dan cara menghilangkannya 😮‍💨
+Ternyata bunyi "hik!" datang dari dua bagian tubuh yang kompak kaget. Ada juga pemicu yang sering nggak disadari, dan kapan cegukan perlu dicek ke dokter.
+Kamu tim tahan napas atau tim dikagetin? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Alodokter, cegukan — https://www.alodokter.com/cegukan

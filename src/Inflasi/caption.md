@@ -2,7 +2,11 @@
 
 10 – inflasi.mp4 (0:50)
 Judul: Kenapa Harga Barang Naik Terus? 😱💸
-Deskripsi: Harga barang naik terus, gaji kok segitu-segitu aja? 😱💸 Si biru bahas singkat apa itu inflasi, dari mana datangnya, dan kenapa sedikit inflasi justru dianggap normal. Info umum, bukan saran keuangan. Dulu waktu kecil uang jajan kamu berapa? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa harga barang naik terus? Ini penjelasan inflasi yang gampang 😱💸
+Ternyata inflasi punya beberapa penyebab utama, dan inflasi kecil justru dianggap normal. Plus apa artinya buat uang jajan dan gajimu.
+Dulu waktu kecil uang jajan kamu berapa? Tulis di komen ya 👇
+Info umum, bukan saran keuangan. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Bank Indonesia, penjelasan inflasi — https://www.bi.go.id/id/fungsi-utama/moneter/inflasi/default.aspx

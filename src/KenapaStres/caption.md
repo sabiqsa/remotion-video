@@ -2,7 +2,11 @@
 
 13 – kenapa-stres.mp4 (0:50)
 Judul: Kenapa Bisa Stres? Ini 3 Hal yang Terjadi di Tubuhmu 😵‍💫
-Deskripsi: Cuma lihat chat dari bos, jantung langsung deg-degan? 😵‍💫 Si biru bahas singkat apa yang terjadi di otak dan tubuh waktu stres, plus cara cepat menenangkannya. Info umum, bukan pengganti saran dokter. Kamu paling sering stres karena kerjaan atau duit? Tulis di komen 👇 Follow @day.one.eight untuk info lainnya!
+Deskripsi:
+Kenapa kita bisa stres? Ini yang terjadi di tubuh waktu stres 😵‍💫
+Ternyata stres itu alarm tubuh: dari otak, hormon, sampai jantung yang deg-degan. Plus cara cepat menenangkan diri.
+Kamu paling sering stres karena kerjaan atau duit? Tulis di komen ya 👇
+Info umum, bukan pengganti saran dokter. Follow @day.one.eight buat fakta kecil lainnya!
 
 Sumber:
 - Alodokter, stres — https://www.alodokter.com/stres
