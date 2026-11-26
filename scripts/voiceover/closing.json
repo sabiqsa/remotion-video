@@ -1,0 +1,7 @@
+{
+  "out": "public/vo/closing",
+  "module": "src/brand/closingVo.generated.ts",
+  "clips": {
+    "closing": "like, komen, subscribe ya!"
+  }
+}

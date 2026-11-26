@@ -2,7 +2,7 @@
 // Konten diringkas dari artikel Alodokter dengan kata-kata sendiri.
 // Tandai kata kunci dengan *bintang* agar diberi highlight kuning.
 
-import { PIXEL_CLOSING_SECONDS } from '../brand/BrandClosingPixel';
+import { PIXEL_CLOSING_SHORT_SECONDS } from '../brand/BrandClosingPixel';
 
 export const FPS = 60;
 
@@ -38,8 +38,8 @@ const scenes: Omit<Scene, 'start'>[] = [
     id: 'hook',
     duration: 3,
     lines: [
-      { text: 'habis makan', at: 0.15, sync: 'habis', style: 'title' },
-      { text: 'langsung *ngantuk?*', at: 0.4, sync: 'langsung', style: 'title' },
+      { text: 'habis makan', at: 0.15, sync: 'habis', style: 'title', instant: true },
+      { text: 'langsung *ngantuk?*', at: 0.4, sync: 'langsung', style: 'title', instant: true },
       { text: 'bukan karena kamu malas kok', at: 1.35, sync: 'bukan', style: 'note' },
     ],
   },
@@ -174,7 +174,7 @@ export const sceneById = (id: SceneId): Scene =>
 
 /** Detik akhir konten (sebelum closing). Sumber tampil sebagai watermark. */
 export const CONTENT_SECONDS = SCENES.reduce((a, s) => a + s.duration, 0);
-export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
+export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook yang dipakai sebagai cover (judul tampil penuh + aksi karakter):

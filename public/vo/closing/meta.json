@@ -1,0 +1,33 @@
+{
+  "closing": {
+    "file": "vo/closing/closing.wav",
+    "duration": 2.18,
+    "source": [
+      0.16,
+      2.34
+    ],
+    "match": 0.63,
+    "words": [
+      {
+        "word": "like,",
+        "start": 0.12,
+        "end": 0.654
+      },
+      {
+        "word": "komen,",
+        "start": 0.654,
+        "end": 1.188
+      },
+      {
+        "word": "subscribe",
+        "start": 1.188,
+        "end": 1.777
+      },
+      {
+        "word": "ya!",
+        "start": 1.777,
+        "end": 2.18
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@
 //   menit), lalu pulih penuh.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
-import { PIXEL_CLOSING_SECONDS } from "../brand/BrandClosingPixel";
+import { PIXEL_CLOSING_SHORT_SECONDS } from "../brand/BrandClosingPixel";
 import { VO_LEAD, wordTime } from "../brand/voiceover";
 import type { Line } from "../brand/WordText";
 import { VO } from "./vo.generated";
@@ -32,8 +32,8 @@ const scenes: Omit<Scene, "start">[] = [
     id: "hook",
     duration: 4.6,
     lines: [
-      { text: "main hp di gelap", at: 0.15, sync: "kenapa", style: "body" },
-      { text: "*bahaya?*", at: 1.2, sync: "gelap", style: "title" },
+      { text: "main hp di gelap", at: 0.15, sync: "kenapa", style: "body", instant: true },
+      { text: "*bahaya?*", at: 1.2, sync: "gelap", style: "title", instant: true },
       { text: "katanya bikin minus 👀", at: 3.0, sync: "katanya", style: "note" },
     ],
   },
@@ -91,7 +91,7 @@ const scenes: Omit<Scene, "start">[] = [
     duration: 4.0,
     lines: [
       { text: "kamu *tim mana?*", at: 0.15, sync: "kamu", style: "title" },
-      { text: "tulis di komen 👇", at: 3.0, sync: "tulis", style: "note" },
+      { text: "komen & tag temenmu 👇", at: 3.0, sync: "tulis", style: "note" },
     ],
   },
 ];
@@ -129,7 +129,7 @@ export const beat = (id: SceneId, word: string | undefined, fallback: number, af
 export const END = (id: SceneId) => sceneById(id).start + sceneById(id).duration;
 
 export const CONTENT_SECONDS = SCENES.reduce((a, s) => a + s.duration, 0);
-export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
+export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + wajah syok diterangi HP + stempel "MINUS?!"):

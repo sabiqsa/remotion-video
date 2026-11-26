@@ -2,7 +2,7 @@
 // Diringkas dengan kata-kata sendiri dari Hello Sehat, Alodokter, Antara, CNN Indonesia.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
-import { PIXEL_CLOSING_SECONDS } from "../brand/BrandClosingPixel";
+import { PIXEL_CLOSING_SHORT_SECONDS } from "../brand/BrandClosingPixel";
 import { VO_LEAD, wordTime } from "../brand/voiceover";
 import type { Line } from "../brand/WordText";
 import { VO } from "./vo.generated";
@@ -39,7 +39,7 @@ const scenes: Omit<Scene, "start">[] = [
     duration: 4.4,
     lines: [
       { text: "review jujur: americano ☕", at: 0.15, sync: "review", style: "note" },
-      { text: "habis ngopi kok *ngantuk?*", at: 2.4, sync: "lho", style: "title" },
+      { text: "habis ngopi kok *ngantuk?*", at: 2.4, sync: "lho", style: "title", instant: true },
     ],
   },
   {
@@ -144,7 +144,7 @@ const scenes: Omit<Scene, "start">[] = [
     duration: 4.8,
     lines: [
       { text: "tim *mana?*", at: 0.15, sync: "kamu", style: "title" },
-      { text: "tulis di komen 👇", at: 2.8, sync: "tulis", style: "note" },
+      { text: "komen & tag temenmu 👇", at: 2.8, sync: "tulis", style: "note" },
     ],
   },
 ];
@@ -184,7 +184,7 @@ export const beat = (id: SceneId, word: string | undefined, fallback: number, af
 export const END = (id: SceneId) => sceneById(id).start + sceneById(id).duration;
 
 export const CONTENT_SECONDS = SCENES.reduce((a, s) => a + s.duration, 0);
-export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
+export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook yang dipakai sebagai cover (judul tampil penuh + aksi karakter):

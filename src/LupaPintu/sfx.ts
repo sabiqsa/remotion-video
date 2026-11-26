@@ -1,4 +1,6 @@
 // Daftar efek suara (dipisah dari komponen supaya bisa dicek terukur tanpa React).
+// Variasi SoundKit (CC0) sejak 26 Nov 2026 — lihat src/lib/soundkit.ts.
+import { pickSk, sk } from "../lib/soundkit";
 import { BEATS } from "./beats";
 import { SCENES } from "./script";
 
@@ -12,20 +14,20 @@ const steps = (from: number, to: number) => {
 /** Efek suara: [detik, file, volume]. Puncak file −6 dBFS; narasi di-duck saat efek berbunyi. */
 export const SFX: [number, string, number][] = [
   // whoosh kecil tiap pergantian scene (transisi whip)
-  ...SCENES.slice(1).map((s): [number, string, number] => [s.start - 0.05, "whoosh", 0.18]),
+  ...SCENES.slice(1).map((s, i): [number, string, number] => [s.start - 0.08, sk(pickSk("whoosh", "LupaPintu", i * 5)), 0.16]),
   ...[...steps(BEATS.walk1, BEATS.stop1), ...steps(BEATS.walk2, BEATS.stop2), ...steps(BEATS.walk3, BEATS.stop3)].map((t): [number, string, number] => [t, "tick", 0.14]),
-  [BEATS.door1 + 0.08, "pop", 0.35],
+  [BEATS.door1 + 0.08, sk("plop-2"), 0.3],
   [BEATS.huh, "boing", 0.25],
   [BEATS.scratch, "srek", 0.22],
-  [BEATS.ep1, "switch", 0.25],
-  [BEATS.cut, "click", 0.4],
-  [BEATS.ep2, "switch", 0.25],
-  [BEATS.lock, "click", 0.35],
-  [BEATS.empty, "tick", 0.25],
+  [BEATS.ep1, sk("radio-static-transition"), 0.16],
+  [BEATS.cut, sk("camera-shutter-snap"), 0.3],
+  [BEATS.ep2, sk("glitch-transition-fx"), 0.16],
+  [BEATS.lock, sk("light-switch-click-off"), 0.3],
+  [BEATS.empty, sk("error-notification-tone"), 0.15],
   [BEATS.tap, "thud", 0.2],
-  [BEATS.bulb, "ding", 0.35],
-  [BEATS.say, "pop", 0.25],
-  [BEATS.door3 + 0.08, "ding", 0.25],
-  [BEATS.teamA, "click", 0.45],
-  [BEATS.teamB, "click", 0.5],
+  [BEATS.bulb, sk("bright-notification-chime"), 0.25],
+  [BEATS.say, sk("vocal-bubble-pop"), 0.25],
+  [BEATS.door3 + 0.08, sk("affirmative-decision-chime"), 0.22],
+  [BEATS.teamA, sk("mouse-release"), 0.4],
+  [BEATS.teamB, sk("mouse-click-crisp"), 0.4],
 ];

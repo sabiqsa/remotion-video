@@ -1,6 +1,7 @@
 // Varian pixel art dari closing @day.one.eight (eksperimen).
 // Semua gerak dikuantisasi ke 12 langkah/detik (gaya sprite), rata tengah.
-// Durasi 4 detik. Setelah ~2.8 detik semuanya DIAM.
+// Sejak 26 Nov 2026: CTA "like, komen, subscribe" — 3 tombol diketuk pas katanya diucapkan.
+// Pakai durasi PIXEL_CLOSING_SHORT_SECONDS (2.9 dtk). Setelah ~2.2 dtk semuanya DIAM.
 
 import { loadFont } from "@remotion/google-fonts/PixelifySans";
 import { Audio } from "@remotion/media";
@@ -80,6 +81,37 @@ export const HAND = [
 
 const CHECK = ["......##", ".....##.", "##..##..", ".####...", "..##...."];
 
+const ICON_LIKE = [
+  ".##...##.",
+  "####.####",
+  "#########",
+  "#########",
+  ".#######.",
+  "..#####..",
+  "...###...",
+  "....#....",
+];
+const ICON_KOMEN = [
+  "#########",
+  "#########",
+  "##.#.#.##",
+  "#########",
+  "#########",
+  ".##......",
+  "##.......",
+  "#........",
+];
+const ICON_SUB = [
+  "....#....",
+  "...###...",
+  "..#####..",
+  "..#####..",
+  ".#######.",
+  ".#######.",
+  "#########",
+  "...###...",
+];
+
 export const Sprite: React.FC<{ map: string[]; px: number; colors: Record<string, string> }> = ({
   map,
   px,
@@ -156,7 +188,7 @@ const SPARKLES = [
   { x: 0.54, y: 0.38, start: 0.76 },
 ];
 
-/** Suara ajakan bawaan closing ("follow day one eight untuk info lainnya"). */
+/** Suara ajakan bawaan closing ("like, komen, subscribe ya!", 2.18 dtk). Versi lama: sfx/closing-vo-follow.wav. */
 export const CLOSING_VOICE = "sfx/closing-vo.wav";
 
 type Props = {
@@ -173,7 +205,7 @@ export const BrandClosingPixel: React.FC<Props> = ({
   sound = true,
   voice = true,
   logoSrc,
-  ctaLabel = "jangan lupa follow",
+  ctaLabel = "jangan lupa like, komen & subscribe",
   accent = BRAND_YELLOW,
 }) => {
   const frame = useCurrentFrame();
@@ -181,45 +213,75 @@ export const BrandClosingPixel: React.FC<Props> = ({
   const T = stepped(frame, fps, STEPS) / fps; // waktu terkuantisasi (detik)
 
   // Logo: resolusi naik bertahap 4 -> 8 -> 16 -> 32 lalu berhenti.
-  const grid = T < 0 ? 0 : T < 0.12 ? 4 : T < 0.25 ? 8 : T < 0.38 ? 16 : 32;
+  const grid = T < 0 ? 0 : T < 0.08 ? 4 : T < 0.16 ? 8 : T < 0.24 ? 16 : 32;
 
   // Wordmark diketik 2 huruf per langkah.
   const totalChars = WORDMARK.join("").length;
-  const typed = Math.max(0, Math.min(totalChars, (stepSince(T, 0.45) + 1) * 2));
+  const TYPE_AT = 0.25;
+  const typed = Math.max(0, Math.min(totalChars, (stepSince(T, TYPE_AT) + 1) * 3));
   const typingDone = typed >= totalChars;
-  const cursorOn = !typingDone && stepSince(T, 0.45) >= 0 && Math.floor(T * 6) % 2 === 0;
+  const cursorOn = !typingDone && stepSince(T, TYPE_AT) >= 0 && Math.floor(T * 6) % 2 === 0;
 
   // Garis blok: 13 blok, muncul dari tengah 1 blok tiap sisi per langkah.
   const RULE_BLOCKS = 13;
-  const ruleHalf = Math.max(0, Math.min(6, stepSince(T, 1.0)));
+  const RULE_AT = 0.5;
+  const ruleHalf = Math.max(0, Math.min(6, stepSince(T, RULE_AT)));
 
-  const labelOn = T >= 1.25;
-  const labelShift = stepSince(T, 1.25) === 0 ? P : 0;
-  const pillScale = pop(T, 1.35);
-  const btnScale = pop(T, 1.7);
+  const labelOn = T >= 0.55;
+  const labelShift = stepSince(T, 0.55) === 0 ? P : 0;
+  const pillScale = pop(T, 0.6);
 
-  // Aksi tap
-  const TAP = 2.33;
-  const followed = T >= TAP + 1 / STEPS;
-  const pressed = T >= TAP && T < TAP + 2 / STEPS;
-  const HAND_PATH: [number, number][] = [
-    [300, 260],
-    [190, 160],
-    [80, 60],
-    [24, 18],
-  ];
-  const handStep = stepSince(T, 2.0);
-  const handLeave = stepSince(T, 2.6);
+  // Suara mulai VOICE_AT; tiap tombol diketuk tepat saat katanya diucapkan
+  // ("like" ±0.13, "komen" ±0.67, "subscribe" ±1.29 dtk di dalam klip).
+  const VOICE_AT = 0.6;
+  const TAPS = [0.83, 1.33, 1.92];
+  const BTN_W = 230;
+  const BTN_H = 150;
+  const BTN_GAP = 36;
+  const ROW_W = BTN_W * 3 + BTN_GAP * 2;
+  const btnCx = (i: number) => BTN_W / 2 + i * (BTN_W + BTN_GAP);
+  const btnScales = [0, 1, 2].map((i) => pop(T, 0.62 + i * 0.05));
+  const done = TAPS.map((t) => T >= t + 1 / STEPS);
+  const pressedAt = TAPS.map((t) => T >= t && T < t + 2 / STEPS);
+  const releaseAt = (i: number) => TAPS[i] + 2 / STEPS;
+
+  // Kursor tangan: masuk ke tombol 1, lompat ke tombol berikutnya setelah tiap tap, lalu keluar.
+  const TIP: [number, number] = [24, 18];
   let handPos: [number, number] | null = null;
-  if (handLeave >= 0) {
-    handPos = handLeave === 0 ? [80, 120] : handLeave === 1 ? [200, 300] : null;
-  } else if (handStep >= 0) {
-    handPos = HAND_PATH[Math.min(handStep, HAND_PATH.length - 1)];
+  const enter = stepSince(T, TAPS[0] - 3 / STEPS);
+  const leave = stepSince(T, releaseAt(2));
+  if (leave >= 0) {
+    const ENTER_OUT: [number, number][] = [
+      [80, 120],
+      [200, 300],
+    ];
+    handPos = leave < 2 ? [btnCx(2) + ENTER_OUT[leave][0], BTN_H / 2 + ENTER_OUT[leave][1]] : null;
+  } else if (enter >= 0) {
+    const k = done.filter(Boolean).length; // tombol tujuan sekarang
+    const target = Math.min(k, 2);
+    const moving = k > 0 && k < 3 && stepSince(T, releaseAt(k - 1)) === 0;
+    if (k === 0 && enter < 3) {
+      const IN: [number, number][] = [
+        [300, 260],
+        [150, 120],
+        TIP,
+      ];
+      handPos = [btnCx(0) + IN[enter][0], BTN_H / 2 + IN[enter][1]];
+    } else if (moving) {
+      handPos = [(btnCx(k - 1) + btnCx(k)) / 2 + TIP[0], BTN_H / 2 - 40];
+    } else {
+      handPos = [btnCx(target) + TIP[0], BTN_H / 2 + TIP[1]];
+    }
   }
-  const handDown = pressed ? 8 : 0;
-  const burstStep = stepSince(T, TAP + 1 / STEPS);
+  const handDown = pressedAt.some(Boolean) ? 8 : 0;
   // Frame pertama saat visual tap muncul (mengikuti kuantisasi langkah).
-  const tapFrame = Math.ceil((TAP * fps) / (fps / STEPS) - 1e-6) * (fps / STEPS);
+  const tapFrame = (t: number) => Math.ceil((t * fps) / (fps / STEPS) - 1e-6) * (fps / STEPS);
+
+  const BUTTONS = [
+    { icon: ICON_LIKE, label: "like", doneLabel: "liked", doneIcon: "#E5342B" },
+    { icon: ICON_KOMEN, label: "komen", doneLabel: "komen", doneIcon: BRAND_BG },
+    { icon: ICON_SUB, label: "subscribe", doneLabel: "subscribed", doneIcon: BRAND_BG },
+  ];
 
   const center: React.CSSProperties = {
     display: "flex",
@@ -229,7 +291,7 @@ export const BrandClosingPixel: React.FC<Props> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: BRAND_BG, fontFamily: PIXEL_FONT }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 290, ...center }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 240, ...center }}>
         {/* logo */}
         <div style={{ position: "relative", width: LOGO, height: LOGO }}>
           {grid > 0 ? (
@@ -298,7 +360,7 @@ export const BrandClosingPixel: React.FC<Props> = ({
         <div style={{ display: "flex", gap: 6, marginTop: 40, height: 16 }}>
           {new Array(RULE_BLOCKS).fill(0).map((_, i) => {
             const d = Math.abs(i - (RULE_BLOCKS - 1) / 2);
-            const on = stepSince(T, 1.0) >= 0 && d <= ruleHalf;
+            const on = stepSince(T, RULE_AT) >= 0 && d <= ruleHalf;
             return (
               <div
                 key={i}
@@ -337,65 +399,80 @@ export const BrandClosingPixel: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* tombol follow + aksi */}
-        <div style={{ position: "relative", marginTop: 52 }}>
-          <div
-            style={{
-              transform: `scale(${btnScale}) translateY(${pressed ? 8 : 0}px)`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 430,
-              height: 88,
-              ...pixelBox(
-                followed ? accent : "#FFFFFF",
-                pressed ? null : followed ? SHADOW : "#8E8E93",
-                pressed ? 0 : P,
-              ),
-              color: BRAND_BG,
-              fontSize: 50,
-              fontWeight: 700,
-            }}
-          >
-            {followed ? (
-              <div style={{ marginRight: 18 }}>
-                <Sprite map={CHECK} px={6} colors={{ "#": BRAND_BG }} />
-              </div>
-            ) : (
-              <span style={{ marginRight: 16 }}>+</span>
-            )}
-            {followed ? "following" : "follow"}
-          </div>
+        {/* tombol like / komen / subscribe + aksi */}
+        <div style={{ position: "relative", marginTop: 52, width: ROW_W, height: BTN_H }}>
+          {BUTTONS.map((btn, i) => {
+            const on = done[i];
+            const down = pressedAt[i];
+            const burst = stepSince(T, TAPS[i] + 1 / STEPS);
+            return (
+              <React.Fragment key={btn.label}>
+                <div
+                  style={{
+                    position: "absolute",
+                    left: i * (BTN_W + BTN_GAP),
+                    top: 0,
+                    width: BTN_W,
+                    height: BTN_H,
+                    transform: `scale(${btnScales[i]}) translateY(${down ? 8 : 0}px)`,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 14,
+                    ...pixelBox(
+                      on ? accent : "#FFFFFF",
+                      down ? null : on ? SHADOW : "#8E8E93",
+                      down ? 0 : P,
+                    ),
+                    color: BRAND_BG,
+                    fontSize: 36,
+                    fontWeight: 700,
+                  }}
+                >
+                  <Sprite map={btn.icon} px={7} colors={{ "#": on ? btn.doneIcon : BRAND_BG }} />
+                  <div style={{ display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
+                    {on && i === 2 ? (
+                      <div style={{ marginRight: 8 }}>
+                        <Sprite map={CHECK} px={4} colors={{ "#": BRAND_BG }} />
+                      </div>
+                    ) : null}
+                    {on ? btn.doneLabel : btn.label}
+                  </div>
+                </div>
 
-          {/* kotak pixel memancar saat tap */}
-          {burstStep >= 0 && burstStep < 4
-            ? new Array(8).fill(0).map((_, i) => {
-                const a = (i / 8) * Math.PI * 2;
-                const r = 70 + burstStep * 40;
-                const size = burstStep === 3 ? 8 : 16;
-                return (
-                  <div
-                    key={i}
-                    style={{
-                      position: "absolute",
-                      left: 215 + Math.cos(a) * r * 2.6 - size / 2,
-                      top: 44 + Math.sin(a) * r * 0.9 - size / 2,
-                      width: size,
-                      height: size,
-                      background: i % 2 ? accent : "#ffffff",
-                    }}
-                  />
-                );
-              })
-            : null}
+                {/* kotak pixel memancar saat tap */}
+                {burst >= 0 && burst < 4
+                  ? new Array(8).fill(0).map((_, j) => {
+                      const a = (j / 8) * Math.PI * 2;
+                      const r = 60 + burst * 30;
+                      const size = burst === 3 ? 8 : 14;
+                      return (
+                        <div
+                          key={j}
+                          style={{
+                            position: "absolute",
+                            left: btnCx(i) + Math.cos(a) * r * 1.5 - size / 2,
+                            top: BTN_H / 2 + Math.sin(a) * r * 1.1 - size / 2,
+                            width: size,
+                            height: size,
+                            background: j % 2 ? accent : "#ffffff",
+                          }}
+                        />
+                      );
+                    })
+                  : null}
+              </React.Fragment>
+            );
+          })}
 
           {/* kursor tangan pixel */}
           {handPos ? (
             <div
               style={{
                 position: "absolute",
-                left: 215 - 4.5 * 7 + handPos[0],
-                top: 44 + handPos[1] + handDown,
+                left: handPos[0] - 4.5 * 7,
+                top: handPos[1] + handDown,
               }}
             >
               <Sprite map={HAND} px={7} colors={{ "#": "#111111", W: "#ffffff" }} />
@@ -405,15 +482,17 @@ export const BrandClosingPixel: React.FC<Props> = ({
       </div>
 
       {voice ? (
-        <Sequence from={Math.round(0.25 * fps)} name="suara ajakan" layout="none">
+        <Sequence from={Math.round(VOICE_AT * fps)} name="suara ajakan" layout="none">
           <Audio src={staticFile(typeof voice === "string" ? voice : CLOSING_VOICE)} />
         </Sequence>
       ) : null}
-      {sound ? (
-        <Sequence from={tapFrame} name="sfx klik" layout="none">
-          <Audio src={staticFile("sfx/click.wav")} volume={0.6} />
-        </Sequence>
-      ) : null}
+      {sound
+        ? TAPS.map((t, i) => (
+            <Sequence key={i} from={tapFrame(t)} name={`sfx klik ${i + 1}`} layout="none">
+              <Audio src={staticFile("sfx/click.wav")} volume={0.5} />
+            </Sequence>
+          ))
+        : null}
     </AbsoluteFill>
   );
 };

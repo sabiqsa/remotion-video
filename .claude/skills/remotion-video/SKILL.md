@@ -138,6 +138,8 @@ Data "upil asin": 63,7% penonton bertahan (36,3% swipe), rata-rata ditonton 0:26
 - **Penutup pendek:** `CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS` (2.9 dtk), bukan 4 dtk. Isinya tetap utuh.
 - **Ajakan share:** catatan di scene komen ditulis "komen & tag temenmu 👇".
 - Durasi total tetap ±30 dtk.
+- **Berlaku untuk semua video, termasuk yang lama.** Sejak 24 Nov 2026, source video week 3 (01–14) dan week 4 sudah memakai hook instan, penutup 2.9 dtk, dan ajakan tag. Untuk hook dua baris (mis. "makanan panas, / langsung *ditiup?*"), baris `body` dan `title`-nya **sama-sama** `instant`. Baris `note` pembalik ("padahal …") tetap muncul saat diucapkan.
+- **Catatan evaluasi:** durasi video week 3 masih 40–75 dtk (dibuat sebelum aturan 30 dtk). Kalau nanti dipotong ulang, mulailah dari video dengan retensi terburuk di YouTube Studio. Video yang sudah diupload **jangan di-reupload** dengan file yang sama atau mirip (risiko konten duplikat); buat versi 2 dengan hook dan potongan baru.
 - Setelah retensi per detik muncul di YouTube Studio (±2 hari), cari detik penonton kabur lalu perbaiki pola di sana.
 
 ### Kepadatan gerak (wajib sejak video "kentut bau", 23 Nov 2026)
@@ -196,6 +198,26 @@ Alternatif: user membuat suara sendiri di tool TTS pihak ketiga dari transkrip `
 - Efek suara pendek perlu durasi file ≥0.5 dtk (dipadding hening) agar sempat diputar di preview. `assets/scripts/make_sfx.py` membangkitkan `click.wav` tanpa dependency; salin ke `scripts/` lalu `python3 scripts/make_sfx.py`.
 - **Cek puncak setelah render** (`ebur128=peak=true`). Kalau melewati −1.5 dBFS, cari detiknya dengan `astats` per 0.1 dtk. Biasanya penyebabnya SFX yang jatuh tepat di kata narasi, misalnya klik tombol komen di kata "ketularan" atau dengung nyamuk di hook. Turunkan volume SFX itu ke 0.12–0.5, lalu render ulang.
 - Suara belum bisa diverifikasi tanpa didengar — sebutkan itu saat serah terima dan minta user mengecek di Studio.
+
+### Pustaka SFX: SoundKit (225 efek, CC0)
+
+Sejak 26 Nov 2026 tersedia **225 efek suara SoundKit** (soundza.com, CC0, tanpa atribusi) di `public/sfx/soundkit/<kategori>/<nama>.wav`, dengan katalog bertipe di `src/lib/soundkit.ts`. Level sudah disamakan dengan SFX lama (puncak −6 dBFS, mono, ≥0.5 dtk), jadi volume `0.15–0.5` di `sfx.ts` tetap berlaku.
+
+Kategori: `whoosh` (37), `riser` (29), `chime` (21), `click` (19), `pop` (18), `glitch` (17), `crash` (16), `error` (15), `sting` (14), `sparkle` (14), `camera` (12), `hit` (9), `typing` (4). Daftar nama + deskripsi singkat ada di `SOUNDKIT`.
+
+```ts
+import { pickSk, sk, skAt } from "../lib/soundkit";
+skAt(BEATS.reveal, "cinematic-braam", 0.3)          // titik hit (syncMs) jatuh tepat di ketukan
+[BEATS.pop, sk("cartoon-pop"), 0.3]                  // mulai tepat di ketukan
+skAt(t, pickSk("whoosh", "NamaVideo", i), 0.18)      // variasi deterministik per video
+```
+
+Aturan **variasi** (permintaan user, 26 Nov 2026: "biar lebih variatif"):
+- Tiap video baru wajib memakai **minimal 6 suara SoundKit berbeda**, dicampur dengan SFX lama yang cocok (pret, growl, sneeze, dll.).
+- Whoosh transisi antar scene jangan satu file yang sama terus. Pakai `pickSk("whoosh", "<IdVideo>", i)` per transisi, atau pilih 2–3 whoosh yang berbeda.
+- Pilih sesuai momen: pop/sparkle untuk teks/ikon muncul, `hit`/`crash` untuk benturan, `error` untuk "salah"/mitos, `chime` untuk tips/jawaban benar, `riser` sebelum reveal, `glitch` untuk topik HP/otak/teknologi, `camera` untuk foto/kertas.
+- Jangan pakai suara yang sama persis untuk momen utama (hook, reveal) dua video berturut-turut.
+- Riser/braam panjang: kecilkan volume (≤0.25) dan cek peak setelah render (≤ −1.5 dBFS).
 
 ## Watermark sumber
 
@@ -308,28 +330,27 @@ import { BoneOverride, Character3D } from "../brand/Character3D";
 
 ## Closing: `BrandClosingPixel` (standar)
 
-4 detik (`PIXEL_CLOSING_SECONDS`), rata tengah, gaya pixel art: semua gerak dikuantisasi 12 langkah/detik, font **Pixelify Sans** huruf kecil (via `@remotion/google-fonts`).
+**2.9 detik** (`PIXEL_CLOSING_SHORT_SECONDS`), rata tengah, gaya pixel art: semua gerak dikuantisasi 12 langkah/detik, font **Pixelify Sans** huruf kecil (via `@remotion/google-fonts`). CTA sejak 26 Nov 2026: **like, komen & subscribe** (bukan lagi "follow").
 
 | Detik | Yang terjadi |
 |---|---|
-| 0.0–0.4 | Logo bulan (`public/logo.png`) terbentuk dari blok 4×4 → 8×8 → 16×16 → 32×32 |
-| 0.45–1.0 | "day. one. eight" diketik 2 huruf per langkah + kursor blok |
-| 0.6–0.9 | Tiga kilau pixel berkedip di posisi bintang logo |
-| 1.0–1.5 | Garis 13 blok muncul dari tengah, label "jangan lupa follow" |
-| 1.35 | Pill kuning **@day.one.eight** pop |
-| 1.7 | Tombol putih "+ follow" pop |
-| 2.0–2.8 | Kursor tangan pixel melompat masuk, tap (frame 140 → `click.wav`), tombol jadi "✓ following" kuning, 8 kotak memancar, tangan keluar |
-| 2.8–4.0 | Semua diam |
+| 0.0–0.25 | Logo bulan (`public/logo.png`) terbentuk dari blok 4×4 → 8×8 → 16×16 → 32×32 |
+| 0.25–0.7 | "day. one. eight" diketik 3 huruf per langkah + kursor blok |
+| 0.5–0.6 | Garis 13 blok, label "jangan lupa like, komen & subscribe", pill kuning **@day.one.eight** |
+| 0.62–0.72 | Tiga tombol pixel pop: ♥ like · 💬 komen · 🔔 subscribe |
+| 0.83 / 1.33 / 1.92 | Kursor tangan mengetuk tiap tombol **tepat saat katanya diucapkan** → tombol kuning + klik + 8 kotak memancar ("liked", hati merah; "✓ subscribed") |
+| 2.1–2.9 | Tangan keluar, semua diam |
 
 ```tsx
-import { BrandClosingPixel, PIXEL_CLOSING_SECONDS } from "../brand/BrandClosingPixel";
-<Sequence from={sec(contentSeconds, fps)} durationInFrames={sec(PIXEL_CLOSING_SECONDS, fps)} name="closing">
+import { BrandClosingPixel, PIXEL_CLOSING_SHORT_SECONDS } from "../brand/BrandClosingPixel";
+<Sequence from={sec(contentSeconds, fps)} durationInFrames={sec(PIXEL_CLOSING_SHORT_SECONDS, fps)} name="closing">
   <BrandClosingPixel />
 </Sequence>
 ```
 
-- **Suara bawaan**: ajakan "follow day one eight untuk info lainnya" (`public/sfx/closing-vo.wav`, mulai 0.25 dtk) + klik di tap. Jadi closing sudah bersuara di mana pun dipakai — **jangan** tambahkan narasi closing lagi di video.
-- Prop: `ctaLabel` (default "jangan lupa follow"), `sound={false}` tanpa klik, `voice={false}` tanpa suara ajakan (atau `voice="path/di/public.wav"` untuk suara lain), `logoSrc` untuk logo lain. Handle selalu `@day.one.eight`.
+- **Suara bawaan**: "like, komen, subscribe ya!" (`public/sfx/closing-vo.wav`, 2.18 dtk, mulai 0.6 dtk, selesai 2.78 dtk; dibuat lewat voicebox `scripts/voiceover/closing.json` seed 42 lalu dimaster `match_voiceover.mjs`) + 3 klik. Jadi closing sudah bersuara di mana pun dipakai — **jangan** tambahkan narasi closing lagi di video. Kalau suaranya dibuat ulang, sesuaikan `TAPS` di komponen dengan waktu kata yang baru. Suara lama "follow …" disimpan di `public/sfx/closing-vo-follow.wav`.
+- Jangan panjangkan closing lebih dari 2.9 dtk (penonton swipe di logo); kalau CTA berubah, pendekkan kalimatnya, bukan durasinya.
+- Prop: `ctaLabel` (default "jangan lupa like, komen & subscribe"), `sound={false}` tanpa klik, `voice={false}` tanpa suara ajakan (atau `voice="path/di/public.wav"` untuk suara lain), `logoSrc` untuk logo lain. Handle selalu `@day.one.eight`.
 - Durasi komposisi = konten + closing.
 - `BrandClosing` (versi halus, Helvetica, 4 dtk) tetap tersedia sebagai alternatif bila user memintanya.
 

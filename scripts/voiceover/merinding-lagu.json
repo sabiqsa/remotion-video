@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/merinding-lagu",
+  "module": "src/MerindingLagu/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa dengar lagu bisa bikin merinding?",
+    "p1": "pertama, otakmu kena kejutan. pas lagu tiba-tiba naik, atau ada suara baru masuk.",
+    "p2": "kedua, otak langsung ngeluarin dopamin, zat rasa senang.",
+    "p3": "ketiga, tubuh bereaksi kayak lagi kaget, bulu kuduk pun berdiri.",
+    "tips": "tapi gak semua orang bisa ngerasain ini, lho.",
+    "komen": "kamu tim gampang merinding, atau tim biasa aja? tulis di komen."
+  }
+}

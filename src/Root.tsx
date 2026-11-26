@@ -35,6 +35,8 @@ import { FPS as PB_FPS, TOTAL_SECONDS as PB_TOTAL } from "./PerutBunyi/script";
 import { EsKrim } from "./EsKrim";
 import { FPS as EK_FPS, TOTAL_SECONDS as EK_TOTAL } from "./EsKrim/script";
 import { Menguap } from "./Menguap";
+import { MerindingLagu } from "./MerindingLagu";
+import { FPS as ML_FPS, TOTAL_SECONDS as ML_TOTAL } from "./MerindingLagu/script";
 import { FPS as MG_FPS, TOTAL_SECONDS as MG_TOTAL } from "./Menguap/script";
 import { LupaPintu } from "./LupaPintu";
 import { FPS as LP_FPS, TOTAL_SECONDS as LP_TOTAL } from "./LupaPintu/script";
@@ -50,7 +52,7 @@ import { FPS as KN_FPS, TOTAL_SECONDS as KN_TOTAL } from "./KopiNgantuk/script";
 import { MasukAngin } from "./MasukAngin";
 import { FPS as MA_FPS, TOTAL_SECONDS as MA_TOTAL } from "./MasukAngin/script";
 import { BrandClosing, BRAND_CLOSING_SECONDS } from "./brand/BrandClosing";
-import { BrandClosingPixel, PIXEL_CLOSING_SECONDS } from "./brand/BrandClosingPixel";
+import { BrandClosingPixel, PIXEL_CLOSING_SHORT_SECONDS } from "./brand/BrandClosingPixel";
 import { CharacterLineup } from "./brand/CharacterLineup";
 import { ChannelBanner, ChannelWatermark, ProfilePicture } from "./brand/ChannelArt";
 import { FaceSheet } from "./brand/FaceSheet";
@@ -257,6 +259,14 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="MerindingLagu"
+          component={MerindingLagu}
+          durationInFrames={Math.round(ML_TOTAL * ML_FPS)}
+          fps={ML_FPS}
+          width={1080}
+          height={1920}
+        />
       </Folder>
       <Folder name="Brand">
         <Composition
@@ -271,7 +281,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="BrandClosingPixel"
           component={BrandClosingPixel}
-          durationInFrames={PIXEL_CLOSING_SECONDS * 60}
+          durationInFrames={Math.round(PIXEL_CLOSING_SHORT_SECONDS * 60)}
           fps={60}
           width={1080}
           height={1920}

@@ -5,7 +5,7 @@
 // (naik 3 Sep 2022). Angka "3%/tahun → ±34% dalam 10 tahun" = hitungan bunga majemuk (1,03^10 ≈ 1,34), bukan data.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
-import { PIXEL_CLOSING_SECONDS } from "../brand/BrandClosingPixel";
+import { PIXEL_CLOSING_SHORT_SECONDS } from "../brand/BrandClosingPixel";
 import { VO_LEAD, wordTime } from "../brand/voiceover";
 import type { Line } from "../brand/WordText";
 import { VO } from "./vo.generated";
@@ -28,8 +28,8 @@ const scenes: Omit<Scene, "start">[] = [
     id: "hook",
     duration: 4.4,
     lines: [
-      { text: "harga barang", at: 0.15, sync: "harga", style: "body" },
-      { text: "*naik terus?*", at: 1.0, sync: "naik", style: "title" },
+      { text: "harga barang", at: 0.15, sync: "harga", style: "body", instant: true },
+      { text: "*naik terus?*", at: 1.0, sync: "naik", style: "title", instant: true },
       { text: "padahal gaji segitu-segitu aja 🥲", at: 2.6, sync: "padahal", style: "note" },
     ],
   },
@@ -86,7 +86,7 @@ const scenes: Omit<Scene, "start">[] = [
     duration: 3.8,
     lines: [
       { text: "dulu jajan *berapa?*", at: 0.15, sync: "dulu", style: "title" },
-      { text: "tulis di komen 👇", at: 2.6, sync: "tulis", style: "note" },
+      { text: "komen & tag temenmu 👇", at: 2.6, sync: "tulis", style: "note" },
     ],
   },
 ];
@@ -124,7 +124,7 @@ export const beat = (id: SceneId, word: string | undefined, fallback: number, af
 export const END = (id: SceneId) => sceneById(id).start + sceneById(id).duration;
 
 export const CONTENT_SECONDS = SCENES.reduce((a, s) => a + s.duration, 0);
-export const CLOSING_SECONDS = PIXEL_CLOSING_SECONDS;
+export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + dolly zoom wajah syok + label Rp4.000):
