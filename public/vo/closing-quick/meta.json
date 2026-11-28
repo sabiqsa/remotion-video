@@ -1,0 +1,33 @@
+{
+  "subscribe": {
+    "file": "vo/closing-quick/subscribe.wav",
+    "duration": 2.12,
+    "source": [
+      2.2,
+      4.32
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "like",
+        "start": 0,
+        "end": 0.25
+      },
+      {
+        "word": "dan",
+        "start": 0.25,
+        "end": 0.54
+      },
+      {
+        "word": "subscribe",
+        "start": 0.54,
+        "end": 1.71
+      },
+      {
+        "word": "ya!",
+        "start": 1.71,
+        "end": 2.12
+      }
+    ]
+  }
+}

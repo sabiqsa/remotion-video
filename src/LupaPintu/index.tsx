@@ -3,7 +3,7 @@
 import { Audio } from "@remotion/media";
 import React, { useEffect } from "react";
 import { AbsoluteFill, prefetch, Sequence, staticFile, useVideoConfig } from "remotion";
-import { BrandClosingPixel } from "../brand/BrandClosingPixel";
+import { BrandClosingQuick, ClosingCta, closingQuickAudio, DEFAULT_CTA } from "../brand/BrandClosingPixel";
 import { HandleWatermark } from "../brand/HandleWatermark";
 import { PointCounter } from "../brand/PointCounter";
 import { SourceWatermark } from "../brand/SourceWatermark";
@@ -43,13 +43,12 @@ const usePrefetchAudio = (files: string[]) => {
   }, [files.join("|")]);
 };
 
-export const LupaPintu: React.FC = () => {
+export const LupaPintu: React.FC<{ cta?: ClosingCta }> = ({ cta = DEFAULT_CTA }) => {
   const { width, height, fps } = useVideoConfig();
   usePrefetchAudio([
     ...new Set(SFX.map(([, f]) => `sfx/${f}.wav`)),
     ...SCENES.flatMap((s) => (VO[s.id] ? [VO[s.id]!.file] : [])),
-    "sfx/click.wav",
-    "sfx/closing-vo.wav",
+    ...closingQuickAudio(cta),
   ]);
 
   return (
@@ -110,7 +109,7 @@ export const LupaPintu: React.FC = () => {
       ))}
 
       <Sequence from={sec(CONTENT_SECONDS, fps)} durationInFrames={sec(CLOSING_SECONDS, fps)} name="closing">
-        <BrandClosingPixel />
+        <BrandClosingQuick cta={cta} />
       </Sequence>
     </AbsoluteFill>
   );

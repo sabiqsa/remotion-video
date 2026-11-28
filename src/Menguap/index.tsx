@@ -3,7 +3,7 @@
 import { Audio } from "@remotion/media";
 import React, { useEffect } from "react";
 import { AbsoluteFill, prefetch, Sequence, staticFile, useVideoConfig } from "remotion";
-import { BrandClosingPixel } from "../brand/BrandClosingPixel";
+import { BrandClosingQuick, ClosingCta, closingQuickAudio, DEFAULT_CTA } from "../brand/BrandClosingPixel";
 import { HandleWatermark } from "../brand/HandleWatermark";
 import { PointCounter } from "../brand/PointCounter";
 import { SourceWatermark } from "../brand/SourceWatermark";
@@ -43,13 +43,12 @@ const usePrefetchAudio = (files: string[]) => {
   }, [files.join("|")]);
 };
 
-export const Menguap: React.FC = () => {
+export const Menguap: React.FC<{ cta?: ClosingCta }> = ({ cta = DEFAULT_CTA }) => {
   const { width, height, fps } = useVideoConfig();
   usePrefetchAudio([
     ...new Set(SFX.map(([, f]) => `sfx/${f}.wav`)),
     ...SCENES.flatMap((s) => (VO[s.id] ? [VO[s.id]!.file] : [])),
-    "sfx/click.wav",
-    "sfx/closing-vo.wav",
+    ...closingQuickAudio(cta),
   ]);
 
   return (
@@ -106,11 +105,11 @@ export const Menguap: React.FC = () => {
       })}
 
       {SFX.map(([at, file, volume], i) => (
-        <Audio key={`sfx-${i}`} name={`sfx ${file}`} from={sec(at, fps)} src={staticFile(`sfx/${file}.wav`)} volume={volume * SFX_GAIN} />
+        <Audio key={`sfx-${i}`} name={`sfx ${file}`} from={sec(Math.max(0, at), fps)} src={staticFile(`sfx/${file}.wav`)} volume={volume * SFX_GAIN} />
       ))}
 
       <Sequence from={sec(CONTENT_SECONDS, fps)} durationInFrames={sec(CLOSING_SECONDS, fps)} name="closing">
-        <BrandClosingPixel />
+        <BrandClosingQuick cta={cta} />
       </Sequence>
     </AbsoluteFill>
   );

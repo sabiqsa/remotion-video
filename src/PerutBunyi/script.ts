@@ -31,7 +31,7 @@ const scenes: Omit<Scene, "start">[] = [
     id: "hook",
     duration: 3.0,
     // satu caption saja = judul upload (cover diambil dari frame ini)
-    lines: [{ text: "perut bunyi *pas lapar?*", at: 0.15, sync: "kenapa", style: "title", instant: true }],
+    lines: [{ text: "perut *teriak* pas rapat 😳", at: 0.15, sync: "kenapa", style: "hook", instant: true }],
   },
   {
     id: "p1",
@@ -115,5 +115,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + gelombang KRUUUK + rekan kerja menoleh):
- *  npx remotion still PerutBunyi "out/Nov-Week-4-2026/7-Kenapa Perut Bunyi Pas Lapar-cover.png" --frame=96 --image-format=png */
-export const COVER_AT = 1.6;
+ *  npx remotion still PerutBunyi "out/Nov-Week-4-2026/7-Kenapa Perut Bunyi Pas Lapar-cover.png" --frame=21 --image-format=png */
+export const COVER_AT = 0.35;

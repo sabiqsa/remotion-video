@@ -32,7 +32,7 @@ const scenes: Omit<Scene, "start">[] = [
     id: "hook",
     duration: 3.0,
     // satu caption saja = judul upload (cover diambil dari frame ini)
-    lines: [{ text: "nyamuk kok *suka kamu?*", at: 0.15, sync: "kenapa", style: "title", instant: true }],
+    lines: [{ text: "nyamuk *ngincar kamu*", at: 0.15, sync: "kenapa", style: "hook", instant: true }],
   },
   {
     id: "p1",
@@ -116,5 +116,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + nyamuk mengerubuti si biru + teman santai):
- *  npx remotion still Nyamuk "out/Nov-Week-4-2026/6-Kenapa Nyamuk Lebih Suka Gigit Kamu-cover.png" --frame=63 --image-format=png */
-export const COVER_AT = 1.05;
+ *  npx remotion still Nyamuk "out/Nov-Week-4-2026/6-Kenapa Nyamuk Lebih Suka Gigit Kamu-cover.png" --frame=21 --image-format=png */
+export const COVER_AT = 0.35;

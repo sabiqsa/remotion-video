@@ -496,3 +496,185 @@ export const BrandClosingPixel: React.FC<Props> = ({
     </AbsoluteFill>
   );
 };
+
+/* ------------------------- closing cepat (1.5 dtk) ------------------------- */
+
+/**
+ * Closing cepat (sejak 28 Nov 2026, dipakai mulai video 9 minggu 4): tanpa logo terbentuk & ketikan nama.
+ * Logo + pill @day.one.eight langsung tampil, 2 tombol (like + follow/subscribe) diketuk pas katanya
+ * diucapkan, lalu selesai. Penonton yang swipe di outro lebih sedikit → % ditonton naik.
+ */
+export const PIXEL_CLOSING_QUICK_SECONDS = 1.5;
+
+/** "follow" untuk TikTok / IG / FB, "subscribe" untuk YouTube. Render YouTube: --props='{"cta":"subscribe"}'. */
+export type ClosingCta = "follow" | "subscribe";
+export const DEFAULT_CTA: ClosingCta = "follow";
+
+const ICON_FOLLOW = [
+  "...###...",
+  "...###...",
+  "...###...",
+  "#########",
+  "#########",
+  "...###...",
+  "...###...",
+  "...###...",
+];
+
+const QUICK: Record<ClosingCta, { voice: string; volume: number; taps: [number, number]; btn: { icon: string[]; label: string; doneLabel: string } }> = {
+  // Waktu tap = VOICE_AT + awal kata di klip (diukur dari jeda hening: "like" ±0.13, "follow" ±0.54, "subscribe" ±0.67).
+  follow: { voice: "vo/closing-quick/follow.wav", volume: 1, taps: [0.25, 0.67], btn: { icon: ICON_FOLLOW, label: "follow", doneLabel: "following" } },
+  // volume 0.75: klip ini puncaknya −2 dBFS, bertumpuk klik → video −1.2 dBFS (batas −1.5)
+  subscribe: { voice: "vo/closing-quick/subscribe.wav", volume: 0.75, taps: [0.25, 0.83], btn: { icon: ICON_SUB, label: "subscribe", doneLabel: "subscribed" } },
+};
+
+/** Semua file audio closing cepat (untuk prefetch). */
+export const closingQuickAudio = (cta: ClosingCta) => [QUICK[cta].voice, "sfx/click.wav"];
+
+export const BrandClosingQuick: React.FC<{ cta?: ClosingCta; accent?: string; logoSrc?: string }> = ({
+  cta = DEFAULT_CTA,
+  accent = BRAND_YELLOW,
+  logoSrc,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const T = stepped(frame, fps, STEPS) / fps;
+  const cfg = QUICK[cta] ?? QUICK.follow;
+
+  const VOICE_AT = 0.1;
+  const TAPS = cfg.taps;
+  const BTN_W = 330;
+  const BTN_H = 190;
+  const BTN_GAP = 56;
+  const ROW_W = BTN_W * 2 + BTN_GAP;
+  const btnCx = (i: number) => BTN_W / 2 + i * (BTN_W + BTN_GAP);
+  const btnScales = [0, 1].map((i) => pop(T, i / STEPS));
+  const done = TAPS.map((t) => T >= t + 1 / STEPS);
+  const pressedAt = TAPS.map((t) => T >= t && T < t + 2 / STEPS);
+  const releaseAt = (i: number) => TAPS[i] + 2 / STEPS;
+  const pillScale = pop(T, 0);
+
+  // Kursor tangan: masuk ke tombol 1 (3 langkah), tap, lompat ke tombol 2, tap, keluar.
+  const TIP: [number, number] = [118, 52]; // ujung jari di pojok kanan-bawah tombol, label tetap terbaca
+  let handPos: [number, number] | null = null;
+  const enter = stepSince(T, TAPS[0] - 3 / STEPS);
+  const leave = stepSince(T, releaseAt(1));
+  if (leave >= 0) {
+    handPos = leave < 2 ? [btnCx(1) + [100, 240][leave], BTN_H / 2 + [140, 320][leave]] : null;
+  } else if (enter >= 0) {
+    const k = done.filter(Boolean).length;
+    const moving = k === 1 && stepSince(T, releaseAt(0)) === 0;
+    if (k === 0 && enter < 3) {
+      const IN: [number, number][] = [[360, 300], [230, 170], TIP];
+      handPos = [btnCx(0) + IN[enter][0], BTN_H / 2 + IN[enter][1]];
+    } else if (moving) {
+      handPos = [(btnCx(0) + btnCx(1)) / 2 + TIP[0], BTN_H / 2 - 50];
+    } else {
+      handPos = [btnCx(Math.min(k, 1)) + TIP[0], BTN_H / 2 + TIP[1]];
+    }
+  }
+  const handDown = pressedAt.some(Boolean) ? 8 : 0;
+  const tapFrame = (t: number) => Math.ceil((t * fps) / (fps / STEPS) - 1e-6) * (fps / STEPS);
+
+  const BUTTONS = [
+    { icon: ICON_LIKE, label: "like", doneLabel: "liked", doneIcon: "#E5342B", check: false },
+    { ...cfg.btn, doneIcon: BRAND_BG, check: true },
+  ];
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: BRAND_BG, fontFamily: PIXEL_FONT }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 620,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        <PixelLogo src={logoSrc ?? staticFile(BRAND_LOGO)} grid={32} size={240} />
+
+        <div style={{ marginTop: 40, padding: "16px 34px 12px", transform: `scale(${pillScale})`, ...pixelBox(accent, null) }}>
+          <div style={{ fontSize: 76, fontWeight: 700, color: BRAND_BG }}>{BRAND_HANDLE}</div>
+        </div>
+
+        <div style={{ position: "relative", marginTop: 80, width: ROW_W, height: BTN_H }}>
+          {BUTTONS.map((btn, i) => {
+            const on = done[i];
+            const down = pressedAt[i];
+            const burst = stepSince(T, TAPS[i] + 1 / STEPS);
+            return (
+              <React.Fragment key={btn.label}>
+                <div
+                  style={{
+                    position: "absolute",
+                    left: i * (BTN_W + BTN_GAP),
+                    top: 0,
+                    width: BTN_W,
+                    height: BTN_H,
+                    transform: `scale(${btnScales[i]}) translateY(${down ? 8 : 0}px)`,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 16,
+                    ...pixelBox(on ? accent : "#FFFFFF", down ? null : on ? SHADOW : "#8E8E93", down ? 0 : P),
+                    color: BRAND_BG,
+                    fontSize: 46,
+                    fontWeight: 700,
+                  }}
+                >
+                  <Sprite map={btn.icon} px={9} colors={{ "#": on ? btn.doneIcon : BRAND_BG }} />
+                  <div style={{ display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>
+                    {on && btn.check ? (
+                      <div style={{ marginRight: 10 }}>
+                        <Sprite map={CHECK} px={5} colors={{ "#": BRAND_BG }} />
+                      </div>
+                    ) : null}
+                    {on ? btn.doneLabel : btn.label}
+                  </div>
+                </div>
+                {burst >= 0 && burst < 4
+                  ? new Array(8).fill(0).map((_, j) => {
+                      const a = (j / 8) * Math.PI * 2;
+                      const r = 80 + burst * 34;
+                      const size = burst === 3 ? 10 : 16;
+                      return (
+                        <div
+                          key={j}
+                          style={{
+                            position: "absolute",
+                            left: btnCx(i) + Math.cos(a) * r * 1.4 - size / 2,
+                            top: BTN_H / 2 + Math.sin(a) * r * 1.1 - size / 2,
+                            width: size,
+                            height: size,
+                            background: j % 2 ? accent : "#ffffff",
+                          }}
+                        />
+                      );
+                    })
+                  : null}
+              </React.Fragment>
+            );
+          })}
+          {handPos ? (
+            <div style={{ position: "absolute", left: handPos[0] - 4.5 * 8, top: handPos[1] + handDown }}>
+              <Sprite map={HAND} px={8} colors={{ "#": "#111111", W: "#ffffff" }} />
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      <Sequence from={Math.round(VOICE_AT * fps)} name={`suara ajakan (${cta})`} layout="none">
+        <Audio src={staticFile(cfg.voice)} volume={cfg.volume} />
+      </Sequence>
+      {TAPS.map((t, i) => (
+        <Sequence key={i} from={tapFrame(t)} name={`sfx klik ${i + 1}`} layout="none">
+          <Audio src={staticFile("sfx/click.wav")} volume={0.5} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};

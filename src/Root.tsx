@@ -1,3 +1,4 @@
+import { DEFAULT_CTA } from "./brand/BrandClosingPixel";
 import { Composition, Folder, Still } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
@@ -36,6 +37,10 @@ import { EsKrim } from "./EsKrim";
 import { FPS as EK_FPS, TOTAL_SECONDS as EK_TOTAL } from "./EsKrim/script";
 import { Menguap } from "./Menguap";
 import { MerindingLagu } from "./MerindingLagu";
+import { PedasNagih } from "./PedasNagih";
+import { FPS as PN_FPS, TOTAL_SECONDS as PN_TOTAL } from "./PedasNagih/script";
+import { BersinMatahari } from "./BersinMatahari";
+import { FPS as BM_FPS, TOTAL_SECONDS as BM_TOTAL } from "./BersinMatahari/script";
 import { FPS as ML_FPS, TOTAL_SECONDS as ML_TOTAL } from "./MerindingLagu/script";
 import { FPS as MG_FPS, TOTAL_SECONDS as MG_TOTAL } from "./Menguap/script";
 import { LupaPintu } from "./LupaPintu";
@@ -246,6 +251,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Menguap"
           component={Menguap}
+          defaultProps={{ cta: DEFAULT_CTA }}
           durationInFrames={Math.round(MG_TOTAL * MG_FPS)}
           fps={MG_FPS}
           width={1080}
@@ -254,6 +260,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="LupaPintu"
           component={LupaPintu}
+          defaultProps={{ cta: DEFAULT_CTA }}
           durationInFrames={Math.round(LP_TOTAL * LP_FPS)}
           fps={LP_FPS}
           width={1080}
@@ -262,8 +269,27 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="MerindingLagu"
           component={MerindingLagu}
+          defaultProps={{ cta: DEFAULT_CTA }}
           durationInFrames={Math.round(ML_TOTAL * ML_FPS)}
           fps={ML_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="PedasNagih"
+          component={PedasNagih}
+          defaultProps={{ cta: DEFAULT_CTA }}
+          durationInFrames={Math.round(PN_TOTAL * PN_FPS)}
+          fps={PN_FPS}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="BersinMatahari"
+          component={BersinMatahari}
+          defaultProps={{ cta: DEFAULT_CTA }}
+          durationInFrames={Math.round(BM_TOTAL * BM_FPS)}
+          fps={BM_FPS}
           width={1080}
           height={1920}
         />

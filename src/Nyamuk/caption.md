@@ -1,7 +1,7 @@
 # Caption upload — "kenapa nyamuk lebih suka gigit kamu?"
 
 Kam 26 Nov · 19:00 WIB — 6-Kenapa Nyamuk Lebih Suka Gigit Kamu.mp4 (0:31)
-Judul: Kenapa Nyamuk Lebih Suka Gigit Kamu? 🦟
+Judul: Nyamuk Ngincar Kamu? Ini Kenapa Nyamuk Suka Gigit 🦟
 Deskripsi:
 Kenapa nyamuk lebih suka gigit kamu daripada orang lain? 🦟😤
 Ternyata bukan soal golongan darah, ada hal di kulitmu yang paling bikin nyamuk "naksir". Plus 3 cara biar nggak digigit nyamuk.

@@ -1,0 +1,8 @@
+{
+  "out": "public/vo/closing-quick",
+  "module": "src/brand/closingQuickVo.generated.ts",
+  "clips": {
+    "follow": "like dan follow ya!",
+    "subscribe": "like dan subscribe ya!"
+  }
+}

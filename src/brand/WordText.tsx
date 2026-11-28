@@ -6,7 +6,7 @@ import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { EASE, punch } from "../lib/motion";
 
-export type LineStyle = "title" | "body" | "note" | "tip";
+export type LineStyle = "title" | "body" | "note" | "tip" | "hook";
 
 export type Line = {
   /** Tandai frasa kunci dengan *bintang* untuk highlight kuning. */
@@ -32,6 +32,8 @@ const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const STYLE: Record<LineStyle, React.CSSProperties> = {
   title: { fontSize: 112, fontWeight: 800, letterSpacing: -3, lineHeight: 1.08, color: "#FFFFFF" },
+  /** hook frame 0: lebih besar & tebal supaya menghentikan scroll (frasa kunci maks ±10 karakter) */
+  hook: { fontSize: 128, fontWeight: 900, letterSpacing: -4, lineHeight: 1.16, color: "#FFFFFF" },
   body: { fontSize: 54, fontWeight: 600, letterSpacing: -0.5, lineHeight: 1.22, color: "#E9ECF5" },
   note: { fontSize: 42, fontWeight: 500, letterSpacing: 0, lineHeight: 1.2, color: "#9EA6C2", fontStyle: "italic" },
   tip: { fontSize: 44, fontWeight: 700, letterSpacing: 0, lineHeight: 1, color: YELLOW },
@@ -94,9 +96,9 @@ const WordLine: React.FC<{ line: Line; t: number; frame: number; fps: number }> 
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "center",
-        columnGap: base.fontSize === 112 ? 26 : 14,
+        columnGap: (base.fontSize as number) >= 112 ? 26 : 14,
         rowGap: 4,
-        marginTop: line.style === "title" ? 0 : 22,
+        marginTop: line.style === "title" || line.style === "hook" ? 0 : 22,
         fontFamily: FONT,
         ...base,
       }}

@@ -1,7 +1,7 @@
 # Caption upload — "kenapa lupa mau ngapain pas masuk kamar?"
 
 Sab 28 Nov · 19:00 WIB — 10-Kenapa Lupa Mau Ngapain Pas Masuk Kamar.mp4 (0:28)
-Judul: Kenapa Lupa Mau Ngapain Pas Masuk Kamar? 🚪🤔
+Judul: Pintu Bikin Kamu Lupa? Kenapa Lupa Pas Masuk Kamar 🚪
 Deskripsi:
 Kenapa lupa mau ngapain pas masuk kamar atau ruangan? 🚪🤔
 Ilmuwan menyebutnya doorway effect: lewat pintu bisa bikin otak "ganti episode". Plus trik simpel biar nggak lupa lagi (efek ini masih diteliti).

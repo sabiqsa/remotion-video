@@ -113,15 +113,20 @@ const lerpPose = (a: Pose, b: Pose, k: number): Pose => ({
   fov: a.fov + (b.fov - a.fov) * k,
 });
 
+/** pose close-up wajah untuk frame pembuka hook */
+const hookClose = (f: V3): Pose => ({ x: f[0], y: f[1] - 0.05, z: f[2] + 2.7, lx: f[0], ly: f[1] - 0.5, lz: f[2], fov: FOV });
+
 export const cameraAt = (t: number): Pose => {
   let pose = POSES[SCENES[0].id];
   for (const s of SCENES.slice(1)) pose = lerpPose(pose, POSES[s.id], pr(t, s.start, 0.35, EASE.inOut));
   pose = lerpPose(pose, macroPose(zoomTarget(t), t), macroAt(t));
+  // hook: mulai close-up wajah (penghenti scroll di frame 0), lalu tarik keluar 0.5–0.9 dtk
+  pose = lerpPose(pose, hookClose(FACE), 1 - pr(t, 0.5, 0.4, EASE.inOut));
   const sh = shakeAt(t) * (0.25 + 0.75 * (1 - macroAt(t)));
   // whip: tiap scene baru kamera menyentak dari samping lalu mendarat
   const whip = SCENES.slice(1).reduce((m, s, i) => m + (t >= s.start ? (i % 2 ? -1 : 1) * 0.35 * (1 - pr(t, s.start, 0.35, EASE.out)) : 0), 0);
   // dorongan kecil di kata kunci (hook: punch-in besar saat drop)
-  const push = PUNCHES.reduce((m, a, i) => m + punch(t, a, 0.4) * (i === 0 ? 2.2 : 1), 0) * 0.35;
+  const push = PUNCHES.reduce((m, a) => m + punch(t, a, 0.4), 0) * 0.35;
   return { ...pose, x: pose.x + sh + whip, lx: pose.lx + whip * 0.6, y: pose.y - sh * 0.6, z: pose.z - push };
 };
 

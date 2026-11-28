@@ -13,6 +13,8 @@ const steps = (from: number, to: number) => {
 
 /** Efek suara: [detik, file, volume]. Puncak file −6 dBFS; narasi di-duck saat efek berbunyi. */
 export const SFX: [number, string, number][] = [
+  // tarik keluar dari close-up pembuka
+  [0.5, sk("whoosh-for-whip-zoom"), 0.16],
   // whoosh kecil tiap pergantian scene (transisi whip)
   ...SCENES.slice(1).map((s, i): [number, string, number] => [s.start - 0.08, sk(pickSk("whoosh", "LupaPintu", i * 5)), 0.16]),
   ...[...steps(BEATS.walk1, BEATS.stop1), ...steps(BEATS.walk2, BEATS.stop2), ...steps(BEATS.walk3, BEATS.stop3)].map((t): [number, string, number] => [t, "tick", 0.14]),

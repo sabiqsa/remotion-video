@@ -119,10 +119,15 @@ const lerpPose = (a: Pose, b: Pose, k: number): Pose => ({
   fov: a.fov + (b.fov - a.fov) * k,
 });
 
+/** pose close-up wajah untuk frame pembuka hook */
+const hookClose = (f: V3): Pose => ({ x: f[0], y: f[1] - 0.05, z: f[2] + 2.7, lx: f[0], ly: f[1] - 0.5, lz: f[2], fov: FOV });
+
 export const cameraAt = (t: number): Pose => {
   let pose = POSES[SCENES[0].id];
   for (const s of SCENES.slice(1)) pose = lerpPose(pose, POSES[s.id], pr(t, s.start, 0.35, EASE.inOut));
   pose = lerpPose(pose, macroPose(zoomTarget(t), t), macroAt(t));
+  // hook: mulai close-up wajah (penghenti scroll di frame 0), lalu tarik keluar 0.5–0.9 dtk
+  pose = lerpPose(pose, hookClose((() => { const p = posAt(t); return [p.x, FACE_Y, p.z + 0.38] as V3; })()), 1 - pr(t, 0.5, 0.4, EASE.inOut));
   const sh = shakeAt(t) * (0.25 + 0.75 * (1 - macroAt(t)));
   // whip: tiap scene baru kamera menyentak dari samping lalu mendarat
   const whip = SCENES.slice(1).reduce((m, s, i) => m + (t >= s.start ? (i % 2 ? -1 : 1) * 0.35 * (1 - pr(t, s.start, 0.35, EASE.out)) : 0), 0);
@@ -155,6 +160,18 @@ const Camera: React.FC<{ pose: Pose }> = ({ pose }) => {
 /* --------------------------- si biru --------------------------- */
 
 const BLINKS = [0.3, 5.0, 9.4, 13.0, 17.0, 21.6];
+
+/** frame pembuka: ekspresi sudah ekstrem sejak frame 0 (penghenti scroll), lalu kembali ke ekspresi naskah 0.4–0.65 dtk */
+const HOOK_FACE: FaceState = { surprise: 0.7, open: 0.5, sad: 0.4 };
+const hookFace = (f: FaceState, t: number): FaceState => {
+  const k = 1 - pr(t, 0.4, 0.25);
+  if (k <= 0) return f;
+  const out: FaceState = { ...f };
+  for (const [key, v] of Object.entries(HOOK_FACE) as [keyof FaceState, number][]) {
+    out[key] = key === "eyeOpen" ? (f.eyeOpen ?? 1) + (v - (f.eyeOpen ?? 1)) * k : Math.max(f[key] ?? 0, v * k);
+  }
+  return out;
+};
 
 const faceAt = (t: number): FaceState => {
   const blink = BLINKS.some((b) => Math.abs(t - b) < 0.05) ? 0.1 : 1;
@@ -207,7 +224,7 @@ const SiBiru: React.FC<{ t: number }> = ({ t }) => {
   return (
     <Character3D
       look="cartoon"
-      face={faceAt(t)}
+      face={hookFace(faceAt(t), t)}
       wardrobe={WARDROBE}
       colors={COLORS}
       t={t}

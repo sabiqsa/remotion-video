@@ -1,7 +1,7 @@
 # Caption upload — "kenapa bisa merinding dengar lagu?"
 
 Min 29 Nov · 11:30 WIB — 11-Kenapa Bisa Merinding Dengar Lagu.mp4 (0:28)
-Judul: Kenapa Bisa Merinding Dengar Lagu? 🎵
+Judul: Lagu Bikin Merinding? Ini Kenapa 🥶🎵
 Deskripsi:
 Kenapa bisa merinding pas dengar lagu atau musik favorit? 🎵🥶
 Ternyata ada momen tertentu di lagu yang bikin otak "kaget senang" sampai badan ikut bereaksi. Dan uniknya, nggak semua orang bisa ngerasain ini (masih diteliti).

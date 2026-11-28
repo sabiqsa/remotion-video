@@ -7,7 +7,8 @@ const H = sceneById("hook").start;
 
 export const BEATS = {
   // hook: rantai menguap A → si biru → B
-  yawnA: H + 0.2,
+  // teman A sudah menguap lebar sejak frame 0 (close-up pembuka)
+  yawnA: H - 0.2,
   yawnMe: H + 1.0,
   yawnB: H + 1.9,
   // p1: mata lihat → otak menyala → mulut ikut

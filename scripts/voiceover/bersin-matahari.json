@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/bersin-matahari",
+  "module": "src/BersinMatahari/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa lihat matahari bikin bersin?",
+    "p1": "pertama, saraf mata dan hidung dempetan. otak salah kira silau itu gatal.",
+    "p2": "kedua, ini turunan. kalau orang tuamu begini, peluangmu separuh.",
+    "p3": "ketiga, kamu gak sendiri. kira-kira satu dari empat orang ngalamin.",
+    "tips": "biar gak hachoo lagi, pakai kacamata hitam, apalagi pas nyetir.",
+    "komen": "kamu tim hachoo, atau tim kebal silau? komen di bawah."
+  }
+}

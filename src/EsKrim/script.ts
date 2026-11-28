@@ -32,7 +32,7 @@ const scenes: Omit<Scene, "start">[] = [
     id: "hook",
     duration: 3.0,
     // satu caption saja = judul upload (cover diambil dari frame ini)
-    lines: [{ text: "es krim bikin *kepala nyut?*", at: 0.15, sync: "kenapa", style: "title", instant: true }],
+    lines: [{ text: "awas *brain freeze* 🥶", at: 0.15, sync: "kenapa", style: "hook", instant: true }],
   },
   {
     id: "p1",
@@ -117,5 +117,5 @@ export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + kepala membeku retak es + NYUT!):
- *  npx remotion still EsKrim "out/Nov-Week-4-2026/8-Kenapa Makan Es Krim Bikin Kepala Nyut-cover.png" --frame=144 --image-format=png */
-export const COVER_AT = 2.4;
+ *  npx remotion still EsKrim "out/Nov-Week-4-2026/8-Kenapa Makan Es Krim Bikin Kepala Nyut-cover.png" --frame=21 --image-format=png */
+export const COVER_AT = 0.35;

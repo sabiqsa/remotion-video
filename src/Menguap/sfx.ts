@@ -6,6 +6,8 @@ import { SCENES } from "./script";
 
 /** Efek suara: [detik, file, volume]. Puncak file −6 dBFS; narasi di-duck saat efek berbunyi. */
 export const SFX: [number, string, number][] = [
+  // tarik keluar dari close-up pembuka
+  [0.5, sk("whoosh-for-whip-zoom"), 0.16],
   // whoosh kecil tiap pergantian scene (transisi whip)
   ...SCENES.slice(1).map((s, i): [number, string, number] => [s.start - 0.08, sk(pickSk("whoosh", "Menguap", i * 5)), 0.16]),
   ...YAWNS.map((t, i): [number, string, number] => [t, "huff", 0.25 + i * 0.03]),

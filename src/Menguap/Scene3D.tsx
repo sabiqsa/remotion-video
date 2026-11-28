@@ -102,10 +102,15 @@ const lerpPose = (a: Pose, b: Pose, k: number): Pose => ({
   fov: a.fov + (b.fov - a.fov) * k,
 });
 
+/** pose close-up wajah untuk frame pembuka hook */
+const hookClose = (f: V3): Pose => ({ x: f[0], y: f[1] - 0.05, z: f[2] + 2.7, lx: f[0], ly: f[1] - 0.5, lz: f[2], fov: FOV });
+
 export const cameraAt = (t: number): Pose => {
   let pose = POSES[SCENES[0].id];
   for (const s of SCENES.slice(1)) pose = lerpPose(pose, POSES[s.id], pr(t, s.start, 0.35, EASE.inOut));
   pose = lerpPose(pose, macroPose(zoomTarget(t), t), macroAt(t));
+  // hook: mulai close-up wajah (penghenti scroll di frame 0), lalu tarik keluar 0.5–0.9 dtk
+  pose = lerpPose(pose, hookClose([FACE[0] + FRIENDS[0].x, FACE[1], FACE[2]] as V3), 1 - pr(t, 0.5, 0.4, EASE.inOut));
   const sh = shakeAt(t) * (0.25 + 0.75 * (1 - macroAt(t)));
   // whip: tiap scene baru kamera menyentak dari samping lalu mendarat
   const whip = SCENES.slice(1).reduce((m, s, i) => m + (t >= s.start ? (i % 2 ? -1 : 1) * 0.35 * (1 - pr(t, s.start, 0.35, EASE.out)) : 0), 0);

@@ -7,7 +7,7 @@
 // Teori neuron cermin/empati masih diperdebatkan → narasi dibuat umum ("otak otomatis meniru").
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
-import { PIXEL_CLOSING_SHORT_SECONDS } from "../brand/BrandClosingPixel";
+import { PIXEL_CLOSING_QUICK_SECONDS } from "../brand/BrandClosingPixel";
 import { VO_LEAD, wordTime } from "../brand/voiceover";
 import type { Line } from "../brand/WordText";
 import { VO } from "./vo.generated";
@@ -30,7 +30,7 @@ const scenes: Omit<Scene, "start">[] = [
     id: "hook",
     duration: 3.0,
     // satu caption saja = judul upload (cover diambil dari frame ini)
-    lines: [{ text: "menguap kok *nular?*", at: 0.15, sync: "kenapa", style: "title", instant: true }],
+    lines: [{ text: "kamu bakal *ikut nguap*", at: 0.15, sync: "kenapa", style: "hook", instant: true }],
   },
   {
     id: "p1",
@@ -109,9 +109,9 @@ export const beat = (id: SceneId, word: string | undefined, fallback: number, af
 export const END = (id: SceneId) => sceneById(id).start + sceneById(id).duration;
 
 export const CONTENT_SECONDS = SCENES.reduce((a, s) => a + s.duration, 0);
-export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
+export const CLOSING_SECONDS = PIXEL_CLOSING_QUICK_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + si biru menguap lebar + rantai "nular"):
- *  npx remotion still Menguap "out/Nov-Week-4-2026/9-Kenapa Menguap Bisa Nular-cover.png" --frame=102 --image-format=png */
-export const COVER_AT = 1.7;
+ *  npx remotion still Menguap "out/Nov-Week-4-2026/9-Kenapa Menguap Bisa Nular-cover.png" --frame=21 --image-format=png */
+export const COVER_AT = 0.35;

@@ -135,7 +135,7 @@ Prinsip:
 
 Data "upil asin": 63,7% penonton bertahan (36,3% swipe), rata-rata ditonton 0:26 dari 48,8 dtk, like ±1,8%, dan penayangan berhenti naik setelah ±3 jam. Karena itu setiap video wajib:
 - **Frame 0 tidak boleh kosong.** Judul hook diberi `instant: true` (`WordText`), sehingga tampil penuh bersama blok kuning sejak frame pertama. Aksi hook (PRET!, KRUUUK!, potong, dan sejenisnya) mulai ≤0.15 dtk, jangan di detik ke-1.
-- **Penutup pendek:** `CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS` (2.9 dtk), bukan 4 dtk. Isinya tetap utuh.
+- **Penutup cepat (sejak 28 Nov 2026, video 9 minggu 4 dst.):** `CLOSING_SECONDS = PIXEL_CLOSING_QUICK_SECONDS` (1.5 dtk) + `<BrandClosingQuick cta={cta} />`. Lihat bagian Closing.
 - **Ajakan share:** catatan di scene komen ditulis "komen & tag temenmu 👇".
 - Durasi total tetap ±30 dtk.
 - **Berlaku untuk semua video, termasuk yang lama.** Sejak 24 Nov 2026, source video week 3 (01–14) dan week 4 sudah memakai hook instan, penutup 2.9 dtk, dan ajakan tag. Untuk hook dua baris (mis. "makanan panas, / langsung *ditiup?*"), baris `body` dan `title`-nya **sama-sama** `instant`. Baris `note` pembalik ("padahal …") tetap muncul saat diucapkan.
@@ -198,6 +198,14 @@ Alternatif: user membuat suara sendiri di tool TTS pihak ketiga dari transkrip `
 - Efek suara pendek perlu durasi file ≥0.5 dtk (dipadding hening) agar sempat diputar di preview. `assets/scripts/make_sfx.py` membangkitkan `click.wav` tanpa dependency; salin ke `scripts/` lalu `python3 scripts/make_sfx.py`.
 - **Cek puncak setelah render** (`ebur128=peak=true`). Kalau melewati −1.5 dBFS, cari detiknya dengan `astats` per 0.1 dtk. Biasanya penyebabnya SFX yang jatuh tepat di kata narasi, misalnya klik tombol komen di kata "ketularan" atau dengung nyamuk di hook. Turunkan volume SFX itu ke 0.12–0.5, lalu render ulang.
 - Suara belum bisa diverifikasi tanpa didengar — sebutkan itu saat serah terima dan minta user mengecek di Studio.
+
+### Hook frame 0 v2 (sejak 26 Nov 2026)
+
+Data video cegukan: 53% swipe di detik pertama, tapi yang bertahan menonton ±97% durasi. Jadi yang perlu diperbaiki adalah frame 0, bukan isinya. Mulai video 6 week 4, semua hook wajib:
+- **Teks layar = klaim/tantangan yang bikin penasaran, bukan "kenapa …?"** Gaya `style: "hook"` (128px/900, `instant: true`), maksimal ±3–4 kata, frasa kunci ±10 karakter. Contoh: "nyamuk *ngincar kamu*", "perut *teriak* pas rapat 😳", "kamu bakal *ikut nguap*". Narasi boleh tetap bertanya "kenapa …?".
+- **Kamera mulai close-up wajah** (`hookClose(FACE)` di `cameraAt`), lalu ditarik keluar 0.5–0.9 dtk + whoosh `whoosh-for-whip-zoom` di 0.5 dtk.
+- **Ekspresi sudah ekstrem di frame 0** (`hookFace()` atau ketukan aksi dimundurkan ke sebelum 0, mis. `drop: H - 0.12`), plus suara sejak frame 0. SFX berwaktu negatif di-clamp `Math.max(0, at)`.
+- **Judul upload diawali frasa hook**, lalu kata kunci pencarian (mis. "Nyamuk Ngincar Kamu? Ini Kenapa Nyamuk Suka Gigit 🦟"). Cover = frame close-up `COVER_AT = 0.35` (frame 21).
 
 ### Pustaka SFX: SoundKit (225 efek, CC0)
 
@@ -330,7 +338,13 @@ import { BoneOverride, Character3D } from "../brand/Character3D";
 
 ## Closing: `BrandClosingPixel` (standar)
 
-**2.9 detik** (`PIXEL_CLOSING_SHORT_SECONDS`), rata tengah, gaya pixel art: semua gerak dikuantisasi 12 langkah/detik, font **Pixelify Sans** huruf kecil (via `@remotion/google-fonts`). CTA sejak 26 Nov 2026: **like, komen & subscribe** (bukan lagi "follow").
+**Standar sejak 28 Nov 2026: `BrandClosingQuick`, 1.5 detik (`PIXEL_CLOSING_QUICK_SECONDS`).** Tanpa logo terbentuk/ketikan nama: logo + pill @day.one.eight langsung tampil, dua tombol (like + follow/subscribe) diketuk pas katanya diucapkan, selesai. Alasan: penonton swipe di outro → % ditonton turun.
+
+- **Dua versi per video**: TikTok/IG/FB = "like dan follow ya!" (default), YouTube = "like dan subscribe ya!". Komponen video menerima prop `cta` (`ClosingCta`), Root memberi `defaultProps={{ cta: DEFAULT_CTA }}`, index meneruskan `<BrandClosingQuick cta={cta} />` dan prefetch `closingQuickAudio(cta)`. Render YouTube dengan `--props='{"cta":"subscribe"}'` ke file `<n>-<Judul>-yt.mp4`; versi follow ke `<n>-<Judul>.mp4`. Contoh: `src/BersinMatahari/`.
+- Suara: `public/vo/closing-quick/{follow,subscribe}.wav` (voicebox `scripts/voiceover/closing-quick.json` seed 42). Bila dibuat ulang, ukur awal kata lewat jeda hening dan sesuaikan `taps` di `QUICK`.
+- Ajakan komen tetap di scene komen (tim A/B), bukan di closing.
+
+Versi lama (video ≤8 minggu 4): **2.9 detik** (`PIXEL_CLOSING_SHORT_SECONDS`), rata tengah, gaya pixel art: semua gerak dikuantisasi 12 langkah/detik, font **Pixelify Sans** huruf kecil (via `@remotion/google-fonts`). CTA sejak 26 Nov 2026: **like, komen & subscribe** (bukan lagi "follow").
 
 | Detik | Yang terjadi |
 |---|---|

@@ -7,7 +7,8 @@ const H = sceneById("hook").start;
 
 export const BEATS = {
   // hook: lagu "drop" langsung di awal → tersentak, gemetar, rambut berdiri
-  drop: H + 0.1,
+  // drop sedikit sebelum frame 0: wajah sudah tersentak & braam berbunyi sejak frame pertama
+  drop: H - 0.12,
   shiver: H + 0.55,
   shiver2: H + 1.3,
   wow: H + 2.0,

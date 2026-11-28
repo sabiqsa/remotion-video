@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/pedas-nagih",
+  "module": "src/PedasNagih/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa makanan pedas bikin nagih?",
+    "p1": "pertama, cabai itu nipu lidah. zat kapsaisin bikin otak ngira mulutmu kebakar.",
+    "p2": "kedua, buat ngelawan rasa sakit, otak ngeluarin endorfin. rasanya lega dan senang.",
+    "p3": "ketiga, otak suka sensasi ini karena tahu sebenarnya aman, kayak naik roller coaster.",
+    "tips": "kalau kepedesan, minum susu, bukan air putih.",
+    "komen": "kamu tim level lima, atau tim gak kuat pedas? tulis di komen."
+  }
+}

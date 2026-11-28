@@ -1,7 +1,7 @@
 # Caption upload — "kenapa menguap bisa nular?"
 
 Sab 28 Nov · 11:30 WIB — 9-Kenapa Menguap Bisa Nular.mp4 (0:30)
-Judul: Kenapa Menguap Bisa Nular? 🥱
+Judul: Kamu Bakal Ikut Nguap! Kenapa Menguap Bisa Nular 🥱
 Deskripsi:
 Kenapa menguap bisa nular? Lihat orang menguap, kok kita ikut menguap 🥱
 Ternyata paling gampang ketularan dari orang terdekat, dan ada teori menarik yang masih diteliti. Bonus: coba tahan jangan menguap sampai video habis 😏

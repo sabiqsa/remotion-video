@@ -1,7 +1,7 @@
 # Caption upload — "kenapa perut bunyi pas lapar?"
 
 Jum 27 Nov · 11:30 WIB — 7-Kenapa Perut Bunyi Pas Lapar.mp4 (0:31)
-Judul: Kenapa Perut Bunyi Pas Lapar? 🍽️🔊
+Judul: Perut Teriak Pas Rapat? Kenapa Perut Bunyi Pas Lapar 😳
 Deskripsi:
 Kenapa perut bunyi atau keroncongan pas lapar? 🍽️🔊
 Ternyata ususmu lagi "bersih-bersih", dan pas kosong suaranya makin nyaring. Plus cara cepat biar perut berhenti bunyi.
