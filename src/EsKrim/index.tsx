@@ -2,8 +2,8 @@
 
 import { Audio } from "@remotion/media";
 import React, { useEffect } from "react";
-import { AbsoluteFill, prefetch, Sequence, staticFile, useVideoConfig } from "remotion";
-import { BrandClosingPixel } from "../brand/BrandClosingPixel";
+import { AbsoluteFill, prefetch, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { BrandClosingQuick, ClosingCta, closingQuickAudio, DEFAULT_CTA } from "../brand/BrandClosingPixel";
 import { HandleWatermark } from "../brand/HandleWatermark";
 import { PointCounter } from "../brand/PointCounter";
 import { SourceWatermark } from "../brand/SourceWatermark";
@@ -11,8 +11,10 @@ import { VO_LEAD } from "../brand/voiceover";
 import { WordText } from "../brand/WordText";
 import { sec } from "../lib/motion";
 import { SFX } from "./sfx";
+import { DracinZoomWrap } from "../brand/Dracin";
+import { DRACIN } from "./beats";
 import { Overlay } from "./Overlay";
-import { Scene3D } from "./Scene3D";
+import { faceScreen, Scene3D } from "./Scene3D";
 import { CLOSING_SECONDS, CONTENT_SECONDS, sceneById, SCENES, SOURCE } from "./script";
 import { VO } from "./vo.generated";
 
@@ -43,13 +45,13 @@ const usePrefetchAudio = (files: string[]) => {
   }, [files.join("|")]);
 };
 
-export const EsKrim: React.FC = () => {
+export const EsKrim: React.FC<{ cta?: ClosingCta }> = ({ cta = DEFAULT_CTA }) => {
   const { width, height, fps } = useVideoConfig();
+  const t = useCurrentFrame() / fps;
   usePrefetchAudio([
     ...new Set(SFX.map(([, f]) => `sfx/${f}.wav`)),
     ...SCENES.flatMap((s) => (VO[s.id] ? [VO[s.id]!.file] : [])),
-    "sfx/click.wav",
-    "sfx/closing-vo.wav",
+    ...closingQuickAudio(cta),
   ]);
 
   return (
@@ -59,9 +61,9 @@ export const EsKrim: React.FC = () => {
       }}
     >
       <Sequence durationInFrames={sec(CONTENT_SECONDS, fps)} name="3d + overlay" layout="none">
-        <div style={{ position: "absolute", left: 0, top: 0 }}>
+        <DracinZoomWrap t={t} steps={DRACIN.zoom} release={DRACIN.release} origin={faceScreen(t)}>
           <Scene3D width={width} height={height} />
-        </div>
+        </DracinZoomWrap>
         <Overlay />
       </Sequence>
 
@@ -77,7 +79,7 @@ export const EsKrim: React.FC = () => {
             { right: 160, top: 1500 },
             { right: 160, top: 1500 },
             { right: 160, top: 1500 },
-            { left: 90, top: 1500 },
+            { left: 90, top: 900 },
           ]}
         />
       </Sequence>
@@ -110,7 +112,7 @@ export const EsKrim: React.FC = () => {
       ))}
 
       <Sequence from={sec(CONTENT_SECONDS, fps)} durationInFrames={sec(CLOSING_SECONDS, fps)} name="closing">
-        <BrandClosingPixel />
+        <BrandClosingQuick cta={cta} />
       </Sequence>
     </AbsoluteFill>
   );

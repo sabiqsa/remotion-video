@@ -283,11 +283,11 @@ const Friend: React.FC<{ t: number }> = ({ t }) => {
         clavicle_l: [0, 0, shrug * 0.3],
         clavicle_r: [0, 0, -shrug * 0.3],
         Head: [0, walking ? 0 : 0.35, 0],
-        upperarm_r: [yawn * 1.0, 0, -yawn * 0.2],
-        lowerarm_r: [yawn * 0.9, 0, 0],
         upperarm_l: [point * 0.95, 0, -point * 0.2],
         lowerarm_l: [point * 0.15, 0, 0],
       }}
+      // tutup mulut saat menguap: telapak kanan tepat di mulut (IK)
+      reach={{ r: { to: "mouth", w: yawn, out: 0.14 } }}
       position={[x, -0.02, 0.35]}
       rotationY={walking ? -Math.PI / 2 : -0.35}
       scale={CHAR_SCALE * 0.95}

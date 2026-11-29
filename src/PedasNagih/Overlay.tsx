@@ -8,8 +8,9 @@ import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { BRAND_TAG_CORNER, BrandTag } from "../brand/BrandTag";
 import { FONT, INK, YELLOW } from "../brand/WordText";
 import { EASE } from "../lib/motion";
-import { BEATS } from "./beats";
-import { faceScreen, macroAt, mouthScreen } from "./Scene3D";
+import { DracinLook, DracinPetals, DracinStamp, DracinVs } from "../brand/Dracin";
+import { BEATS, DRACIN } from "./beats";
+import { macroAt, mouthScreen } from "./Scene3D";
 import { END, sceneById, SCENES } from "./script";
 
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -210,20 +211,13 @@ const TapRing: React.FC<{ at: number; x: number; y: number }> = ({ at, x, y }) =
 const HookWords: React.FC = () => {
   const t = useT();
   if (t > S("p1") + 0.1) return null;
-  const f = faceScreen(t);
   const m = mouthScreen(t);
   const a = 1 - pr(t, BEATS.steam + 0.3, 0.2, EASE.in);
-  const b = pr(t, BEATS.again + 0.3, 0.2, EASE.back) * (1 - pr(t, S("p1") - 0.2, 0.15, EASE.in));
   return (
     <>
       {a > 0 && (
         <div style={{ position: "absolute", left: Math.max(260, Math.min(820, m.x)), top: Math.min(1450, m.y + 150), ...word(a * (1 + 0.08 * Math.sin(Math.PI * pr(t, 0, 0.3, (v) => v))), 96, "#ff5a3a"), rotate: `${wobble(t, 0, 6, 0.6)}deg` }}>
           HAAAH! 🔥
-        </div>
-      )}
-      {b > 0 && (
-        <div style={{ position: "absolute", left: Math.max(260, Math.min(820, f.x)), top: Math.max(700, f.y - 280), ...word(b, 80), rotate: `${wobble(t, BEATS.again + 0.3, 8, 0.6)}deg` }}>
-          LEVEL 5 🔥
         </div>
       )}
     </>
@@ -439,11 +433,11 @@ const Teams: React.FC = () => {
   const out = 1 - pr(t, to - 0.15, 0.15, EASE.in);
   return (
     <Row top={TEAM_TOP} style={{ flexDirection: "column", alignItems: "center", gap: 22, opacity: out }}>
-      {TEAMS.map((tm, i) => {
+      {TEAMS.flatMap((tm, i) => {
         const k = pr(t, from + i * 0.1, 0.3, EASE.back);
         const hit = t >= tm.at();
         const pop = hit ? 1 + 0.12 * (1 - pr(t, tm.at(), 0.3)) : 1;
-        return (
+        const pill = (
           <div
             key={i}
             style={{ ...pillStyle, borderRadius: 26, fontSize: 42, padding: "18px 34px", background: tm.bg, border: `5px solid ${INK}`, transform: `scale(${k * pop}) rotate(${wobble(t, tm.at(), 5, 0.5)}deg)` }}
@@ -451,6 +445,7 @@ const Teams: React.FC = () => {
             {tm.label} {hit ? "+1" : ""}
           </div>
         );
+        return i === 0 ? [pill, <DracinVs key="vs" t={t} at={DRACIN.vs} size={84} />] : [pill];
       })}
       <BrandTag />
     </Row>
@@ -459,11 +454,26 @@ const Teams: React.FC = () => {
 
 /* ------------------------------ rangkai ------------------------------ */
 
+const DracinLayer: React.FC = () => {
+  const t = useT();
+  return (
+    <>
+      {/* mode dracin: hook (instan sejak frame 0) & konfrontasi komen */}
+      <DracinLook t={t} from={0} to={S("p1") - 0.15} />
+      <DracinLook t={t} from={S("komen")} to={END("komen") - 0.15} />
+      <DracinPetals t={t} from={0} />
+      <DracinPetals t={t} from={S("komen") + 0.1} count={10} />
+      <DracinStamp t={t} at={DRACIN.stamp.at} until={DRACIN.stamp.until} text={DRACIN.stamp.text} size={DRACIN.stamp.size} top={1300} />
+    </>
+  );
+};
+
 export const Overlay: React.FC = () => (
   <>
     <FakeDof />
     <Scrim />
     <Vignette />
+    <DracinLayer />
     {/* hook */}
     <Flames />
     <HookWords />

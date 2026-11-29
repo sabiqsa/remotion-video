@@ -6,6 +6,7 @@
 import { useThree } from "@react-three/fiber";
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { FaceAnchor, palmError, ReachSpec, reachPoint, solveArm } from "./reachIK";
 import { GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
@@ -105,6 +106,11 @@ export type Character3DProps = {
   t: number;
   clips: ClipSegment[];
   bones?: BoneOverride;
+  /**
+   * IK tangan: telapak mendarat tepat di titik wajah/dunia (lihat reachIK.ts). Dijalankan setelah klip + `bones`.
+   * Contoh: `reach={{ r: { to: "nose", w: rub } }}`. Pakai ini untuk SEMUA aksi tangan-ke-wajah, jangan tebak sudut.
+   */
+  reach?: ReachSpec;
   /** warna utama Mannequin (badan) dan sendi */
   tint?: { main?: string; joints?: string };
   position?: [number, number, number];
@@ -120,6 +126,10 @@ export type Character3DProps = {
     headForward: THREE.Vector3;
     /** posisi dunia tangan (tulang hand_r = tangan kanan karakter = kiri layar, hand_l = kanan layar) */
     hands: { r: THREE.Vector3 | null; l: THREE.Vector3 | null };
+    /** jarak telapak ke titik `reach` (satuan dunia) — untuk cek presisi */
+    reachError: { r: number | null; l: number | null };
+    /** posisi dunia titik wajah (permukaan), mis. face("mouth") untuk mengarahkan sendok/gelas */
+    face: (a: FaceAnchor) => THREE.Vector3;
   }) => void;
 };
 
@@ -141,6 +151,7 @@ export const Character3D: React.FC<Character3DProps> = ({
   t,
   clips,
   bones,
+  reach,
   tint,
   position = [0, 0, 0],
   rotationY = 0,
@@ -257,11 +268,24 @@ export const Character3D: React.FC<Character3DProps> = ({
     }
     if (rig.cartoon) applyFace(rig.cartoon, face);
     rig.root.updateMatrixWorld(true);
+    const reachErr: { r: number | null; l: number | null } = { r: null, l: null };
+    if (reach) {
+      const get = (n: string) => boneMap.get(n);
+      for (const side of ["r", "l"] as const) {
+        const spec = reach[side];
+        if (!spec || spec.w <= 0) continue;
+        const p = reachPoint(rig.cartoon?.head ?? null, spec);
+        if (!p) continue;
+        solveArm(get, rig.root, side, p, spec.w);
+        rig.root.updateMatrixWorld(true);
+        reachErr[side] = palmError(get, side, p);
+      }
+    }
     if (onPosed && rig.cartoon) {
       const eyes = rig.cartoon.eyes.map((e) => e.getWorldPosition(new THREE.Vector3()));
       const q = rig.cartoon.eyes[0].getWorldQuaternion(new THREE.Quaternion());
       const hand = (name: string) => rig.boneMap.get(name)?.getWorldPosition(new THREE.Vector3()) ?? null;
-      onPosed({ eyes, headForward: new THREE.Vector3(0, 0, 1).applyQuaternion(q), hands: { r: hand("hand_r"), l: hand("hand_l") } });
+      onPosed({ eyes, headForward: new THREE.Vector3(0, 0, 1).applyQuaternion(q), hands: { r: hand("hand_r"), l: hand("hand_l") }, reachError: reachErr, face: (a: FaceAnchor) => reachPoint(rig.cartoon!.head, { to: a, w: 1, out: 0 })! });
     }
     // ThreeCanvas hanya menggambar saat frame berganti; model dimuat async,
     // jadi gambar ulang di sini lalu lepaskan delayRender.
@@ -270,7 +294,7 @@ export const Character3D: React.FC<Character3DProps> = ({
       released.current = true;
       continueRender(handle);
     }
-  }, [rig, t, clips, bones, face, advance, handle, onPosed]);
+  }, [rig, t, clips, bones, reach, face, advance, handle, onPosed]);
 
   if (!rig) return null;
   return (

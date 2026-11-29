@@ -13,6 +13,7 @@ Sumber:
 - Live Science, why does the sun make people sneeze? — https://www.livescience.com/health/why-does-the-sun-make-people-sneeze
 - PBS NewsHour, does the sun make you sneeze — https://www.pbs.org/newshour/science/does-the-sun-make-you-sneeze
 
-Tag TikTok / Reels / FB: #bersin #matahari #faktaunik #sains #tubuhmanusia #edukasi #relate #fyp
-Tag YouTube Shorts: #bersin #faktaunik #sains #shorts
+Tag YouTube: #shorts #youtubeshorts #faktaunik #faktamenarik
+Tag TikTok: #fyp #bismillahfyp #faktaunik #faktamenarik
+Tag FB / IG Reels: #reelsfb #faktaunik #faktamenarik
 Komentar pin: ngaku 🙋 siapa yang langsung hachoo tiap keluar rumah pas siang bolong? ☀️🤧

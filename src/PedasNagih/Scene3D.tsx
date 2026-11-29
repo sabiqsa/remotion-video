@@ -11,6 +11,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import type { FaceState } from "../brand/cartoonBody";
+import { ReachSpec } from "../brand/reachIK";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import { HandleDecal } from "../brand/HandleDecal";
 import type { Wardrobe } from "../brand/wardrobe";
@@ -198,10 +199,21 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
     clavicle_r: [0, 0, -haah * 0.12 - wheee * 0.1],
     Head: [-haah * 0.15 + pain * 0.1 - relief * 0.12 - wheee * 0.2 - drink * 0.2, -point * 0.2, 0],
     // kanan: kipas mulut / suap / tunjuk / pegang & minum susu; tangan ke atas saat wheee (simetris dgn kiri)
-    upperarm_r: [fan * 1.0 + spoon * 1.05 + point * 0.95 + holdGlass * 0.6 + drink * 1.05 + wheee * 0.3, 0, -point * 0.55 - wheee * 1.45 - fan * swing * 0.12],
-    lowerarm_r: [fan * 0.7 + spoon * 0.75 + point * 0.15 + holdGlass * 0.6 + drink * 0.75, 0, -wheee * 1.2],
+    // kipas / suap / minum ke mulut lewat IK `reach` di bawah; sisanya FK
+    upperarm_r: [point * 0.95 + holdGlass * 0.6 * (1 - drink) + wheee * 0.3, 0, -point * 0.55 - wheee * 1.45],
+    lowerarm_r: [point * 0.15 + holdGlass * 0.6 * (1 - drink), 0, -wheee * 1.2],
     upperarm_l: [wheee * 0.3, 0, wheee * 1.45 + wave * 1.75],
     lowerarm_l: [-wave * 1.05, 0, wheee * 1.2],
+  };
+
+  // IK: kipas di depan mulut (3 kibasan), sendok masuk mulut, gelas di bibir
+  const mouthReach: ReachSpec = {
+    r:
+      drink > 0
+        ? { to: "mouth", w: drink, nudge: [0.04, -0.06, 0], out: 0.38 }
+        : spoon > fan
+          ? { to: "mouth", w: spoon, nudge: [-0.02, -0.04, 0], out: 0.34 }
+          : { to: "mouth", w: fan, nudge: [swing * 0.3 - 0.12, 0.16, 0], out: 0.4 },
   };
 
   return (
@@ -221,6 +233,7 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
       bones={bones}
       position={[0, 0, 0]}
       scale={CHAR_SCALE}
+      reach={mouthReach}
       onPosed={onPosed}
     />
   );
@@ -249,6 +262,27 @@ const EarSteam: React.FC<{ t: number }> = ({ t }) => {
     </group>
   );
 };
+
+/** sendok: muncul di tangan kanan saat suap, ujungnya diarahkan ke mulut (onPosed) */
+const SPOON_SHOW = (t: number) => spoonAt(t) > 0.02;
+const Spoon: React.FC<{ groupRef: React.RefObject<THREE.Group | null> }> = ({ groupRef }) => (
+  <group ref={groupRef}>
+    {/* gagang sepanjang +Z (diarahkan ke mulut lewat lookAt), kepala sendok di ujung */}
+    <mesh position={[0, 0, 0.12]} rotation={[Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.012, 0.014, 0.26, 10]} />
+      <meshStandardMaterial color="#d9dde3" metalness={0.7} roughness={0.25} />
+    </mesh>
+    <mesh position={[0, 0.01, 0.27]} scale={[1, 0.35, 1.35]}>
+      <sphereGeometry args={[0.045, 16, 12]} />
+      <meshStandardMaterial color="#d9dde3" metalness={0.7} roughness={0.25} />
+    </mesh>
+    {/* sesuap kuah merah */}
+    <mesh position={[0, 0.022, 0.27]} scale={[0.85, 0.25, 1.1]}>
+      <sphereGeometry args={[0.04, 12, 10]} />
+      <meshStandardMaterial color="#c8321e" />
+    </mesh>
+  </group>
+);
 
 /** gelas susu: di meja → ditempel ke tangan kanan (onPosed) sejak BEATS.milk */
 const MilkGlass: React.FC<{ t: number; groupRef: React.RefObject<THREE.Group | null> }> = ({ t, groupRef }) => {
@@ -397,8 +431,17 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
   const t = frame / fps;
   const cam = cameraAt(t);
   const glass = useRef<THREE.Group>(null);
-  const onPosed: Posed = ({ hands }) => {
+  const spoonRef = useRef<THREE.Group>(null);
+  const onPosed: Posed = ({ hands, face }) => {
     if (hands.r) glass.current?.position.copy(hands.r);
+    const s = spoonRef.current;
+    if (s) {
+      s.visible = SPOON_SHOW(t) && !!hands.r;
+      if (hands.r) {
+        s.position.copy(hands.r);
+        s.lookAt(face("mouth"));
+      }
+    }
   };
   const heat = spicyAt(t);
   return (
@@ -413,6 +456,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
       <SiBiru t={t} onPosed={onPosed} />
       <EarSteam t={t} />
       <MilkGlass t={t} groupRef={glass} />
+      <Spoon groupRef={spoonRef} />
     </ThreeCanvas>
   );
 };

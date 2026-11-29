@@ -68,6 +68,8 @@ export type FaceState = {
 };
 
 export type CartoonRig = {
+  /** grup kepala kartun (pusat kepala = 0,0,0, menghadap +Z, satuan desain × K) */
+  head: THREE.Object3D;
   eyes: THREE.Object3D[];
   brows: THREE.Object3D[];
   smile: THREE.Mesh;
@@ -87,7 +89,7 @@ export type CartoonRig = {
 
 const HEAD_R = 0.23;
 /** faktor dari desain karakter lama (radius kepala 0.46) */
-const K = HEAD_R / 0.46;
+export const K = HEAD_R / 0.46;
 
 const mat = (color: string, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...extra });
@@ -250,6 +252,7 @@ const buildHead = (c: CartoonColors, w: Wardrobe) => {
   return {
     head,
     rig: {
+      head,
       eyes,
       brows,
       smile,

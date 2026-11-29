@@ -12,6 +12,7 @@ Sumber:
 - Salimpoor dkk. (2011), Nature Neuroscience — anatomically distinct dopamine release during anticipation and experience of peak emotion to music — https://www.nature.com/articles/nn.2726
 - Sachs dkk. (2016), Social Cognitive and Affective Neuroscience — brain connectivity reflects human aesthetic responses to music — https://academic.oup.com/scan/article/11/6/884/2223375
 
-Tag TikTok / Reels / FB: #merinding #musik #lagu #faktaunik #otak #sains #edukasi #fyp
-Tag YouTube Shorts: #merinding #musik #faktaunik #shorts
+Tag YouTube: #shorts #youtubeshorts #faktaunik #faktamenarik
+Tag TikTok: #fyp #bismillahfyp #faktaunik #faktamenarik
+Tag FB / IG Reels: #reelsfb #faktaunik #faktamenarik
 Komentar pin: lagu apa yang selalu bikin kamu merinding? 🎵🥶 sebut judulnya!

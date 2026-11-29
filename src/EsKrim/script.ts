@@ -9,7 +9,7 @@
 // Mekanisme pembuluh darah = teori terkuat, belum 100% pasti (ditandai di layar).
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
-import { PIXEL_CLOSING_SHORT_SECONDS } from "../brand/BrandClosingPixel";
+import { PIXEL_CLOSING_QUICK_SECONDS } from "../brand/BrandClosingPixel";
 import { VO_LEAD, wordTime } from "../brand/voiceover";
 import type { Line } from "../brand/WordText";
 import { VO } from "./vo.generated";
@@ -113,7 +113,7 @@ export const beat = (id: SceneId, word: string | undefined, fallback: number, af
 export const END = (id: SceneId) => sceneById(id).start + sceneById(id).duration;
 
 export const CONTENT_SECONDS = SCENES.reduce((a, s) => a + s.duration, 0);
-export const CLOSING_SECONDS = PIXEL_CLOSING_SHORT_SECONDS;
+export const CLOSING_SECONDS = PIXEL_CLOSING_QUICK_SECONDS;
 export const TOTAL_SECONDS = CONTENT_SECONDS + CLOSING_SECONDS;
 
 /** Detik frame hook untuk cover (judul penuh + kepala membeku retak es + NYUT!):

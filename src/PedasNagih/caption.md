@@ -13,6 +13,7 @@ Sumber:
 - Rozin dkk. (2013), Judgment and Decision Making — glad to be sad, and other examples of benign masochism — https://journal.sjdm.org/12/12701/jdm12701.html
 - Nobel Prize 2021, press release (receptors for temperature and touch) — https://www.nobelprize.org/prizes/medicine/2021/press-release/
 
-Tag TikTok / Reels / FB: #pedas #seblak #cabai #faktaunik #sains #edukasi #kuliner #fyp
-Tag YouTube Shorts: #pedas #cabai #faktaunik #shorts
+Tag YouTube: #shorts #youtubeshorts #faktaunik #faktamenarik
+Tag TikTok: #fyp #bismillahfyp #faktaunik #faktamenarik
+Tag FB / IG Reels: #reelsfb #faktaunik #faktamenarik
 Komentar pin: level pedas paling tinggi yang pernah kamu makan berapa? 🌶️ jujur ya 😆

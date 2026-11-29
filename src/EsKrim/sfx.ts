@@ -1,8 +1,8 @@
 // Daftar efek suara (dipisah dari komponen supaya bisa dicek terukur tanpa React).
 // Variasi SoundKit (CC0) sejak 26 Nov 2026 — lihat src/lib/soundkit.ts.
 import { pickSk, sk } from "../lib/soundkit";
-import { BEATS, NYUTS } from "./beats";
-import { SCENES } from "./script";
+import { BEATS, DRACIN, NYUTS } from "./beats";
+import { sceneById, SCENES } from "./script";
 
 /** Efek suara: [detik, file, volume]. Puncak file −6 dBFS; narasi di-duck saat efek berbunyi. */
 export const SFX: [number, string, number][] = [
@@ -29,4 +29,11 @@ export const SFX: [number, string, number][] = [
   [BEATS.t2 + 0.15, "steam", 0.2],
   [BEATS.teamA, sk("waterdrop-ui-click"), 0.45],
   [BEATS.teamB, sk("short-ui-click"), 0.45],
+  // mode dracin: kecapi pembuka, dung! dung! DUNG! tiap zoom, gong di stempel; komen: kecapi + kilat VS + gong kecil
+  [0, "dracin-guzheng", 0.16],
+  ...DRACIN.zoom.map((z, i): [number, string, number] => [z, "dracin-dung", 0.3 + i * 0.08]),
+  [DRACIN.stamp.at, "dracin-gong", 0.3],
+  [sceneById("komen").start + 0.05, "dracin-guzheng", 0.14],
+  [DRACIN.vs, "dracin-zap", 0.22],
+  [DRACIN.vs + 0.02, "dracin-gong", 0.18],
 ];

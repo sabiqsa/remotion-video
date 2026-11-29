@@ -12,6 +12,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import type { FaceState } from "../brand/cartoonBody";
+import { ReachSpec } from "../brand/reachIK";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import { HandleDecal } from "../brand/HandleDecal";
 import type { Wardrobe } from "../brand/wardrobe";
@@ -203,12 +204,19 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
     // bahu naik saat "ha—" (simetris)
     clavicle_l: [0, 0, ha * 0.1],
     clavicle_r: [0, 0, -ha * 0.1],
-    Head: [-ha * 0.28 + sn * 0.35 - look * 0.25 - point * 0.05, -point * 0.2, 0],
-    // kanan: gosok hidung / tunjuk / ambil kacamata di meja / pasang ke mata
-    upperarm_r: [rub * 1.05 + point * 0.95 + reach * 0.45 + wear * 1.2, 0, -point * 0.55 + rub * swing * 0.1 - reach * 0.2],
-    lowerarm_r: [rub * 0.85 + point * 0.15 + reach * 0.2 + wear * 0.9, 0, 0],
-    upperarm_l: [0, 0, wave * 1.75],
-    lowerarm_l: [-wave * 1.05, 0, 0],
+    // kepala ikut menunduk sedikit ke tangan saat gosok hidung / pasang kacamata (follow-through)
+    Head: [-ha * 0.28 + sn * 0.35 - look * 0.25 - point * 0.05 + rub * 0.1 + wear * 0.06, -point * 0.2 + rub * swing * 0.05, 0],
+    // kanan: tunjuk / ambil kacamata di meja (FK); sentuhan ke wajah lewat IK `reach` di bawah
+    upperarm_r: [point * 0.95 + reach * 0.45, 0, -point * 0.55 - reach * 0.2],
+    lowerarm_r: [point * 0.15 + reach * 0.2, 0, 0],
+    upperarm_l: [0, 0, wave * 1.75 * (1 - wear)],
+    lowerarm_l: [-wave * 1.05 * (1 - wear), 0, 0],
+  };
+  // IK: telapak kanan tepat di hidung (2 usapan kiri-kanan); kacamata dipasang dua tangan di pelipis
+  const rubX = swing * 0.16 - 0.06; // tiap usapan geser ke samping lalu balik
+  const handReach: ReachSpec = {
+    r: wear > rub ? { to: "eyeR", w: wear, nudge: [-0.14, 0, -0.04] } : { to: "nose", w: rub, nudge: [rubX, -0.02, 0], out: 0.12 },
+    l: { to: "eyeL", w: wear, nudge: [0.14, 0, -0.04] },
   };
 
   return (
@@ -226,6 +234,7 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
         { clip: "Sitting_Talking_Loop", at: S("komen"), fade: 0.3 },
       ]}
       bones={bones}
+      reach={handReach}
       position={[0, 0, 0]}
       scale={CHAR_SCALE}
       onPosed={onPosed}

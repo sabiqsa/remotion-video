@@ -10,6 +10,7 @@ import React, { useLayoutEffect } from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import type { FaceState } from "../brand/cartoonBody";
+import { ReachSpec } from "../brand/reachIK";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import { HandleDecal } from "../brand/HandleDecal";
 import type { Wardrobe } from "../brand/wardrobe";
@@ -193,12 +194,15 @@ const SiBiru: React.FC<{ t: number }> = ({ t }) => {
     spine_01: [land * 0.05 + strain(t) * 0.03, 0, 0],
     spine_02: st.spine_02,
     Head: sum(st.Head, [cover * 0.1, -point * 0.2 + glance * 0.45, 0]),
-    // tangan kanan: menunjuk / tutup mulut; kiri: tutup mulut / melambai (nilai tutup mulut sama, simetris)
-    upperarm_r: sum(st.upperarm_r, [point * 0.95 + cover * 1.25, 0, -point * 0.55 + cover * 0.25]),
-    lowerarm_r: sum(st.lowerarm_r, [point * 0.15 + cover * 0.95, 0, 0]),
-    // kiri sedikit lebih besar: klip "Talking" menurunkan lengan kiri, jadi dikoreksi supaya kedua tangan sejajar di mulut
-    upperarm_l: sum(st.upperarm_l, [cover * 1.45, 0, wave * 1.75 - cover * 0.15]),
-    lowerarm_l: sum(st.lowerarm_l, [cover * 1.1 - wave * 1.05, 0, 0]),
+    // tangan kanan: menunjuk; kiri: melambai (FK). Tutup mulut lewat IK `reach` (dua telapak tepat di mulut, simetris)
+    upperarm_r: sum(st.upperarm_r, [point * 0.95, 0, -point * 0.55]),
+    lowerarm_r: sum(st.lowerarm_r, [point * 0.15, 0, 0]),
+    upperarm_l: sum(st.upperarm_l, [0, 0, wave * 1.75 * (1 - cover)]),
+    lowerarm_l: sum(st.lowerarm_l, [-wave * 1.05 * (1 - cover), 0, 0]),
+  };
+  const coverReach: ReachSpec = {
+    r: { to: "mouth", w: cover, nudge: [-0.06, 0.01, 0], out: 0.12 },
+    l: { to: "mouth", w: cover, nudge: [0.06, -0.01, 0], out: 0.24 },
   };
 
   return (
@@ -214,6 +218,7 @@ const SiBiru: React.FC<{ t: number }> = ({ t }) => {
         { clip: "Sitting_Idle_Loop", at: S("p3"), fade: 0.3 },
       ]}
       bones={bones}
+      reach={coverReach}
       position={[0, 0, 0]}
       scale={CHAR_SCALE}
     />

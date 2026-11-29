@@ -10,6 +10,7 @@ import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
+import { ReachSpec } from "../brand/reachIK";
 import { HandleDecal } from "../brand/HandleDecal";
 import type { Wardrobe } from "../brand/wardrobe";
 import { EASE } from "../lib/motion";
@@ -41,7 +42,7 @@ const punch = (t: number, at: number, dur = 0.25) => {
 
 
 /** cone ke mulut: jilat & gigit (hook), jilat kecil (tips) */
-const mouthAt = (t: number) => Math.max(hold(t, BEATS.lick - 0.1, BEATS.freeze, 0.2, 0.15), hold(t, BEATS.t1 - 0.15, BEATS.t2 - 0.1, 0.2, 0.2));
+const mouthAt = (t: number) => Math.max(hold(t, -0.2, BEATS.freeze, 0.2, 0.15), hold(t, BEATS.t1 - 0.15, BEATS.t2 - 0.1, 0.2, 0.2));
 const biteAt = (t: number) => punch(t, BEATS.bite, 0.2);
 export const freezeAt = (t: number) => hold(t, BEATS.freeze, S("p3") + 1.6, 0.1, 0.6);
 /** kedua tangan memegang kepala (simetris) */
@@ -203,13 +204,18 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
     clavicle_l: [0, 0, stiff * 0.2 + grab * 0.1],
     clavicle_r: [0, 0, -stiff * 0.2 - grab * 0.1],
     Head: [mouth * 0.1 + bite * 0.12 - nyut * 0.08 + rub * 0.1, -point * 0.2, 0],
-    // tangan kanan (pegang cone): ke mulut → pegang kepala → menunjuk
-    // pegang kepala: lengan atas ke samping (Z), lengan bawah tegak lewat Z (diuji di still perbandingan pose)
-    upperarm_r: [mouth * 1.05 + grab * 0.6 + point * 0.95, 0, -grab * 1.3 - point * 0.55],
-    lowerarm_r: [mouth * 0.75 + point * 0.15, 0, -grab * 1.95],
-    // tangan kiri: pegang kepala (cermin kanan) → usap dahi → jempol → melambai
-    upperarm_l: [grab * 0.6 + rub * 1.5 + thumb * 1.1, 0, grab * 1.3 + wave * 1.75 + thumb * 0.2],
-    lowerarm_l: [rub * (1.25 + rubSwing(t) * 0.15) + thumb * 0.5 - wave * 1.05, 0, grab * 1.95],
+    // FK hanya untuk tunjuk / jempol / lambai. Cone ke mulut, pegang kepala, usap dahi lewat IK `reach` di bawah.
+    upperarm_r: [point * 0.95, 0, -point * 0.55],
+    lowerarm_r: [point * 0.15, 0, 0],
+    upperarm_l: [thumb * 1.1, 0, wave * 1.75 + thumb * 0.2],
+    lowerarm_l: [thumb * 0.5 - wave * 1.05, 0, 0],
+  };
+  // IK: (1) cone ke mulut — telapak di bawah mulut supaya bola es krim teratas pas di bibir;
+  // (2) brain freeze — dua telapak menekan pelipis (simetris); (3) usap dahi tangan kiri 2× kiri-kanan.
+  const sw = rubSwing(t);
+  const handReach: ReachSpec = {
+    r: grab > mouth ? { to: "earR", w: grab, nudge: [0.05, 0.2, 0.08], out: 0.08 } : { to: "mouth", w: mouth, nudge: [0, -0.16 + bite * 0.06, 0], out: 0.3 },
+    l: rub > grab ? { to: "forehead", w: rub, nudge: [0.04 + sw * 0.12, -0.04, 0], out: 0.1 } : { to: "earL", w: grab, nudge: [-0.05, 0.2, 0.08], out: 0.08 },
   };
 
   return (
@@ -226,6 +232,7 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
         { clip: "Sitting_Talking_Loop", at: S("tips"), fade: 0.3 },
       ]}
       bones={bones}
+      reach={handReach}
       position={[0, 0, 0]}
       scale={CHAR_SCALE}
       onPosed={onPosed}
@@ -368,8 +375,10 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
   const cam = cameraAt(t);
   const cone = useRef<THREE.Group>(null);
   const onPosed: Posed = ({ hands }) => {
-    // cone sedikit ke depan tangan (ke arah kamera) supaya tidak tenggelam di kepala besar
-    if (hands.r) cone.current?.position.set(hands.r.x, hands.r.y, hands.r.z + 0.18);
+    // cone sedikit ke depan tangan (ke arah kamera) supaya tidak tenggelam di kepala besar;
+    // saat dijilat/digigit offset ke depan hilang — IK sudah menaruh tangan tepat di bawah mulut
+    const fwd = 0.18 * (1 - mouthAt(t));
+    if (hands.r) cone.current?.position.set(hands.r.x, hands.r.y, hands.r.z + fwd);
   };
   return (
     <ThreeCanvas width={width} height={height} camera={{ fov: FOV, position: [0, 2.6, 7.8] }}>

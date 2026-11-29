@@ -47,3 +47,11 @@ export const ZOOMS: [number, number, ZoomTarget][] = [
 
 /** saat gemetar merinding (badan bergetar sekali, teredam) */
 export const SHIVERS = [BEATS.drop, BEATS.shiver, BEATS.shiver2, BEATS.newVoice, BEATS.bumps, BEATS.stand];
+
+/** Mode dracin: 3 zoom dramatis di pembuka (dung! dung! DUNG!), stempel kuas + gong di puncak hook, VS di komen. */
+export const DRACIN = {
+  zoom: [0.08, 0.24, 0.4],
+  release: 0.5,
+  stamp: { at: BEATS.shiver, until: BEATS.wow - 0.1, text: "MERINDING!!", size: 112 },
+  vs: sceneById("komen").start + 0.5,
+};

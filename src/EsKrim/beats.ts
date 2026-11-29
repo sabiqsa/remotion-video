@@ -42,3 +42,11 @@ export const PUNCHES = [BEATS.narrow, BEATS.widen, BEATS.forehead, BEATS.gone];
 export type ZoomTarget = "face";
 /** Zoom macro: [mulai dorong, mulai tarik keluar, target]. */
 export const ZOOMS: [number, number, ZoomTarget][] = [[BEATS.freeze, END("hook") - 0.3, "face"]];
+
+/** Mode dracin: 3 zoom dramatis di pembuka (dung! dung! DUNG!), stempel kuas + gong di puncak hook, VS di komen. */
+export const DRACIN = {
+  zoom: [0.1, 0.3, 0.5],
+  release: 0.66,
+  stamp: { at: BEATS.freeze, until: BEATS.grab + 0.2, text: "BEKU!!", size: 150 },
+  vs: sceneById("komen").start + 0.5,
+};

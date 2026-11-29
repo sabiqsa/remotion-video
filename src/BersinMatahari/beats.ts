@@ -45,3 +45,10 @@ export const PUNCHES = [BEATS.leak, BEATS.land, BEATS.four, BEATS.flash];
 export type ZoomTarget = "face";
 /** Zoom macro: [mulai dorong, mulai tarik keluar, target] — p1 dari "mata" sampai bersin kecil. */
 export const ZOOMS: [number, number, ZoomTarget][] = [[BEATS.eye - 0.25, BEATS.brain + 0.1, "face"]];
+
+/** Mode dracin: 3 zoom dramatis sebelum bersin (dung! dung! DUNG!), lepas tepat sebelum HACHOO, lalu VS di komen. */
+export const DRACIN = {
+  zoom: [0.1, 0.3, 0.5],
+  release: BEATS.achoo - 0.04,
+  vs: sceneById("komen").start + 0.5,
+};

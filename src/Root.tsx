@@ -243,6 +243,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="EsKrim"
           component={EsKrim}
+          defaultProps={{ cta: DEFAULT_CTA }}
           durationInFrames={Math.round(EK_TOTAL * EK_FPS)}
           fps={EK_FPS}
           width={1080}

@@ -10,6 +10,7 @@ import React, { useLayoutEffect } from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import type { FaceState } from "../brand/cartoonBody";
+import { ReachSpec } from "../brand/reachIK";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import { HandleDecal } from "../brand/HandleDecal";
 import type { Wardrobe } from "../brand/wardrobe";
@@ -215,10 +216,20 @@ const SiBiru: React.FC<{ t: number }> = ({ t }) => {
   const bones: BoneOverride = {
     spine_01: [land * 0.05 - bulb * 0.05, 0, 0],
     Head: [head * 0.1 - bulb * 0.1, confusedAt(t) - point * 0.2, 0],
-    upperarm_r: [head * 1.35 + point * 0.95, 0, -point * 0.55 - head * 0.25],
-    lowerarm_r: [head * 1.2 + point * 0.15, 0, scratchSwing(t) * head],
+    // tunjuk (FK); garuk / ketuk kepala lewat IK `reach` di bawah
+    upperarm_r: [point * 0.95, 0, -point * 0.55],
+    lowerarm_r: [point * 0.15, 0, 0],
     upperarm_l: [thumb * 1.1, 0, wave * 1.75 + thumb * 0.2],
     lowerarm_l: [thumb * 0.5 - wave * 1.05, 0, 0],
+  };
+
+  // hook: garuk sisi kepala di atas telinga (naik-turun); p2: ketuk pelipis dua kali
+  const sw = scratchSwing(t);
+  const headReach: ReachSpec = {
+    r:
+      t < S("p1")
+        ? { to: "earR", w: head, nudge: [0.04, 0.1 + sw * 0.4, 0.12], out: 0.06 }
+        : { to: "forehead", w: head, nudge: [-0.2, -0.06, -sw * 0.4], out: 0.12 },
   };
 
   return (
@@ -230,6 +241,7 @@ const SiBiru: React.FC<{ t: number }> = ({ t }) => {
       t={t}
       clips={walkClips}
       bones={walking(t) ? { spine_01: bones.spine_01 } : bones}
+      reach={walking(t) ? undefined : headReach}
       position={[pos.x, 0, pos.z]}
       rotationY={pos.rot}
       scale={CHAR_SCALE}

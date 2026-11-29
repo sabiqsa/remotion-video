@@ -1,8 +1,8 @@
 // Daftar efek suara (dipisah dari komponen supaya bisa dicek terukur tanpa React).
 // Sebagian besar dari SoundKit (CC0) — lihat src/lib/soundkit.ts. Variasi per video lewat pickSk().
 import { pickSk, sk } from "../lib/soundkit";
-import { BEATS } from "./beats";
-import { SCENES } from "./script";
+import { BEATS, DRACIN } from "./beats";
+import { sceneById, SCENES } from "./script";
 
 /** Efek suara: [detik, file, volume]. Puncak file −6 dBFS; narasi di-duck saat efek berbunyi. */
 export const SFX: [number, string, number][] = [
@@ -11,6 +11,10 @@ export const SFX: [number, string, number][] = [
   // hook: tarik napas "ha—" sejak frame 0, tarik keluar, HACHOO, gosok hidung, lihat matahari lagi
   [0, sk("reverse-reverbed-breath-whoosh"), 0.22],
   [0.5, sk("whoosh-for-whip-zoom"), 0.16],
+  // mode dracin: kecapi pembuka, dung! dung! DUNG! tiap zoom, gong saat HACHOO
+  [0, "dracin-guzheng", 0.16],
+  ...DRACIN.zoom.map((z, i): [number, string, number] => [z, "dracin-dung", 0.3 + i * 0.08]),
+  [BEATS.achoo, "dracin-gong", 0.3],
   [BEATS.achoo, "sneeze", 0.4],
   [BEATS.achoo + 0.03, sk("muffled-sub-drop"), 0.22],
   [BEATS.rub, sk("bright-cloth-swish"), 0.2],
@@ -35,6 +39,10 @@ export const SFX: [number, string, number][] = [
   [BEATS.wear, sk("cartoon-wink-sparkle"), 0.22],
   [BEATS.flash, sk("camera-shutter-flash"), 0.2],
   [BEATS.car, sk("error-notification-tone"), 0.13],
+  // komen: konfrontasi dracin — kecapi, kilat VS + gong kecil
+  [sceneById("komen").start + 0.05, "dracin-guzheng", 0.14],
+  [DRACIN.vs, "dracin-zap", 0.22],
+  [DRACIN.vs + 0.02, "dracin-gong", 0.18],
   // komen
   [BEATS.teamA, sk("mouse-click-crisp"), 0.4],
   [BEATS.teamB, sk("toggle-switch"), 0.4],
