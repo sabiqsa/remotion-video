@@ -38,8 +38,8 @@ const ANCHORS: Record<FaceAnchor, [number, number, number]> = {
 };
 
 export type ReachTarget = {
-  /** titik wajah, atau titik dunia [x, y, z] */
-  to: FaceAnchor | [number, number, number];
+  /** titik wajah, titik dunia [x, y, z], atau tulang karakter itu sendiri (mis. jari kaki) + geser dunia */
+  to: FaceAnchor | [number, number, number] | { bone: string; offset?: [number, number, number] };
   /** bobot 0..1 (0 = pose klip, 1 = telapak tepat di titik) */
   w: number;
   /** jarak telapak di depan permukaan wajah, satuan desain kepala (default 0.16 ≈ tebal telapak) */
@@ -68,6 +68,7 @@ const swing = (bone: THREE.Object3D, from: THREE.Vector3, to: THREE.Vector3) => 
 /** Titik tujuan dunia untuk sebuah target (null bila wajah tidak ada). */
 export const reachPoint = (head: THREE.Object3D | null, target: ReachTarget) => {
   if (Array.isArray(target.to)) return new THREE.Vector3(...target.to);
+  if (typeof target.to === "object") return null; // tulang: diselesaikan di Character3D
   if (!head) return null;
   const a = ANCHORS[target.to];
   const n = target.nudge ?? [0, 0, 0];

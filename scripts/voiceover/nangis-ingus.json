@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/nangis-ingus",
+  "module": "src/NangisIngus/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa nangis bikin hidung meler?",
+    "p1": "pertama, air mata gak cuma keluar lewat mata.",
+    "p2": "kedua, ada saluran kecil dari sudut mata langsung ke hidung.",
+    "p3": "ketiga, pas nangis air matanya banyak, jadi ngalir ke hidung, kayak ingus.",
+    "tips": "jadi itu sebagian besar air mata. lap pelan aja ya.",
+    "komen": "kamu tim gampang nangis, atau tim tahan banting? tulis di komen."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/deja-vu",
+  "module": "src/DejaVu/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa bisa deja vu, kayak pernah ngalamin?",
+    "p1": "pertama, tempat barumu mirip sama ingatan lama, tapi kamu gak sadar.",
+    "p2": "kedua, otak ngecek ingatan, dan sadar ada yang janggal. jadi terasa aneh.",
+    "p3": "ketiga, paling sering dialami anak muda, apalagi pas capek atau stres.",
+    "tips": "tenang, ini normal kok. tapi kalau sering banget, cek ke dokter ya.",
+    "komen": "kamu tim sering deja vu, atau tim jarang? tulis di komen."
+  }
+}

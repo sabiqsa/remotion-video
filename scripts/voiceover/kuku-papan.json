@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/kuku-papan",
+  "module": "src/KukuPapan/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa suara kuku di papan tulis bikin ngilu?",
+    "p1": "pertama, nadanya pas di frekuensi yang paling peka di telinga kita.",
+    "p2": "kedua, bentuk lubang telinga bikin nada itu makin keras.",
+    "p3": "ketiga, otak bagian emosi langsung nyala, kayak dengar tanda bahaya.",
+    "tips": "tipsnya, tutup telinga dan jauhin sumbernya. jangan dicoba ya.",
+    "komen": "kamu tim ngilu banget, atau tim biasa aja? tulis di komen."
+  }
+}

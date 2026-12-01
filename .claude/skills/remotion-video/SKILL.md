@@ -431,3 +431,16 @@ Karakter/objek 3D via `@remotion/three` + react-three-fiber; set `Config.setChro
 ## Konten dari artikel
 
 Ringkas dengan kata-kata sendiri menjadi kalimat pendek huruf kecil yang enak dibaca di layar — jangan menyalin paragraf. Pertahankan nuansa penting dari sumber (mis. "teori ini masih diteliti", "konsultasi ke dokter bila berat") supaya info tetap jujur.
+
+### Kit video pendek bersama (sejak Des 2026)
+
+Video baru cukup menulis bagian khasnya; kerangka lain dipakai bersama dari `src/brand/short/`:
+- `script.ts` → `buildScript(scenes, VO)` (durasi ikut voiceover, `beat()`, `S()`, `END()`).
+- `camera.tsx` → `makeCameraRig({ scenes, shakes, punches, poses?, face?, closeUp?, lift?, closeDist? })` → `Camera`, `faceScreen`, `toScreen`.
+- `overlay.tsx` → `InfoPanel` (panel kiri berganti isi per poin), `PanelLine/PanelHero/PanelMeter`, `PopWord`, `Flash`, `DracinLayer`, `Teams` (2 tombol + VS + kursor), `WhipCuts`, `Scrim`, `Vignette`.
+- `sets.tsx` → `SetRoom` (kasur / bean bag / bangku + poster & stiker handle), `SetLights`, `PALETTES`, `standardSfx()` (whoosh + paket dracin).
+- `ShortVideo.tsx` → komposisi lengkap (zoom dracin, watermark, caption per kata, VO + ducking, SFX, closing cepat). `index.tsx` video cukup merender `<ShortVideo …/>`.
+- IK `reach` kini bisa menarget tulang karakter itu sendiri: `{ to: { bone: "ball_r", offset: [x, y, z] }, w }` (menggosok jari kaki, menggaruk lengan, menekan lutut); `onPosed` memberi `bone(name)` untuk menempelkan prop/efek ke tulang mana pun.
+- Contoh: `src/KagetTidur`, `src/Kepentok` (berdiri + tulang kaki), `src/NangisIngus` (air mata simetris di mata).
+- Daftar komposisi mingguan lewat array (mis. `src/desWeek1.ts`) yang dipetakan di Root; skrip render mingguan di `scripts/render-<minggu>.sh`.
+

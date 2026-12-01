@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/ngiler",
+  "module": "src/Ngiler/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa bisa ngiler pas tidur?",
+    "p1": "pertama, air liur tetap dibuat walaupun kamu tidur.",
+    "p2": "kedua, pas tidur nyenyak, otot mulut rileks dan jarang nelan.",
+    "p3": "ketiga, kalau tidur miring atau mangap, air liurnya keluar deh.",
+    "tips": "tipsnya, coba tidur telentang. kalau hidung sering mampet, cek ke dokter.",
+    "komen": "kamu tim sering ngiler, atau tim gak pernah? tulis di komen."
+  }
+}

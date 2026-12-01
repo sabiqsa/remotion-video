@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/lagu-nempel",
+  "module": "src/LaguNempel/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa lagu bisa nempel di kepala terus?",
+    "p1": "pertama, lagu yang sering kamu dengar bikin otak hafal, terus muter ulang sendiri.",
+    "p2": "kedua, kalau cuma dengar sepotong, otak penasaran nyari lanjutannya.",
+    "p3": "ketiga, lagu yang nempel biasanya cepat, nadanya simpel, tapi ada satu bagian yang beda.",
+    "tips": "tipsnya, kunyah permen karet, atau dengerin lagunya sampai habis.",
+    "komen": "kamu tim lagu tiktok, atau tim lagu jadul? tulis di komen."
+  }
+}

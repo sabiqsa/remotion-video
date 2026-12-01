@@ -1,0 +1,12 @@
+{
+  "out": "public/vo/mimpi-lupa",
+  "module": "src/MimpiLupa/vo.generated.ts",
+  "clips": {
+    "hook": "kenapa mimpi cepat banget lupa?",
+    "p1": "pertama, pas mimpi, zat pembantu ingatan di otak lagi rendah.",
+    "p2": "kedua, mimpi gak sempat dicatat ke ingatan jangka panjang.",
+    "p3": "ketiga, begitu bangun dan mikir hal lain, ingatannya langsung ketimpa.",
+    "tips": "tipsnya, begitu bangun, langsung tulis mimpi kamu, sebelum main hape.",
+    "komen": "kamu tim ingat mimpi, atau tim langsung lupa? tulis di komen."
+  }
+}

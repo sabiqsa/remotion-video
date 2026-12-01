@@ -41,6 +41,9 @@ import { PedasNagih } from "./PedasNagih";
 import { FPS as PN_FPS, TOTAL_SECONDS as PN_TOTAL } from "./PedasNagih/script";
 import { BersinMatahari } from "./BersinMatahari";
 import { FPS as BM_FPS, TOTAL_SECONDS as BM_TOTAL } from "./BersinMatahari/script";
+import { DES_WEEK_1 } from "./desWeek1";
+import { LaguNempel } from "./LaguNempel";
+import { FPS as LN_FPS, TOTAL_SECONDS as LN_TOTAL } from "./LaguNempel/script";
 import { FPS as ML_FPS, TOTAL_SECONDS as ML_TOTAL } from "./MerindingLagu/script";
 import { FPS as MG_FPS, TOTAL_SECONDS as MG_TOTAL } from "./Menguap/script";
 import { LupaPintu } from "./LupaPintu";
@@ -294,6 +297,29 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="LaguNempel"
+          component={LaguNempel}
+          defaultProps={{ cta: DEFAULT_CTA }}
+          durationInFrames={Math.round(LN_TOTAL * LN_FPS)}
+          fps={LN_FPS}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Des-Week-1-2026">
+        {DES_WEEK_1.map((v) => (
+          <Composition
+            key={v.id}
+            id={v.id}
+            component={v.component}
+            defaultProps={{ cta: DEFAULT_CTA }}
+            durationInFrames={Math.round(v.total * 60)}
+            fps={60}
+            width={1080}
+            height={1920}
+          />
+        ))}
       </Folder>
       <Folder name="Brand">
         <Composition
