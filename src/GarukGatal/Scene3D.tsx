@@ -12,12 +12,14 @@ import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import type { ReachSpec } from "../brand/reachIK";
 import { hold, pr, punch, strokes } from "../brand/short/anim";
+import { askRig, AskSpec, makeAsk } from "../brand/short/askers";
 import { FOV, makeCameraRig } from "../brand/short/camera";
 import { PALETTES, SetLights, SetRoom } from "../brand/short/sets";
 import type { Wardrobe } from "../brand/wardrobe";
 import { EASE } from "../lib/motion";
 import { BEATS, PUNCHES, SHAKES } from "./beats";
-import { END, S, SCENES } from "./script";
+import { ASK_LINES, END, S, SCENES, SCRIPT } from "./script";
+import { VO } from "./vo.generated";
 
 const PAL = PALETTES.forest;
 const WARDROBE: Wardrobe = { hair: "comma", outfit: "tee", accessories: [] };
@@ -25,7 +27,18 @@ const COLORS = { shirt: "#ff8a3d", hair: "#1b1b22", pants: "#2f3a4b" };
 /** perkiraan titik lengan bawah kiri (untuk kata "srek" di overlay) */
 const ARM: [number, number, number] = [0.15, 1.55, 0.8];
 
-export const { Camera, faceScreen, toScreen } = makeCameraRig({ scenes: SCENES, shakes: SHAKES, punches: PUNCHES, closeDist: 4.2 });
+/** penanya: A di kiri (menghadap kanan), B di kanan (menghadap kiri) */
+const ASK_SPEC: AskSpec = {
+  a: { x: -2.05, z: 0.4, rot: 0.6, wardrobe: {"hair": "spiky", "outfit": "tee", "accessories": []}, colors: {"shirt": "#7ab8ff", "hair": "#e8c15a", "pants": "#2f3a4b"} },
+  b: { x: 2.05, z: 0.5, rot: -0.6, wardrobe: {"hair": "comma", "outfit": "shirt", "accessories": ["glasses_square"]}, colors: {"shirt": "#7ef0c8", "hair": "#1b1b22", "pants": "#2f3a4b"} },
+  lines: ASK_LINES,
+};
+
+const RIG = makeCameraRig(askRig(ASK_SPEC, { scenes: SCENES, shakes: SHAKES, punches: PUNCHES, closeDist: 4.2 }));
+export const { Camera, toScreen } = RIG;
+export const ASK = makeAsk({ script: SCRIPT, vo: VO, spec: ASK_SPEC, toScreen, baseFace: (t) => RIG.faceScreen(t), votes: [BEATS.teamA, BEATS.teamB] });
+/** wajah yang disorot: si biru, atau penanya di gilirannya */
+export const faceScreen = ASK.faceScreen;
 export const armScreen = (t: number) => toScreen(t, ARM);
 
 /** lengan kiri dilipat di depan dada (sepanjang konten kecuali komen) */
@@ -92,7 +105,7 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
   return (
     <Character3D
       look="cartoon"
-      face={faceAt(t)}
+      face={ASK.speak(faceAt(t), t)}
       wardrobe={WARDROBE}
       colors={COLORS}
       t={t}
@@ -192,6 +205,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
         <Decor />
       </SetRoom>
       <SiBiru t={t} onPosed={onPosed} />
+      <ASK.Askers t={t} />
       <Redness t={t} groupRef={redRef} />
       <IcePack groupRef={iceRef} />
     </ThreeCanvas>

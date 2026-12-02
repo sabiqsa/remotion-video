@@ -7,6 +7,7 @@
 // - Tips umum dermatologi: kompres dingin, tepuk ringan, jangan digaruk; gatal berat/lama → dokter.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
+import type { AskId, AskLine } from "../brand/short/askers";
 import { buildScript, FPS } from "../brand/short/script";
 import { VO } from "./vo.generated";
 
@@ -15,6 +16,7 @@ export { FPS };
 export const SCRIPT = buildScript(
   [
     { id: "hook", duration: 3.0, lines: [{ text: "digaruk *makin gatal* 😣", at: 0.15, sync: "kenapa", style: "hook", instant: true }] },
+    { id: "q1", duration: 1.8, lines: [] },
     {
       id: "p1",
       point: 1,
@@ -25,6 +27,7 @@ export const SCRIPT = buildScript(
       ],
     },
     { id: "p2", point: 2, duration: 4.2, lines: [{ text: "otak keluarin *serotonin*", at: 0.15, sync: "kedua", style: "title" }] },
+    { id: "q2", duration: 1.9, lines: [] },
     {
       id: "p3",
       point: 3,
@@ -34,6 +37,7 @@ export const SCRIPT = buildScript(
         { text: "(diteliti pada tikus)", at: 2.6, sync: "jadilah", style: "note" },
       ],
     },
+    { id: "q3", duration: 1.8, lines: [] },
     {
       id: "tips",
       duration: 4.6,
@@ -55,6 +59,14 @@ export const SCRIPT = buildScript(
 );
 
 export const { SCENES, sceneById, beat, END, S, CONTENT_SECONDS, TOTAL_SECONDS } = SCRIPT;
+/** format "warga bertanya" gaya dracin: A menyela di q1 & q3, B di q2 (gelar dracin + topik) */
+export const ASK_LINES: Record<AskId, AskLine> = {
+  q1: {"text": "iya! gak bisa berhenti!", "gesture": "point", "name": "PENDEKAR GARUK", "role": "kuku tak pernah istirahat", "hit": "berhenti!"},
+  q2: {"text": "loh, serotonin kok bikin gatal?!", "gesture": "chin", "name": "TUAN MUDA SABAR", "role": "tahan gatal 7 turunan", "hit": "serotonin"},
+  q3: {"text": "terus aku harus gimana?!", "gesture": "plead", "hit": "gimana?!"},
+};
+export const HOOK_LINE = "kenapa makin digaruk, makin gatal?!";
+
 export const SOURCE = { name: "zhao dkk. 2014 (neuron)", note: "info umum" };
 
 /** Cover: judul + si biru menggaruk lengan, bekas merah:

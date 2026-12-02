@@ -6,7 +6,8 @@ import { VO_LEAD, VoClip, wordTime } from "../voiceover";
 import type { Line } from "../WordText";
 
 export const FPS = 60;
-export type SceneId = "hook" | "p1" | "p2" | "p3" | "tips" | "komen";
+/** scene standar + scene penanya gaya dracin (q1–q3: tokoh lain menyela dengan pertanyaan) */
+export type SceneId = "hook" | "q1" | "q2" | "q3" | "p1" | "p2" | "p3" | "tips" | "komen";
 export type Scene = { id: SceneId; start: number; duration: number; lines: Line[]; point?: number };
 export type SceneDef = Omit<Scene, "start">;
 type VoMap = Partial<Record<string, VoClip>>;

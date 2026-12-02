@@ -11,18 +11,31 @@ import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import type { ReachSpec } from "../brand/reachIK";
 import { hold, pr, punch, strokes, wobble } from "../brand/short/anim";
+import { askRig, AskSpec, makeAsk } from "../brand/short/askers";
 import { FOV, makeCameraRig } from "../brand/short/camera";
 import { PALETTES, SetLights, SetRoom } from "../brand/short/sets";
 import type { Wardrobe } from "../brand/wardrobe";
 import { EASE } from "../lib/motion";
 import { BEATS, PUNCHES, SHAKES } from "./beats";
-import { END, S, SCENES } from "./script";
+import { ASK_LINES, END, S, SCENES, SCRIPT } from "./script";
+import { VO } from "./vo.generated";
 
 const PAL = PALETTES.warm;
 const WARDROBE: Wardrobe = { hair: "ponytail", outfit: "tee", accessories: [] };
 const COLORS = { shirt: "#e5484d", hair: "#e8c15a", pants: "#2f3a4b" };
 
-export const { Camera, faceScreen, toScreen } = makeCameraRig({ scenes: SCENES, shakes: SHAKES, punches: PUNCHES });
+/** penanya: A di kiri (menghadap kanan), B di kanan (menghadap kiri) */
+const ASK_SPEC: AskSpec = {
+  a: { x: -2.05, z: 0.4, rot: 0.6, wardrobe: {"hair": "comma", "outfit": "hoodie", "accessories": []}, colors: {"shirt": "#8fb0ff", "hair": "#3a2418", "pants": "#2f3a4b"} },
+  b: { x: 2.05, z: 0.5, rot: -0.6, wardrobe: {"hair": "spiky", "outfit": "tee", "accessories": []}, colors: {"shirt": "#ffd84d", "hair": "#1b1b22", "pants": "#2f3a4b", "skin": "#d9a07e"} },
+  lines: ASK_LINES,
+};
+
+const RIG = makeCameraRig(askRig(ASK_SPEC, { scenes: SCENES, shakes: SHAKES, punches: PUNCHES }));
+export const { Camera, toScreen } = RIG;
+export const ASK = makeAsk({ script: SCRIPT, vo: VO, spec: ASK_SPEC, toScreen, baseFace: (t) => RIG.faceScreen(t), votes: [BEATS.teamA, BEATS.teamB] });
+/** wajah yang disorot: si biru, atau penanya di gilirannya */
+export const faceScreen = ASK.faceScreen;
 
 /** hook: lengan naik lalu macet di ~45% & gemetar */
 const liftAt = (t: number) => (t < S("p1") ? Math.min(pr(t, BEATS.lift, BEATS.stuck - BEATS.lift, EASE.out), 0.45) * (1 - pr(t, S("p1") - 0.3, 0.3)) : 0);
@@ -75,7 +88,7 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
   return (
     <Character3D
       look="cartoon"
-      face={faceAt(t)}
+      face={ASK.speak(faceAt(t), t)}
       wardrobe={WARDROBE}
       colors={COLORS}
       t={t}
@@ -164,6 +177,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
         <Decor />
       </SetRoom>
       <SiBiru t={t} onPosed={onPosed} />
+      <ASK.Askers t={t} />
       <Dumbbell groupRef={dbRef} />
     </ThreeCanvas>
   );

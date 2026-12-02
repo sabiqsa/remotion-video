@@ -284,7 +284,7 @@ const align = (c, from, to) => {
 
 const ids = Object.keys(config.clips);
 const tokens = Object.fromEntries(
-  ids.map((id) => [id, config.clips[id].split(/\s+/).filter((w) => norm(w))]),
+  ids.map((id) => [id, (typeof config.clips[id] === "string" ? config.clips[id] : config.clips[id].text).split(/\s+/).filter((w) => norm(w))]),
 );
 
 // Klip pertama: pakai kemunculan TERAKHIR yang cukup bagus.

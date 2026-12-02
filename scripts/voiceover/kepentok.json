@@ -2,10 +2,25 @@
   "out": "public/vo/kepentok",
   "module": "src/Kepentok/vo.generated.ts",
   "clips": {
-    "hook": "kenapa jari kelingking kaki kepentok sakit banget?",
+    "hook": {
+      "text": "aduh! kenapa kelingking kepentok sakit banget?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "sama! aku sampai nangis!",
+      "pitch": 1.13
+    },
     "p1": "pertama, ujung jari kaki penuh saraf, tapi bantalannya tipis banget.",
     "p2": "kedua, kakimu ngayun cepat, jadi tenaga benturannya besar.",
+    "q2": {
+      "text": "kok sakitnya nyut-nyutan lama?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, sakitnya datang dua kali. tajam duluan, terus nyut-nyutan.",
+    "q3": {
+      "text": "terus diapain biar reda?",
+      "pitch": 1.13
+    },
     "tips": "tipsnya, gosok bagian yang sakit. ini bikin rasa sakitnya agak redam.",
     "komen": "kamu tim teriak, atau tim nahan diam-diam? tulis di komen."
   }

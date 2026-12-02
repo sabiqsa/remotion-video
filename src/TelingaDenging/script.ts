@@ -8,6 +8,7 @@
 // - Denging lama, satu sisi, atau disertai gangguan dengar → periksa ke dokter (THT).
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
+import type { AskId, AskLine } from "../brand/short/askers";
 import { buildScript, FPS } from "../brand/short/script";
 import { VO } from "./vo.generated";
 
@@ -16,6 +17,7 @@ export { FPS };
 export const SCRIPT = buildScript(
   [
     { id: "hook", duration: 3.0, lines: [{ text: "telinga *nging~* 🔔", at: 0.15, sync: "kenapa", style: "hook", instant: true }] },
+    { id: "q1", duration: 1.8, lines: [] },
     {
       id: "p1",
       point: 1,
@@ -34,7 +36,9 @@ export const SCRIPT = buildScript(
         { text: "(masih diteliti)", at: 3.4, sync: "sel", style: "note" },
       ],
     },
+    { id: "q2", duration: 1.9, lines: [] },
     { id: "p3", point: 3, duration: 4.4, lines: [{ text: "otak dengar *nging*", at: 0.15, sync: "ketiga", style: "title" }] },
+    { id: "q3", duration: 1.8, lines: [] },
     {
       id: "tips",
       duration: 4.6,
@@ -56,6 +60,14 @@ export const SCRIPT = buildScript(
 );
 
 export const { SCENES, sceneById, beat, END, S, CONTENT_SECONDS, TOTAL_SECONDS } = SCRIPT;
+/** format "warga bertanya" gaya dracin: A menyela di q1 & q3, B di q2 (gelar dracin + topik) */
+export const ASK_LINES: Record<AskId, AskLine> = {
+  q1: {"text": "aku juga! abis konser!", "gesture": "point", "name": "NONA NGIIING", "role": "barisan depan tiap konser", "hit": "konser!"},
+  q2: {"text": "kok bisa jadi bunyi nging?!", "gesture": "chin", "name": "TABIB SUNYI", "role": "pendengar paling tenang", "hit": "nging?!"},
+  q3: {"text": "bahaya gak sih?!", "gesture": "plead", "hit": "bahaya"},
+};
+export const HOOK_LINE = "kenapa telingaku tiba-tiba ngiiing?!";
+
 export const SOURCE = { name: "NIDCD · info THT", note: "info umum" };
 
 /** Cover: judul + si biru membeku, telunjuk di telinga, gelombang nging:

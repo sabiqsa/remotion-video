@@ -2,10 +2,25 @@
   "out": "public/vo/bau-mulut",
   "module": "src/BauMulut/vo.generated.ts",
   "clips": {
-    "hook": "kenapa bangun tidur mulut bau?",
+    "hook": {
+      "text": "kenapa bangun tidur mulutku bau?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "aku juga! bau naga!",
+      "pitch": 1.13
+    },
     "p1": "pertama, pas tidur air liur berkurang banyak, mulut jadi kering.",
     "p2": "kedua, bakteri pesta di mulut kering, dan ngeluarin gas bau.",
+    "q2": {
+      "text": "kalau tidur mangap gimana?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, apalagi kalau tidur mangap, mulut makin kering.",
+    "q3": {
+      "text": "terus biar wangi gimana?",
+      "pitch": 1.13
+    },
     "tips": "tipsnya, sikat gigi dan lidah sebelum tidur, terus minum air pas bangun.",
     "komen": "kamu tim langsung sikat gigi, atau tim sarapan dulu? tulis di komen."
   }

@@ -7,6 +7,7 @@
 // - Begitu bangun, perhatian beralih → jejak mimpi tertimpa; menulis jurnal mimpi segera membantu mengingat.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
+import type { AskId, AskLine } from "../brand/short/askers";
 import { buildScript, FPS } from "../brand/short/script";
 import { VO } from "./vo.generated";
 
@@ -15,8 +16,10 @@ export { FPS };
 export const SCRIPT = buildScript(
   [
     { id: "hook", duration: 3.0, lines: [{ text: "mimpi *cepat lupa* 💭", at: 0.15, sync: "kenapa", style: "hook", instant: true }] },
+    { id: "q1", duration: 1.8, lines: [] },
     { id: "p1", point: 1, duration: 4.6, lines: [{ text: "zat ingatan *rendah*", at: 0.15, sync: "pertama", style: "title" }] },
     { id: "p2", point: 2, duration: 4.6, lines: [{ text: "gak sempat *dicatat* 📝", at: 0.15, sync: "kedua", style: "title" }] },
+    { id: "q2", duration: 1.9, lines: [] },
     {
       id: "p3",
       point: 3,
@@ -26,6 +29,7 @@ export const SCRIPT = buildScript(
         { text: "pas mikir hal lain", at: 2.4, sync: "mikir", style: "body" },
       ],
     },
+    { id: "q3", duration: 1.8, lines: [] },
     { id: "tips", duration: 5.0, lines: [{ text: "bangun? *langsung tulis* ✍️", at: 0.15, sync: "tipsnya", style: "title" }] },
     {
       id: "komen",
@@ -40,6 +44,14 @@ export const SCRIPT = buildScript(
 );
 
 export const { SCENES, sceneById, beat, END, S, CONTENT_SECONDS, TOTAL_SECONDS } = SCRIPT;
+/** format "warga bertanya" gaya dracin: A menyela di q1 & q3, B di q2 (gelar dracin + topik) */
+export const ASK_LINES: Record<AskId, AskLine> = {
+  q1: {"text": "aku juga! tadi mimpi apa ya?!", "gesture": "chin", "name": "NONA PELUPA", "role": "lupa sebelum sempat cerita", "hit": "apa"},
+  q2: {"text": "kok bisa langsung ketimpa?!", "gesture": "chin", "name": "PENJAGA INGATAN", "role": "hafal semua mimpinya", "hit": "ketimpa?!"},
+  q3: {"text": "terus biar ingat gimana?!", "gesture": "plead", "hit": "ingat"},
+};
+export const HOOK_LINE = "kenapa mimpiku cepat banget lupa?!";
+
 export const SOURCE = { name: "scientific american · info tidur REM", note: "info umum" };
 
 /** Cover: judul + gelembung mimpi pecah di atas kepala:

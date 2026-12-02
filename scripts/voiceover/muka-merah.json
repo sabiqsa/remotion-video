@@ -2,10 +2,25 @@
   "out": "public/vo/muka-merah",
   "module": "src/MukaMerah/vo.generated.ts",
   "clips": {
-    "hook": "kenapa muka jadi merah pas malu?",
+    "hook": {
+      "text": "kenapa mukaku merah pas malu?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "aku juga! merah kayak tomat!",
+      "pitch": 1.13
+    },
     "p1": "pertama, pas malu, tubuh ngeluarin adrenalin.",
     "p2": "kedua, adrenalin bikin pembuluh darah di wajah melebar, darah ngalir lebih banyak.",
+    "q2": {
+      "text": "kok bisa kelihatan banget?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, kulit wajah tipis dan banyak pembuluh darah, jadi merahnya kelihatan.",
+    "q3": {
+      "text": "malu-maluin gak sih?",
+      "pitch": 1.13
+    },
     "tips": "tapi tenang, orang lain malah nganggap kamu lebih jujur.",
     "komen": "kamu tim gampang merah, atau tim muka datar? tulis di komen."
   }

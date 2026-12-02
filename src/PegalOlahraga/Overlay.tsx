@@ -2,6 +2,7 @@
 // serabut otot dengan robekan kecil ✂️ (p1), 🔧 perbaikan + meter bengkak (p2), grafik pegal H0–H3 dengan
 // puncak H+1–2 (p3); tips: kartu 🚶 gerak ringan & 📈 naik pelan; komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -123,7 +124,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="24,12,10" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       <Calendar />
       <PopWord at={BEATS.stuck} until={S("p1") - 0.2} pos={{ x: f.x - 260, y: f.y - 60 }} text="krek" size={70} color="#ffffff" rot={-10} />
       <InfoPanel
@@ -145,7 +146,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

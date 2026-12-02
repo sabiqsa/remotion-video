@@ -3,6 +3,9 @@
 // (badan ke belakang, kedua lengan terlempar simetris, mata melotot). p1: merosot rileks, mata terpejam.
 // p2: sentakan kedua lebih kecil → lega. p3: mug kopi di tangan kanan, diminum (IK ke mulut) → mata melek.
 // Tips: mug ditaruh di meja, jempol 👍. Komen: tunjuk & lambai. Gerak diskret per ketukan.
+// Format "warga bertanya": MEI (curly cokelat, hoodie pink) berdiri di kiri, menyela di q1 (kedua telapak ke
+// pipi, kaget dramatis); JOKO (spiky hitam, jaket oranye, kacamata) di kanan, menyela di q2 (menunjuk kasur).
+// Kamera cut close-up ke penanya; komen: kamera lebar, Mei vs Joko saling tunjuk (tim A vs B).
 
 import { ThreeCanvas } from "@remotion/three";
 import React, { useRef } from "react";
@@ -12,26 +15,47 @@ import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import type { ReachSpec } from "../brand/reachIK";
 import { hold, pr, punch } from "../brand/short/anim";
+import { askRig, AskSpec, makeAsk } from "../brand/short/askers";
 import { FOV, makeCameraRig } from "../brand/short/camera";
 import { PALETTES, SetLights, SetRoom } from "../brand/short/sets";
 import type { Wardrobe } from "../brand/wardrobe";
 import { EASE } from "../lib/motion";
 import { BEATS, PUNCHES, SHAKES } from "./beats";
-import { END, S, SCENES } from "./script";
+import { ASK_LINES, END, S, SCENES, SCRIPT } from "./script";
+import { VO } from "./vo.generated";
 
 const PAL = PALETTES.night;
 const WARDROBE: Wardrobe = { hair: "ponytail", outfit: "shirt", accessories: [] };
 const COLORS = { shirt: "#9fd3ff", hair: "#1b1b22", pants: "#7aa7d9" };
 
-export const { Camera, faceScreen, toScreen } = makeCameraRig({ scenes: SCENES, shakes: SHAKES, punches: PUNCHES });
+/* ------------------------------ tokoh penanya ------------------------------ */
+
+/** NONA KAGET (curly cokelat, hoodie pink) kiri; TUAN MUDA BEGADANG (spiky hitam, jaket oranye, kacamata) kanan */
+const ASK_SPEC: AskSpec = {
+  a: { x: -2.05, z: 0.4, rot: 0.6, wardrobe: { hair: "curly", outfit: "hoodie", accessories: [] }, colors: { shirt: "#ff7eb6", hair: "#5a3420", pants: "#3a3f5c" } },
+  b: { x: 2.05, z: 0.5, rot: -0.6, wardrobe: { hair: "spiky", outfit: "jacket", accessories: ["glasses_square"] }, colors: { shirt: "#ff9f43", hair: "#1b1b22", pants: "#2b3a55", skin: "#d9a07e" } },
+  lines: ASK_LINES,
+};
+const RIG = makeCameraRig(askRig(ASK_SPEC, { scenes: SCENES, shakes: SHAKES, punches: PUNCHES }));
+export const { Camera, toScreen } = RIG;
+export const ASK = makeAsk({ script: SCRIPT, vo: VO, spec: ASK_SPEC, toScreen, baseFace: RIG.faceScreen, votes: [BEATS.teamA, BEATS.teamB] });
+/** wajah yang disorot: si biru, atau penanya di gilirannya */
+export const faceScreen = ASK.faceScreen;
+const talkAt = ASK.talkAt;
 
 /* ------------------------------ ketukan tubuh ------------------------------ */
 
-/** hook: kantuk → kepala jatuh (sebelum sentakan) */
-const dozeAt = (t: number) => (t < BEATS.jolt ? pr(t, BEATS.droop, BEATS.jolt - BEATS.droop, EASE.in) : 0);
-/** sentakan besar hook (lalu pelan reda sampai akhir hook) */
-const joltAt = (t: number) => hold(t, BEATS.jolt, S("p1") - 0.1, 0.08, 0.35);
+/** hook: frame 0 kepala sudah terkantuk, makin jatuh sampai sentakan */
+const dozeAt = (t: number) => (t < BEATS.jolt ? 0.35 + 0.2 * pr(t, 0, BEATS.jolt, EASE.in) : 0);
+/** melek kaget setelah sentakan, bertahan selama bertanya */
+const joltAt = (t: number) => hold(t, BEATS.jolt, S("q1") - 0.1, 0.08, 0.3);
+/** lengan terlempar sesaat (0.5 dtk) lalu turun */
+const flingAt = (t: number) => hold(t, BEATS.jolt, BEATS.jolt + 0.45, 0.08, 0.35);
+/** tangan kanan memegang dada (masih deg-degan) selama bertanya */
+const chestAt = (t: number) => hold(t, BEATS.jolt + 0.5, S("q1") - 0.05, 0.3, 0.2);
 const relaxAt = (t: number) => hold(t, BEATS.relax, END("p1") - 0.1, 0.4, 0.2);
+/** p1 "setengah sadar": mata sayu & kepala mulai terangguk, sebelum otot rileks */
+const halfAt = (t: number) => hold(t, BEATS.half - 0.2, BEATS.relax + 0.2, 0.35, 0.3);
 const jerkAt = (t: number) => hold(t, BEATS.jerk, BEATS.safe, 0.07, 0.4);
 const mugAt = (t: number) => hold(t, S("p3") + 0.2, BEATS.noCoffee, 0.3, 0.3);
 const sipAt = (t: number) => hold(t, BEATS.coffee - 0.25, BEATS.coffee + 0.7, 0.25, 0.3);
@@ -44,16 +68,21 @@ const faceAt = (t: number): FaceState => {
   const blink = BLINKS.some((b) => Math.abs(t - b) < 0.05) ? 0.1 : 1;
   const sleepyHook = t < BEATS.jolt ? 1 : 0;
   const jolt = joltAt(t);
+  const gasp = punch(t, BEATS.jolt, 0.4);
+  const kag = punch(t, BEATS.kaget, 0.35);
   const relax = relaxAt(t);
+  const half = halfAt(t);
   const jerk = jerkAt(t);
   const awake = hold(t, BEATS.coffee + 0.5, END("p3"), 0.15, 0.2);
   return {
-    eyeOpen: sleepyHook ? 0.18 - dozeAt(t) * 0.1 : relax > 0.5 ? 0.1 : t >= BEATS.tired && t < BEATS.coffee ? 0.35 : blink,
-    sleepy: Math.max(sleepyHook, relax * 0.8, t >= BEATS.tired && t < BEATS.coffee ? 0.7 : 0),
-    shock: Math.max(jolt * 0.95, jerk * 0.7, awake * 0.6),
+    eyeOpen: sleepyHook ? 0.08 : jolt > 0.5 ? 1 : relax > 0.5 ? 0.1 : half > 0.3 ? 0.45 : t >= BEATS.tired && t < BEATS.coffee ? 0.35 : blink,
+    sleepy: Math.max(sleepyHook, relax * 0.8, half * 0.7, t >= BEATS.tired && t < BEATS.coffee ? 0.7 : 0),
+    // hook: melotot + alis cemas, mulut mengikuti kata; puncak kaget di "kaget"
+    shock: Math.max(jolt * (0.7 + kag * 0.3), jerk * 0.7, awake * 0.6),
     surprise: Math.max(jolt, jerk * 0.7, awake),
-    open: Math.max(jolt * 0.7 * (1 - pr(t, BEATS.jolt + 0.9, 0.4)), jerk * 0.5, sleepyHook * 0.15),
-    sad: hold(t, BEATS.stress, BEATS.coffee, 0.15, 0.2) * 0.8,
+    open: Math.max(gasp * 0.8, jolt * (0.06 + talkAt(t, "hook") * 0.7), jerk * 0.5, sleepyHook * 0.12),
+    sad: Math.max(hold(t, BEATS.stress, BEATS.coffee, 0.15, 0.2) * 0.8, jolt * 0.45),
+    sweat: jolt * 0.7,
     smile: Math.max(hold(t, BEATS.safe, END("p2"), 0.2, 0.2) * 0.7, thumbAt(t), hold(t, S("komen"), END("komen"), 0.3, 0.2) * 0.75),
     blush: 0.3,
   };
@@ -63,10 +92,13 @@ type Posed = NonNullable<React.ComponentProps<typeof Character3D>["onPosed"]>;
 
 const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
   const doze = dozeAt(t);
-  const nod = punch(t, 0.25, 0.5) * 0.5 + punch(t, 0.7, 0.4) * 0.4;
+  const nod = punch(t, 0.02, 0.25) * 0.25;
   const jolt = joltAt(t);
+  const kag = punch(t, BEATS.kaget, 0.35);
+  const chest = chestAt(t);
   const snap = punch(t, BEATS.jolt, 0.35);
   const relax = relaxAt(t);
+  const half = halfAt(t);
   const drop = punch(t, BEATS.fall, 0.35);
   const jerk = jerkAt(t);
   const thumb = thumbAt(t);
@@ -74,14 +106,14 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
   const wave = hold(t, BEATS.teamB, END("komen") - 0.1, 0.3, 0.3);
   const land = SCENES.slice(1).reduce((m, sc) => m + punch(t, sc.start + 0.05, 0.3), 0);
   // lengan terlempar ke samping (simetris) saat tersentak
-  const fling = Math.max(jolt * 0.9, jerk * 0.55);
+  const fling = Math.max(flingAt(t) * 0.9, jerk * 0.55);
 
   const bones: BoneOverride = {
-    spine_01: [land * 0.05 + doze * 0.25 + relax * 0.2 - snap * 0.35 - jolt * 0.08 + drop * 0.1, 0, 0],
+    spine_01: [land * 0.05 + doze * 0.25 + relax * 0.2 - snap * 0.35 - jolt * 0.08 - kag * 0.15 + drop * 0.1, 0, 0],
     spine_02: [doze * 0.1 + relax * 0.1, 0, 0],
-    clavicle_l: [0, 0, fling * 0.25 - relax * 0.08],
-    clavicle_r: [0, 0, -fling * 0.25 + relax * 0.08],
-    Head: [doze * 0.55 + nod * 0.3 + relax * 0.25 - snap * 0.3 + drop * 0.15, -point * 0.2, doze * 0.15],
+    clavicle_l: [0, 0, fling * 0.25 + kag * 0.15 - relax * 0.08],
+    clavicle_r: [0, 0, -fling * 0.25 - kag * 0.15 + relax * 0.08],
+    Head: [doze * 0.55 + nod * 0.3 + half * 0.18 + relax * 0.25 - snap * 0.3 - kag * 0.12 + drop * 0.15, -point * 0.2, doze * 0.15],
     upperarm_r: [point * 0.95, 0, -fling * 1.1 - point * 0.55],
     lowerarm_r: [point * 0.15, 0, -fling * 0.6],
     upperarm_l: [thumb * 1.1, 0, fling * 1.1 + wave * 1.75 + thumb * 0.2],
@@ -89,7 +121,15 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
   };
 
   // p3: mug di tangan kanan; diminum = telapak ke depan mulut (IK)
-  const reach: ReachSpec | undefined = t >= S("p3") && t < S("tips") ? { r: { to: "mouth", w: sipAt(t), nudge: [0, -0.1, 0], out: 0.32 } } : undefined;
+  // hook: telapak kanan di dada (IK ke tulang dada)
+  const reach: ReachSpec | undefined =
+    t < S("q1")
+      ? chest > 0.01
+        ? { r: { to: { bone: "spine_03", offset: [-0.06, 0.02, 0.24] }, w: chest } }
+        : undefined
+      : t >= S("p3") && t < S("tips")
+        ? { r: { to: "mouth", w: sipAt(t), nudge: [0, -0.1, 0], out: 0.32 } }
+        : undefined;
 
   return (
     <Character3D
@@ -238,6 +278,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
         <Nightstand t={t} />
       </SetRoom>
       <SiBiru t={t} onPosed={onPosed} />
+      <ASK.Askers t={t} />
       <Mug groupRef={mugRef} />
     </ThreeCanvas>
   );

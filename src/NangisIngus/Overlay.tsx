@@ -2,6 +2,7 @@
 // saluran air mata mata → hidung dengan tetes mengalir sekali (p2), 💧💧💧 → 👃 = kayak ingus (p3); tips: kartu
 // 🧻 lap pelan; komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -97,7 +98,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="8,22,20" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       {[0.15, 0.75].map((at, i) => (
         <PopWord key={i} at={at} until={at + 0.55} pos={{ x: f.x + (i ? -240 : 240), y: f.y - 200 - i * 40 }} text="huhu" size={64} color={BLUE} rot={i ? -8 : 8} />
       ))}
@@ -121,7 +122,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

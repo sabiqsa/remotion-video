@@ -2,6 +2,7 @@
 // 🧠 → ⚡ → kandung kemih dengan sinyal berjalan sekali (p2), meter kandung kemih terisi → makin kebelet (p3);
 // tips: kartu 🚰 trik susah pipis; komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -94,7 +95,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="10,26,30" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       <PopWord at={BEATS.tap + 0.1} until={BEATS.urge + 0.5} pos={{ x: fc.x + 60, y: fc.y - 180 }} text="currr~" size={70} color={BLUE} rot={-8} />
       <PopWord at={BEATS.notice} until={S("p1") - 0.2} pos={{ x: f.x + 250, y: f.y - 220 }} text="!!" size={130} color="#ff6b8b" rot={10} />
       <InfoPanel
@@ -117,7 +118,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

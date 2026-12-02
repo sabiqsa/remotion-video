@@ -65,9 +65,11 @@ export const Vignette: React.FC = () => (
 );
 
 /** garis putih menyapu saat scene berganti */
-export const WhipCuts: React.FC<{ scenes: Scene[] }> = ({ scenes }) => {
+export const WhipCuts: React.FC<{ scenes: Scene[]; snap?: readonly Scene["id"][] }> = ({ scenes, snap = [] }) => {
   const t = useT();
-  const s = scenes.slice(1).find((sc) => t >= sc.start - 0.08 && t < sc.start + 0.2);
+  // scene cut tegas (penanya & scene sesudahnya) tanpa garis whip — cukup kilat singkat dari <CutFlash>
+  const cut = new Set(scenes.flatMap((sc, i) => (snap.includes(sc.id) ? [sc.start, scenes[i + 1]?.start] : [])));
+  const s = scenes.slice(1).find((sc) => !cut.has(sc.start) && t >= sc.start - 0.08 && t < sc.start + 0.2);
   if (!s) return null;
   const u = pr(t, s.start - 0.08, 0.28, (v) => v);
   const dir = scenes.indexOf(s) % 2 ? 1 : -1;
@@ -81,6 +83,15 @@ export const WhipCuts: React.FC<{ scenes: Scene[] }> = ({ scenes }) => {
       })}
     </svg>
   );
+};
+
+/** kilat putih singkat di tiap cut tegas (masuk & keluar scene penanya) */
+export const CutFlash: React.FC<{ scenes: Scene[]; snap: readonly Scene["id"][] }> = ({ scenes, snap }) => {
+  const t = useT();
+  const cuts = scenes.flatMap((sc, i) => (snap.includes(sc.id) ? [sc.start, scenes[i + 1]?.start ?? -1] : []));
+  const k = cuts.reduce((m, c) => Math.max(m, t >= c && t < c + 0.18 ? 1 - (t - c) / 0.18 : 0), 0);
+  if (k <= 0) return null;
+  return <div style={{ position: "absolute", inset: 0, background: "#fff6e0", opacity: k * 0.35 }} />;
 };
 
 /** kilat warna satu kali */
@@ -205,14 +216,26 @@ export const PanelMeter: React.FC<{ t: number; at: number; dur?: number; top: nu
 
 /* ------------------------------ dracin ------------------------------ */
 
+/** true di video format warga bertanya (diisi ShortVideo) → tampilan dracin versi sinematik */
+export const CineContext = React.createContext(false);
+
 export type DracinSpec = { zoom: number[]; release: number; stamp?: { at: number; until: number; text: string; size?: number; top?: number }; vs: number };
 
-export const DracinLayer: React.FC<{ dracin: DracinSpec; hookEnd: number; komen: { start: number; end: number } }> = ({ dracin, hookEnd, komen }) => {
+export const DracinLayer: React.FC<{ dracin: DracinSpec; hookEnd: number; komen: { start: number; end: number }; asks?: { start: number; end: number }[] }> = ({
+  dracin,
+  hookEnd,
+  komen,
+  asks = [],
+}) => {
   const t = useT();
+  const cine = React.useContext(CineContext) || asks.length > 0;
   return (
     <>
-      <DracinLook t={t} from={0} to={hookEnd - 0.15} />
-      <DracinLook t={t} from={komen.start} to={komen.end - 0.15} />
+      <DracinLook t={t} from={0} to={hookEnd - 0.15} cine={cine} />
+      {asks.map((a, i) => (
+        <DracinLook key={i} t={t} from={a.start} to={a.end - 0.12} cine />
+      ))}
+      <DracinLook t={t} from={komen.start} to={komen.end - 0.15} cine={cine} />
       <DracinPetals t={t} from={0} />
       <DracinPetals t={t} from={komen.start + 0.1} count={10} />
       {dracin.stamp && (

@@ -8,6 +8,7 @@
 // - Paling sering dialami usia 15–25 tahun; lebih sering saat capek/stres. Sering sekali + gejala lain → dokter.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
+import type { AskId, AskLine } from "../brand/short/askers";
 import { buildScript, FPS } from "../brand/short/script";
 import { VO } from "./vo.generated";
 
@@ -16,6 +17,7 @@ export { FPS };
 export const SCRIPT = buildScript(
   [
     { id: "hook", duration: 3.0, lines: [{ text: "kok *pernah* ngalamin? 🔁", at: 0.15, sync: "kenapa", style: "hook", instant: true }] },
+    { id: "q1", duration: 1.8, lines: [] },
     {
       id: "p1",
       point: 1,
@@ -34,6 +36,7 @@ export const SCRIPT = buildScript(
         { text: "(masih diteliti)", at: 3.0, sync: "jadi", style: "note" },
       ],
     },
+    { id: "q2", duration: 1.9, lines: [] },
     {
       id: "p3",
       point: 3,
@@ -43,6 +46,7 @@ export const SCRIPT = buildScript(
         { text: "apalagi capek & stres", at: 2.6, sync: "apalagi", style: "body" },
       ],
     },
+    { id: "q3", duration: 1.8, lines: [] },
     {
       id: "tips",
       duration: 4.8,
@@ -64,6 +68,14 @@ export const SCRIPT = buildScript(
 );
 
 export const { SCENES, sceneById, beat, END, S, CONTENT_SECONDS, TOTAL_SECONDS } = SCRIPT;
+/** format "warga bertanya" gaya dracin: A menyela di q1 & q3, B di q2 (gelar dracin + topik) */
+export const ASK_LINES: Record<AskId, AskLine> = {
+  q1: {"text": "aku juga! barusan banget!", "gesture": "cheeks", "name": "PUTRI DEJA VU", "role": "hidup dua kali katanya", "hit": "barusan"},
+  q2: {"text": "kok yang muda sering kena?!", "gesture": "chin", "name": "TABIB LOGIKA", "role": "percaya fakta saja", "hit": "muda"},
+  q3: {"text": "bahaya gak sih?!", "gesture": "plead", "hit": "bahaya"},
+};
+export const HOOK_LINE = "kenapa aku kayak pernah ngalamin ini?!";
+
 export const SOURCE = { name: "cleary 2012 · o'connor & moulin 2016", note: "info umum" };
 
 /** Cover: judul + si biru membeku, efek bayangan ganda:

@@ -2,10 +2,25 @@
   "out": "public/vo/pegal-olahraga",
   "module": "src/PegalOlahraga/vo.generated.ts",
   "clips": {
-    "hook": "kenapa pegal baru terasa dua hari setelah olahraga?",
+    "hook": {
+      "text": "kenapa pegalnya baru kerasa sekarang?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "aku juga! padahal olahraganya lusa!",
+      "pitch": 1.13
+    },
     "p1": "pertama, otot kena robekan kecil pas kamu olahraga.",
     "p2": "kedua, tubuh memperbaiki robekan itu, dan prosesnya bikin bengkak kecil.",
+    "q2": {
+      "text": "kok nunggu dua hari dulu?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, bengkaknya puncak sehari dua hari kemudian, makanya baru pegal.",
+    "q3": {
+      "text": "terus berhenti olahraga aja?",
+      "pitch": 1.13
+    },
     "tips": "tipsnya, tetap gerak ringan, dan naikin latihan pelan-pelan.",
     "komen": "kamu tim rajin olahraga, atau tim rebahan? tulis di komen."
   }

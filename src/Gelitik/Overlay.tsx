@@ -2,6 +2,7 @@
 // ✋ → 🧠 "udah tahu duluan" (p1), 🔮 otak kecil nebak + meter geli turun (p2), kejutan ✓ vs ketebak ✗ + 🤷
 // (p3); tips: "HAHA" beruntun saat teman menggelitik, lalu "😐" lagi; komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import {
   DracinLayer,
@@ -85,7 +86,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="10,24,22" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       {/* hook: "kitik" kecil di tiap sapuan, lalu muka datar */}
       {kitik.map((at, i) => (
         <PopWord key={i} at={at} until={at + 0.45} pos={{ x: f.x - 230 - i * 20, y: f.y - 60 - i * 70 }} text="kitik" size={58} color={PINK} rot={-14} />
@@ -111,7 +112,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

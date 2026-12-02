@@ -18,7 +18,7 @@ export const P = (x: number, y: number, z: number, ly: number, lx = 0, lz = 0.3)
 export const SEATED_FACE: V3 = [0.12, 2.32, 0.42];
 
 /** pose standar: hook di tengah, p1–p3 si biru di kanan (panel info di kiri), tips dekat, komen agak jauh */
-export const STANDARD_POSES: Record<SceneId, Pose> = {
+export const STANDARD_POSES: Record<Exclude<SceneId, "q1" | "q2" | "q3">, Pose> = {
   hook: P(0, 2.45, 5.7, 1.95, 0),
   p1: P(-0.85, 2.5, 5.6, 2.0, -0.85),
   p2: P(-0.85, 2.5, 5.4, 2.05, -0.85),
@@ -65,6 +65,10 @@ export type CameraRigOpts = {
   closeUp?: boolean;
   /** angkat semua pose standar (mis. 0.8 untuk si biru berdiri) */
   lift?: number;
+  /** scene yang masuk & keluarnya CUT tegas (tanpa sapuan kamera/whip), mis. scene penanya q1–q3 */
+  snap?: readonly SceneId[];
+  /** potongan kamera tegas [mulai, selesai, pose] — menimpa pose apa pun tanpa transisi (mis. reaksi tiga sudut) */
+  cuts?: [number, number, Pose][];
 };
 
 export const makeCameraRig = ({
@@ -78,9 +82,13 @@ export const makeCameraRig = ({
   macros = [],
   closeUp = true,
   lift = 0,
+  snap = [],
+  cuts = [],
 }: CameraRigOpts) => {
-  const lifted = Object.fromEntries(Object.entries(STANDARD_POSES).map(([k, p]) => [k, { ...p, y: p.y + lift, ly: p.ly + lift }])) as Record<SceneId, Pose>;
-  const POSES = { ...lifted, ...poses };
+  // scene yang dimulai dengan cut: scene snap itu sendiri + scene sesudahnya
+  const cutAt = new Set(scenes.flatMap((s, i) => (snap.includes(s.id) ? [s.start, scenes[i + 1]?.start] : [])).filter((x): x is number => x !== undefined));
+  const lifted = Object.fromEntries(Object.entries(STANDARD_POSES).map(([k, p]) => [k, { ...p, y: p.y + lift, ly: p.ly + lift }])) as Partial<Record<SceneId, Pose>>;
+  const POSES: Partial<Record<SceneId, Pose>> = { ...lifted, ...poses };
   const close: Pose = { x: face[0], y: face[1] - 0.05, z: face[2] + closeDist, lx: face[0], ly: face[1] - 0.45, lz: face[2], fov: FOV };
   const shakeAt = (t: number) =>
     shakes.reduce((acc, s) => {
@@ -90,12 +98,14 @@ export const makeCameraRig = ({
     }, 0);
 
   const cameraAt = (t: number): Pose => {
-    let pose = POSES[scenes[0].id];
-    for (const s of scenes.slice(1)) pose = lerpPose(pose, POSES[s.id], pr(t, s.start, 0.35, EASE.inOut));
+    let pose = POSES[scenes[0].id] ?? STANDARD_POSES.hook;
+    // scene tanpa pose (mis. penanya tanpa pose khusus) mempertahankan pose sebelumnya
+    for (const s of scenes.slice(1)) pose = lerpPose(pose, POSES[s.id] ?? pose, cutAt.has(s.start) ? (t >= s.start ? 1 : 0) : pr(t, s.start, 0.35, EASE.inOut));
     for (const [a, b, mp] of macros) pose = lerpPose(pose, mp, Math.min(pr(t, a, 0.3, EASE.inOut), 1 - pr(t, b, 0.4, EASE.inOut)));
     if (closeUp) pose = lerpPose(pose, close, 1 - pr(t, hookOut, 0.45, EASE.inOut));
+    for (const [a, b, cp] of cuts) if (t >= a && t < b) pose = cp;
     const sh = shakeAt(t);
-    const whip = scenes.slice(1).reduce((m, s, i) => m + (t >= s.start ? (i % 2 ? -1 : 1) * 0.35 * (1 - pr(t, s.start, 0.35, EASE.out)) : 0), 0);
+    const whip = scenes.slice(1).reduce((m, s, i) => m + (t >= s.start && !cutAt.has(s.start) ? (i % 2 ? -1 : 1) * 0.35 * (1 - pr(t, s.start, 0.35, EASE.out)) : 0), 0);
     const push = punches.reduce((m, a) => m + punch(t, a, 0.4), 0) * 0.3;
     return { ...pose, x: pose.x + sh + whip, lx: pose.lx + whip * 0.6, y: pose.y - sh * 0.6, z: pose.z - push };
   };

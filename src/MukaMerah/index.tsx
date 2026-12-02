@@ -4,7 +4,7 @@ import { ClosingCta, DEFAULT_CTA } from "../brand/BrandClosingPixel";
 import { ShortVideo } from "../brand/short/ShortVideo";
 import { DRACIN } from "./beats";
 import { Overlay } from "./Overlay";
-import { faceScreen, Scene3D } from "./Scene3D";
+import { ASK, faceScreen, Scene3D } from "./Scene3D";
 import { SCRIPT, SOURCE } from "./script";
 import { SFX } from "./sfx";
 import { VO } from "./vo.generated";
@@ -19,6 +19,7 @@ export const MukaMerah: React.FC<{ cta?: ClosingCta }> = ({ cta = DEFAULT_CTA })
     dracin={DRACIN}
     faceScreen={faceScreen}
     Scene3D={Scene3D}
+    ask={ASK}
     Overlay={Overlay}
     background="linear-gradient(180deg, #2b1a24 0%, #3b2230 100%)"
   />

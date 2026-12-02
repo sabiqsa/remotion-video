@@ -2,6 +2,7 @@
 // "???" (hook); panel kiri: 🧠 + meter zat pengingat rendah (p1), 📝 kosong ✗ + 🗄️🔒 (p2), kartu mimpi ditimpa
 // 📱⏰🍞 (p3); tips: kartu ✍️ tulis langsung + 📱❌; komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -168,7 +169,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="8,10,28" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       <DreamBubble />
       <PopWord at={BEATS.forget} until={S("p1") - 0.2} pos={{ x: f.x - 250, y: f.y - 200 }} text="???" size={110} color={LILAC} rot={-10} />
       <InfoPanel
@@ -190,7 +191,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

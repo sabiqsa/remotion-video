@@ -2,10 +2,25 @@
   "out": "public/vo/kebelet-air",
   "module": "src/KebeletAir/vo.generated.ts",
   "clips": {
-    "hook": "kenapa dengar suara air bikin kebelet pipis?",
+    "hook": {
+      "text": "kenapa dengar air, aku langsung kebelet?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "aku juga! jangan nyalain keran!",
+      "pitch": 1.13
+    },
     "p1": "pertama, otakmu udah sering ngaitin suara air sama pipis.",
     "p2": "kedua, jadi suara air aja udah cukup buat ngirim sinyal ke kandung kemih.",
+    "q2": {
+      "text": "kok makin lama makin kebelet?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, kalau kandung kemih udah agak penuh, rasanya makin kebelet.",
+    "q3": {
+      "text": "terus ada gunanya gak?",
+      "pitch": 1.13
+    },
     "tips": "makanya, orang yang susah pipis kadang dibantu dengerin air ngalir.",
     "komen": "kamu tim langsung kebelet, atau tim kebal? tulis di komen."
   }

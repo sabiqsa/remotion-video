@@ -7,6 +7,7 @@
 //   aktif bersama korteks pendengaran.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
+import type { AskId, AskLine } from "../brand/short/askers";
 import { buildScript, FPS } from "../brand/short/script";
 import { VO } from "./vo.generated";
 
@@ -15,6 +16,7 @@ export { FPS };
 export const SCRIPT = buildScript(
   [
     { id: "hook", duration: 3.0, lines: [{ text: "kuku di papan *ngilu* 😖", at: 0.15, sync: "kenapa", style: "hook", instant: true }] },
+    { id: "q1", duration: 1.8, lines: [] },
     {
       id: "p1",
       point: 1,
@@ -25,6 +27,7 @@ export const SCRIPT = buildScript(
       ],
     },
     { id: "p2", point: 2, duration: 4.2, lines: [{ text: "telinga bikin *makin keras*", at: 0.15, sync: "kedua", style: "title" }] },
+    { id: "q2", duration: 1.9, lines: [] },
     {
       id: "p3",
       point: 3,
@@ -34,6 +37,7 @@ export const SCRIPT = buildScript(
         { text: "kayak tanda bahaya 🚨", at: 2.6, sync: "kayak", style: "body" },
       ],
     },
+    { id: "q3", duration: 1.8, lines: [] },
     {
       id: "tips",
       duration: 4.4,
@@ -55,6 +59,14 @@ export const SCRIPT = buildScript(
 );
 
 export const { SCENES, sceneById, beat, END, S, CONTENT_SECONDS, TOTAL_SECONDS } = SCRIPT;
+/** format "warga bertanya" gaya dracin: A menyela di q1 & q3, B di q2 (gelar dracin + topik) */
+export const ASK_LINES: Record<AskId, AskLine> = {
+  q1: {"text": "stop! gigiku ikut ngilu!", "gesture": "cheeks", "name": "NONA NGILU", "role": "telinga paling peka se-kelas", "hit": "ngilu!"},
+  q2: {"text": "kok rasanya kayak tanda bahaya?!", "gesture": "chin", "name": "GURU KAPUR", "role": "penguasa papan tulis", "hit": "bahaya?!"},
+  q3: {"text": "terus kalau kedengaran gimana?!", "gesture": "plead", "hit": "gimana?!"},
+};
+export const HOOK_LINE = "kenapa suara kuku di papan bikin ngilu?!";
+
 export const SOURCE = { name: "reuter & oehler 2011 · kumar 2012", note: "info umum" };
 
 /** Cover: judul + teman menggores papan, si biru menutup telinga:

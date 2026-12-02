@@ -1,6 +1,7 @@
 // Lapisan 2D "kaget kayak jatuh pas mau tidur": Z kantuk pop satu-satu lalu pecah saat tersentak + garis jatuh
 // + "!!"; panel kiri: otot tegang → rileks + "jatuh!?" (p1), 🧠 → ⚡ → 🦵 SENTAK → aman (p2), 3 pemicu + meter
 // (p3); tips: 2 kartu (kopi sore ❌, jam tidur sama) + 👍; komen: tim + VS. Gerak terikat ketukan.
+// Penanya (q1 Mei, q2 Joko): grade dracin + balon dialog per kata + kartu nama merah-emas.
 
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
@@ -24,6 +25,7 @@ import {
   YELLOW,
 } from "../brand/short/overlay";
 import { EASE } from "../lib/motion";
+import { ASK_SNAP } from "../brand/short/askers";
 import { BEATS, DRACIN } from "./beats";
 import { faceScreen } from "./Scene3D";
 import { END, S, SCENES } from "./script";
@@ -72,7 +74,7 @@ const FallLines: React.FC = () => {
 
 const p1View = (t: number) => (
   <>
-    <div style={{ position: "absolute", left: 30, top: 34, ...label(36, YELLOW) }}>😴 mulai tidur…</div>
+    <div style={{ position: "absolute", left: 30, top: 34, ...label(36, YELLOW) }}>😴 setengah sadar…</div>
     <PanelHero t={t} at={S("p1") + 0.2} icon={t < BEATS.relax ? "💪" : "🫠"} top={100} size={140} />
     <PanelMeter t={t} at={BEATS.relax} dur={0.6} top={300} from={0.95} to={0.12} color={BLUE} text="otot tegang → rileks" />
     <PanelLine t={t} at={BEATS.fall} top={470} icon="🧠" text="jatuh!? ⬇️" size={42} color="#ff6b8b" />
@@ -143,20 +145,24 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="6,8,24" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer
+        dracin={DRACIN}
+        hookEnd={S("q1")}
+        komen={{ start: S("komen"), end: END("komen") }}
+      />
       <Flash at={BEATS.jolt} color="#ffffff" amount={0.45} />
       <FallLines />
       <Zzz />
-      <PopWord at={BEATS.jolt + 0.05} until={S("p1") - 0.2} pos={{ x: f.x + 250, y: f.y - 230 }} text="!!" size={150} color="#ff5d73" rot={10} />
+      <PopWord at={BEATS.jolt + 0.05} until={S("q1") - 0.2} pos={{ x: f.x + 250, y: f.y - 230 }} text="!!" size={150} color="#ff5d73" rot={10} />
       <InfoPanel
         from={S("p1") + 0.15}
-        to={END("p3")}
+        to={END("p2")}
         views={[
           { from: S("p1"), render: p1View },
           { from: S("p2"), render: p2View },
-          { from: S("p3"), render: p3View },
         ]}
       />
+      <InfoPanel from={S("p3") + 0.15} to={END("p3")} views={[{ from: S("p3"), render: p3View }]} />
       <PopWord at={BEATS.jerk} until={BEATS.jerk + 0.7} pos={{ x: f.x + 220, y: f.y - 200 }} text="⚡" size={120} emoji />
       <TipCards />
       <PopWord at={BEATS.normal} until={END("tips") - 0.1} pos={{ x: f.x + 260, y: f.y - 120 }} text="👍" size={120} emoji burst={YELLOW} />
@@ -169,7 +175,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

@@ -10,18 +10,31 @@ import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import type { ReachSpec } from "../brand/reachIK";
 import { hold, pr, punch } from "../brand/short/anim";
+import { askRig, AskSpec, makeAsk } from "../brand/short/askers";
 import { FOV, makeCameraRig } from "../brand/short/camera";
 import { PALETTES, SetLights, SetRoom } from "../brand/short/sets";
 import type { Wardrobe } from "../brand/wardrobe";
 import { EASE } from "../lib/motion";
 import { BEATS, PUNCHES, SHAKES } from "./beats";
-import { END, S, SCENES } from "./script";
+import { ASK_LINES, END, S, SCENES, SCRIPT } from "./script";
+import { VO } from "./vo.generated";
 
 const PAL = PALETTES.plum;
 const WARDROBE: Wardrobe = { hair: "spiky", outfit: "hoodie", accessories: [] };
 const COLORS = { shirt: "#c2364a", hair: "#1b1b22", pants: "#2a2a33" };
 
-export const { Camera, faceScreen, toScreen } = makeCameraRig({ scenes: SCENES, shakes: SHAKES, punches: PUNCHES });
+/** penanya: A di kiri (menghadap kanan), B di kanan (menghadap kiri) */
+const ASK_SPEC: AskSpec = {
+  a: { x: -2.05, z: 0.4, rot: 0.6, wardrobe: {"hair": "ponytail", "outfit": "tee", "accessories": []}, colors: {"shirt": "#ff8f3d", "hair": "#6b3f22", "pants": "#2f3a4b"} },
+  b: { x: 2.05, z: 0.5, rot: -0.6, wardrobe: {"hair": "bowl", "outfit": "jacket", "accessories": ["sunglasses"]}, colors: {"shirt": "#2f3a4b", "hair": "#1b1b22", "pants": "#1b1b22"} },
+  lines: ASK_LINES,
+};
+
+const RIG = makeCameraRig(askRig(ASK_SPEC, { scenes: SCENES, shakes: SHAKES, punches: PUNCHES }));
+export const { Camera, toScreen } = RIG;
+export const ASK = makeAsk({ script: SCRIPT, vo: VO, spec: ASK_SPEC, toScreen, baseFace: (t) => RIG.faceScreen(t), votes: [BEATS.teamA, BEATS.teamB] });
+/** wajah yang disorot: si biru, atau penanya di gilirannya */
+export const faceScreen = ASK.faceScreen;
 
 /** rona merah 0..1 (naik di hook, tetap selama penjelasan, turun sedikit saat tips) */
 export const blushAt = (t: number) => pr(t, BEATS.red - 0.2, 0.6, EASE.out) * (1 - pr(t, BEATS.honest, 0.6) * 0.5) * (1 - pr(t, S("komen"), 0.4) * 0.6);
@@ -73,7 +86,7 @@ const SiBiru: React.FC<{ t: number }> = ({ t }) => {
   return (
     <Character3D
       look="cartoon"
-      face={faceAt(t)}
+      face={ASK.speak(faceAt(t), t)}
       wardrobe={WARDROBE}
       colors={COLORS}
       t={t}
@@ -126,6 +139,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
         <Decor t={t} />
       </SetRoom>
       <SiBiru t={t} />
+      <ASK.Askers t={t} />
     </ThreeCanvas>
   );
 };

@@ -2,10 +2,25 @@
   "out": "public/vo/gelitik",
   "module": "src/Gelitik/vo.generated.ts",
   "clips": {
-    "hook": "kenapa kamu gak bisa gelitikin diri sendiri?",
+    "hook": {
+      "text": "kenapa aku gak bisa gelitikin diri sendiri?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "sini, aku yang gelitikin!",
+      "pitch": 1.13
+    },
     "p1": "pertama, otakmu udah tahu duluan gerakan tanganmu sendiri.",
     "p2": "kedua, otak kecil nebak sentuhannya, jadi rasanya diredam.",
+    "q2": {
+      "text": "terus kenapa jadi gak geli?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, geli itu butuh kejutan. kalau udah ketebak, ya gak geli.",
+    "q3": {
+      "text": "berarti harus orang lain dong?",
+      "pitch": 1.13
+    },
     "tips": "makanya, digelitik orang lain langsung ngakak, tapi sendiri gak mempan.",
     "komen": "kamu tim gelian, atau tim kebal geli? tulis di komen."
   }

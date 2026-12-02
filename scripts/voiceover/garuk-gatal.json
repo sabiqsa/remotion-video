@@ -2,10 +2,25 @@
   "out": "public/vo/garuk-gatal",
   "module": "src/GarukGatal/vo.generated.ts",
   "clips": {
-    "hook": "kenapa gatal makin digaruk malah makin gatal?",
+    "hook": {
+      "text": "kenapa makin digaruk, makin gatal?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "iya! gak bisa berhenti!",
+      "pitch": 1.13
+    },
     "p1": "pertama, garukan bikin sedikit sakit, jadi gatalnya sempat hilang.",
     "p2": "kedua, otak ngeluarin serotonin buat redam sakitnya.",
+    "q2": {
+      "text": "loh, serotonin kok bikin gatal?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, serotonin itu malah nyalain saraf gatal. jadilah gatal lagi.",
+    "q3": {
+      "text": "terus aku harus gimana?",
+      "pitch": 1.13
+    },
     "tips": "tipsnya, kompres dingin, atau tepuk pelan aja. jangan digaruk.",
     "komen": "kamu tim garuk terus, atau tim tahan? tulis di komen."
   }

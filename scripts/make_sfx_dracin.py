@@ -6,6 +6,8 @@ Jalankan ulang:  python3 scripts/make_sfx_dracin.py
 - dracin-gong     : gong besar (parsial tak harmonis, gaung panjang) untuk momen puncak
 - dracin-guzheng  : petikan kecapi turun-naik (skala pentatonik) untuk pembuka / VS
 - dracin-zap      : kilat pendek (desis + retak) untuk VS
+- dracin-erhu     : sapuan erhu dramatis (senar digesek, luncur naik + vibrato melebar) di atas dengung
+                    senar rendah + gulungan taiko pelan — musik pembuka tiap giliran penanya
 Format sama dengan make_sfx_comedy.py: mono 44.1 kHz, puncak −6 dBFS, ≥0.5 dtk.
 """
 
@@ -90,7 +92,51 @@ def zap():
     return out
 
 
+def erhu():
+    """Senar gesek ala erhu: luncur A3→D4, tahan dengan vibrato yang melebar, cengkok naik ke E4 lalu turun ke D4."""
+    dur = 2.6
+    n = int(SR * dur)
+    rnd = random.Random(21)
+    # kontur nada (detik, Hz) — diinterpolasi log
+    pts = [(0.0, 220.0), (0.28, 293.7), (1.05, 293.7), (1.25, 329.6), (1.55, 329.6), (1.8, 293.7), (dur, 293.7)]
+
+    def pitch(t):
+        for (t0, f0), (t1, f1) in zip(pts, pts[1:]):
+            if t <= t1:
+                u = (t - t0) / max(1e-6, t1 - t0)
+                u = u * u * (3 - 2 * u)
+                return f0 * (f1 / f0) ** u
+        return pts[-1][1]
+
+    out = []
+    ph = 0.0
+    drone_ph = 0.0
+    bow = 0.0
+    for i in range(n):
+        t = i / SR
+        vib_depth = 0.004 + 0.016 * min(1.0, max(0.0, (t - 0.35) / 0.9))
+        f = pitch(t) * (1 + vib_depth * math.sin(2 * math.pi * 5.6 * t))
+        ph += 2 * math.pi * f / SR
+        # bunyi gesek: harmonik ber-amplitudo 1/k, harmonik ganjil sedikit ditonjolkan (sengau)
+        tone = sum((1.0 / k) * (1.25 if k % 2 else 0.8) * math.sin(k * ph) for k in range(1, 9))
+        amp = min(1.0, t / 0.12) * (0.85 + 0.15 * math.sin(2 * math.pi * 0.9 * t)) * (1 - max(0.0, (t - 1.9) / (dur - 1.9)) ** 1.5)
+        bow += 0.08 * ((rnd.random() * 2 - 1) - bow)
+        voice = (tone * 0.32 + bow * 0.35) * amp
+        # dengung senar rendah (D2 + A2) mengembang lalu memudar
+        drone_ph += 2 * math.pi * 73.4 / SR
+        drone = (math.sin(drone_ph) + 0.6 * math.sin(1.5 * drone_ph) + 0.3 * math.sin(2 * drone_ph)) * min(1.0, t / 0.6) * math.exp(-max(0.0, t - 1.2) / 0.8) * 0.28
+        # gulungan taiko pelan (4 pukulan makin keras)
+        drum = 0.0
+        for j, at in enumerate((0.0, 0.16, 0.3, 0.42)):
+            dt = t - at
+            if 0 <= dt < 0.5:
+                drum += (0.3 + 0.18 * j) * math.sin(2 * math.pi * (52 + 40 * math.exp(-dt / 0.04)) * dt) * env(dt, 0.002, 0.16)
+        out.append(voice + drone + drum * 0.8)
+    return out
+
+
 if __name__ == "__main__":
+    write("dracin-erhu.wav", erhu())
     write("dracin-dung.wav", dung())
     write("dracin-gong.wav", gong())
     write("dracin-guzheng.wav", guzheng())

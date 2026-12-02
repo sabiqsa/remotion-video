@@ -2,10 +2,25 @@
   "out": "public/vo/telinga-denging",
   "module": "src/TelingaDenging/vo.generated.ts",
   "clips": {
-    "hook": "kenapa telinga tiba-tiba berdenging?",
+    "hook": {
+      "text": "kenapa telingaku tiba-tiba ngiiing?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "aku juga! abis konser!",
+      "pitch": 1.13
+    },
     "p1": "pertama, di telinga dalam ada sel rambut kecil penangkap suara.",
     "p2": "kedua, pas capek atau abis dengar suara keras, sel itu kirim sinyal ngawur.",
+    "q2": {
+      "text": "kok bisa jadi bunyi nging?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, otak nerjemahin sinyal itu jadi bunyi nging.",
+    "q3": {
+      "text": "bahaya gak sih?",
+      "pitch": 1.13
+    },
     "tips": "kalau cuma sebentar, normal. tapi kalau lama, cek ke dokter ya.",
     "komen": "kamu tim sering denging, atau tim jarang? tulis di komen."
   }

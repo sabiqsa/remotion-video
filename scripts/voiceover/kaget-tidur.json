@@ -2,10 +2,25 @@
   "out": "public/vo/kaget-tidur",
   "module": "src/KagetTidur/vo.generated.ts",
   "clips": {
-    "hook": "kenapa pas mau tidur tiba-tiba kaget kayak jatuh?",
-    "p1": "pertama, pas mulai tidur, otot rileks mendadak. otak salah kira kamu lagi jatuh.",
+    "hook": {
+      "text": "kenapa kalau mimpi jatuh, serasa jatuh beneran?",
+      "pitch": 1.06
+    },
+    "q1": {
+      "text": "hah? aku juga sering!",
+      "pitch": 1.13
+    },
+    "p1": "pertama, pas baru mulai tidur, otak kamu masih setengah sadar. otot rileks mendadak, dikira jatuh beneran.",
     "p2": "kedua, otak langsung refleks nyentak badan, biar kamu gak jatuh beneran.",
+    "q2": {
+      "text": "kok kalian makin sering sih?",
+      "pitch": 0.9
+    },
     "p3": "ketiga, makin capek, stres, atau banyak kafein, makin sering kejadian.",
+    "q3": {
+      "text": "terus biar gak kaget gimana?",
+      "pitch": 1.13
+    },
     "tips": "tipsnya, kurangi kopi sore, dan tidur di jam yang sama. ini normal kok.",
     "komen": "kamu tim sering kaget, atau tim gak pernah? tulis di komen."
   }

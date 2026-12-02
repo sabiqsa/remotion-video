@@ -1,37 +1,78 @@
 {
   "hook": {
     "file": "vo/mimpi-lupa/hook.wav",
-    "duration": 2.03,
+    "duration": 1.99,
     "source": [
-      0.15,
-      2.18
+      0.14,
+      2.13
     ],
     "match": 1,
     "words": [
       {
         "word": "kenapa",
         "start": 0.12,
-        "end": 0.336
+        "end": 0.288
       },
       {
-        "word": "mimpi",
-        "start": 0.336,
-        "end": 0.69
+        "word": "mimpiku",
+        "start": 0.288,
+        "end": 0.687
       },
       {
         "word": "cepat",
-        "start": 0.69,
-        "end": 1.063
+        "start": 0.687,
+        "end": 0.983
       },
       {
         "word": "banget",
-        "start": 1.063,
-        "end": 1.506
+        "start": 0.983,
+        "end": 1.351
       },
       {
         "word": "lupa?",
-        "start": 1.506,
-        "end": 2.03
+        "start": 1.351,
+        "end": 1.99
+      }
+    ]
+  },
+  "q1": {
+    "file": "vo/mimpi-lupa/q1.wav",
+    "duration": 2.75,
+    "source": [
+      3.13,
+      5.88
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "aku",
+        "start": 0.12,
+        "end": 0.234
+      },
+      {
+        "word": "juga!",
+        "start": 0.234,
+        "end": 1.43
+      },
+      {
+        "word": "tadi",
+        "start": 1.43,
+        "end": 1.743
+      },
+      {
+        "word": "mimpi",
+        "start": 1.743,
+        "end": 2.199
+      },
+      {
+        "word": "apa",
+        "start": 2.199,
+        "end": 2.389
+      },
+      {
+        "word": "ya?",
+        "start": 2.389,
+        "end": 2.75
       }
     ]
   },
@@ -39,116 +80,147 @@
     "file": "vo/mimpi-lupa/p1.wav",
     "duration": 3.66,
     "source": [
-      3.49,
-      7.15
+      7.19,
+      10.85
     ],
-    "match": 0.99,
+    "match": 1,
     "words": [
       {
         "word": "pertama,",
         "start": 0.12,
-        "end": 1.062
+        "end": 0.753
       },
       {
         "word": "pas",
-        "start": 1.062,
-        "end": 1.429
+        "start": 0.753,
+        "end": 0.876
       },
       {
         "word": "mimpi,",
-        "start": 1.429,
-        "end": 2.004
+        "start": 0.876,
+        "end": 1.286
       },
       {
         "word": "zat",
-        "start": 2.004,
-        "end": 2.131
+        "start": 1.286,
+        "end": 1.473
       },
       {
         "word": "pembantu",
-        "start": 2.131,
-        "end": 2.511
+        "start": 1.473,
+        "end": 2.028
       },
       {
         "word": "ingatan",
-        "start": 2.511,
-        "end": 2.759
+        "start": 2.028,
+        "end": 2.409
       },
       {
         "word": "di",
-        "start": 2.759,
-        "end": 2.839
+        "start": 2.409,
+        "end": 2.531
       },
       {
         "word": "otak",
-        "start": 2.839,
-        "end": 3.006
+        "start": 2.531,
+        "end": 2.776
       },
       {
         "word": "lagi",
-        "start": 3.006,
-        "end": 3.166
+        "start": 2.776,
+        "end": 3.028
       },
       {
         "word": "rendah.",
-        "start": 3.166,
+        "start": 3.028,
         "end": 3.66
       }
     ]
   },
   "p2": {
     "file": "vo/mimpi-lupa/p2.wav",
-    "duration": 3.39,
+    "duration": 3.38,
     "source": [
-      8.35,
-      11.74
+      12.05,
+      15.43
     ],
     "match": 0.65,
     "words": [
       {
         "word": "kedua,",
         "start": 0.12,
-        "end": 0.512
+        "end": 0.516
       },
       {
         "word": "mimpi",
-        "start": 0.512,
-        "end": 0.791
+        "start": 0.516,
+        "end": 0.801
       },
       {
         "word": "gak",
-        "start": 0.791,
-        "end": 1.07
+        "start": 0.801,
+        "end": 1.086
       },
       {
         "word": "sempat",
-        "start": 1.07,
-        "end": 1.409
+        "start": 1.086,
+        "end": 1.435
       },
       {
         "word": "dicatat",
-        "start": 1.409,
-        "end": 1.625
+        "start": 1.435,
+        "end": 1.633
       },
       {
         "word": "ke",
-        "start": 1.625,
-        "end": 1.841
+        "start": 1.633,
+        "end": 1.831
       },
       {
         "word": "ingatan",
-        "start": 1.841,
-        "end": 2.306
+        "start": 1.831,
+        "end": 2.348
       },
       {
         "word": "jangka",
-        "start": 2.306,
-        "end": 2.678
+        "start": 2.348,
+        "end": 2.69
       },
       {
         "word": "panjang.",
-        "start": 2.678,
-        "end": 3.39
+        "start": 2.69,
+        "end": 3.38
+      }
+    ]
+  },
+  "q2": {
+    "file": "vo/mimpi-lupa/q2.wav",
+    "duration": 1.7,
+    "source": [
+      16.32,
+      18.02
+    ],
+    "match": 0.83,
+    "words": [
+      {
+        "word": "kok",
+        "start": 0.12,
+        "end": 0.632
+      },
+      {
+        "word": "bisa",
+        "start": 0.632,
+        "end": 0.668
+      },
+      {
+        "word": "langsung",
+        "start": 0.668,
+        "end": 1.211
+      },
+      {
+        "word": "ketimpa?",
+        "start": 1.211,
+        "end": 1.7
       }
     ]
   },
@@ -156,60 +228,91 @@
     "file": "vo/mimpi-lupa/p3.wav",
     "duration": 4.14,
     "source": [
-      12.75,
-      16.89
+      19.11,
+      23.25
     ],
-    "match": 1,
+    "match": 0.93,
     "words": [
       {
         "word": "ketiga,",
         "start": 0.12,
-        "end": 0.895
+        "end": 0.872
       },
       {
         "word": "begitu",
-        "start": 0.895,
-        "end": 1.128
+        "start": 0.872,
+        "end": 1.073
       },
       {
         "word": "bangun",
-        "start": 1.128,
-        "end": 1.564
+        "start": 1.073,
+        "end": 1.498
       },
       {
         "word": "dan",
-        "start": 1.564,
-        "end": 1.782
+        "start": 1.498,
+        "end": 1.699
       },
       {
         "word": "mikir",
-        "start": 1.782,
-        "end": 2.143
+        "start": 1.699,
+        "end": 2.071
       },
       {
         "word": "hal",
-        "start": 2.143,
-        "end": 2.361
+        "start": 2.071,
+        "end": 2.272
       },
       {
         "word": "lain,",
-        "start": 2.361,
-        "end": 2.774
+        "start": 2.272,
+        "end": 2.711
       },
       {
         "word": "ingatannya",
-        "start": 2.774,
-        "end": 3.181
+        "start": 2.711,
+        "end": 3.188
       },
       {
         "word": "langsung",
-        "start": 3.181,
-        "end": 3.511
+        "start": 3.188,
+        "end": 3.672
       },
       {
         "word": "ketimpa.",
-        "start": 3.511,
+        "start": 3.672,
         "end": 4.14
+      }
+    ]
+  },
+  "q3": {
+    "file": "vo/mimpi-lupa/q3.wav",
+    "duration": 1.75,
+    "source": [
+      24.09,
+      25.84
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "terus",
+        "start": 0.12,
+        "end": 0.601
+      },
+      {
+        "word": "biar",
+        "start": 0.601,
+        "end": 0.738
+      },
+      {
+        "word": "ingat",
+        "start": 0.738,
+        "end": 1.082
+      },
+      {
+        "word": "gimana?",
+        "start": 1.082,
+        "end": 1.75
       }
     ]
   },
@@ -217,59 +320,59 @@
     "file": "vo/mimpi-lupa/tips.wav",
     "duration": 3.98,
     "source": [
-      17.94,
-      21.92
+      26.88,
+      30.86
     ],
     "match": 0.9,
     "words": [
       {
         "word": "tipsnya,",
         "start": 0.12,
-        "end": 1.049
+        "end": 0.47
       },
       {
         "word": "begitu",
-        "start": 1.049,
-        "end": 1.239
+        "start": 0.47,
+        "end": 0.894
       },
       {
         "word": "bangun,",
-        "start": 1.239,
-        "end": 1.543
+        "start": 0.894,
+        "end": 1.457
       },
       {
         "word": "langsung",
-        "start": 1.543,
-        "end": 2.086
+        "start": 1.457,
+        "end": 2.03
       },
       {
         "word": "tulis",
-        "start": 2.086,
-        "end": 2.448
+        "start": 2.03,
+        "end": 2.422
       },
       {
         "word": "mimpi",
-        "start": 2.448,
-        "end": 2.809
+        "start": 2.422,
+        "end": 2.793
       },
       {
         "word": "kamu,",
-        "start": 2.809,
-        "end": 3.032
+        "start": 2.793,
+        "end": 3.006
       },
       {
         "word": "sebelum",
-        "start": 3.032,
-        "end": 3.55
+        "start": 3.006,
+        "end": 3.494
       },
       {
         "word": "main",
-        "start": 3.55,
-        "end": 3.765
+        "start": 3.494,
+        "end": 3.737
       },
       {
         "word": "hape.",
-        "start": 3.765,
+        "start": 3.737,
         "end": 3.98
       }
     ]
@@ -278,64 +381,64 @@
     "file": "vo/mimpi-lupa/komen.wav",
     "duration": 3.99,
     "source": [
-      22.77,
-      26.76
+      31.71,
+      35.7
     ],
     "match": 1,
     "words": [
       {
         "word": "kamu",
         "start": 0.12,
-        "end": 0.378
+        "end": 0.183
       },
       {
         "word": "tim",
-        "start": 0.378,
-        "end": 0.772
+        "start": 0.183,
+        "end": 0.389
       },
       {
         "word": "ingat",
-        "start": 0.772,
-        "end": 0.901
+        "start": 0.389,
+        "end": 0.737
       },
       {
         "word": "mimpi,",
-        "start": 0.901,
-        "end": 1.219
+        "start": 0.737,
+        "end": 1.069
       },
       {
         "word": "atau",
-        "start": 1.219,
-        "end": 1.53
+        "start": 1.069,
+        "end": 1.346
       },
       {
         "word": "tim",
-        "start": 1.53,
-        "end": 1.735
+        "start": 1.346,
+        "end": 1.552
       },
       {
         "word": "langsung",
-        "start": 1.735,
-        "end": 2.258
+        "start": 1.552,
+        "end": 2.105
       },
       {
         "word": "lupa?",
-        "start": 2.258,
-        "end": 2.88
+        "start": 2.105,
+        "end": 2.904
       },
       {
         "word": "tulis",
-        "start": 2.88,
-        "end": 3.168
+        "start": 2.904,
+        "end": 3.205
       },
       {
         "word": "di",
-        "start": 3.168,
-        "end": 3.312
+        "start": 3.205,
+        "end": 3.323
       },
       {
         "word": "komen.",
-        "start": 3.312,
+        "start": 3.323,
         "end": 3.99
       }
     ]

@@ -1,47 +1,68 @@
 {
   "hook": {
     "file": "vo/garuk-gatal/hook.wav",
-    "duration": 2.82,
+    "duration": 2.33,
     "source": [
-      0.15,
-      2.97
+      -0.02,
+      2.31
     ],
-    "match": 0.94,
+    "match": 0.96,
     "words": [
       {
         "word": "kenapa",
         "start": 0.12,
-        "end": 0.31
-      },
-      {
-        "word": "gatal",
-        "start": 0.31,
-        "end": 0.672
+        "end": 0.386
       },
       {
         "word": "makin",
-        "start": 0.672,
-        "end": 1.008
+        "start": 0.386,
+        "end": 0.705
       },
       {
-        "word": "digaruk",
-        "start": 1.008,
-        "end": 1.482
-      },
-      {
-        "word": "malah",
-        "start": 1.482,
-        "end": 1.792
+        "word": "digaruk,",
+        "start": 0.705,
+        "end": 1.471
       },
       {
         "word": "makin",
-        "start": 1.792,
-        "end": 2.137
+        "start": 1.471,
+        "end": 1.63
       },
       {
         "word": "gatal?",
-        "start": 2.137,
-        "end": 2.82
+        "start": 1.63,
+        "end": 2.33
+      }
+    ]
+  },
+  "q1": {
+    "file": "vo/garuk-gatal/q1.wav",
+    "duration": 1.86,
+    "source": [
+      3.13,
+      4.99
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "iya!",
+        "start": 0.12,
+        "end": 0.731
+      },
+      {
+        "word": "gak",
+        "start": 0.731,
+        "end": 0.767
+      },
+      {
+        "word": "bisa",
+        "start": 0.767,
+        "end": 1.039
+      },
+      {
+        "word": "berhenti!",
+        "start": 1.039,
+        "end": 1.86
       }
     ]
   },
@@ -49,101 +70,137 @@
     "file": "vo/garuk-gatal/p1.wav",
     "duration": 4.35,
     "source": [
-      4.05,
-      8.4
+      6.16,
+      10.51
     ],
     "match": 0.99,
     "words": [
       {
         "word": "pertama,",
         "start": 0.12,
-        "end": 1.436
+        "end": 0.933
       },
       {
         "word": "garukan",
-        "start": 1.436,
-        "end": 1.759
+        "start": 0.933,
+        "end": 1.228
       },
       {
         "word": "bikin",
-        "start": 1.759,
-        "end": 2.015
+        "start": 1.228,
+        "end": 1.671
       },
       {
         "word": "sedikit",
-        "start": 2.015,
-        "end": 2.376
+        "start": 1.671,
+        "end": 2.156
       },
       {
         "word": "sakit,",
-        "start": 2.376,
-        "end": 2.789
+        "start": 2.156,
+        "end": 2.632
       },
       {
         "word": "jadi",
-        "start": 2.789,
-        "end": 2.977
+        "start": 2.632,
+        "end": 2.878
       },
       {
         "word": "gatalnya",
-        "start": 2.977,
-        "end": 3.413
+        "start": 2.878,
+        "end": 3.378
       },
       {
         "word": "sempat",
-        "start": 3.413,
-        "end": 3.752
+        "start": 3.378,
+        "end": 3.805
       },
       {
         "word": "hilang.",
-        "start": 3.752,
+        "start": 3.805,
         "end": 4.35
       }
     ]
   },
   "p2": {
     "file": "vo/garuk-gatal/p2.wav",
-    "duration": 3.44,
+    "duration": 3.43,
     "source": [
-      9.31,
-      12.75
+      11.42,
+      14.85
     ],
-    "match": 0.98,
+    "match": 1,
     "words": [
       {
         "word": "kedua,",
         "start": 0.12,
-        "end": 0.734
+        "end": 0.515
       },
       {
         "word": "otak",
-        "start": 0.734,
-        "end": 0.871
+        "start": 0.515,
+        "end": 0.742
       },
       {
         "word": "ngeluarin",
-        "start": 0.871,
-        "end": 1.434
+        "start": 0.742,
+        "end": 1.257
       },
       {
         "word": "serotonin",
-        "start": 1.434,
-        "end": 2.027
+        "start": 1.257,
+        "end": 1.819
       },
       {
         "word": "buat",
-        "start": 2.027,
-        "end": 2.301
+        "start": 1.819,
+        "end": 1.999
       },
       {
         "word": "redam",
-        "start": 2.301,
-        "end": 2.641
+        "start": 1.999,
+        "end": 2.327
       },
       {
         "word": "sakitnya.",
-        "start": 2.641,
-        "end": 3.44
+        "start": 2.327,
+        "end": 3.43
+      }
+    ]
+  },
+  "q2": {
+    "file": "vo/garuk-gatal/q2.wav",
+    "duration": 2.31,
+    "source": [
+      15.92,
+      18.23
+    ],
+    "match": 0.76,
+    "words": [
+      {
+        "word": "loh,",
+        "start": 0.06,
+        "end": 0.12
+      },
+      {
+        "word": "serotonin",
+        "start": 0.12,
+        "end": 0.824
+      },
+      {
+        "word": "kok",
+        "start": 0.824,
+        "end": 1.061
+      },
+      {
+        "word": "bikin",
+        "start": 1.061,
+        "end": 1.452
+      },
+      {
+        "word": "gatal?",
+        "start": 1.452,
+        "end": 2.31
       }
     ]
   },
@@ -151,116 +208,147 @@
     "file": "vo/garuk-gatal/p3.wav",
     "duration": 4.91,
     "source": [
-      13.71,
-      18.62
+      19.22,
+      24.13
     ],
     "match": 0.94,
     "words": [
       {
         "word": "ketiga,",
         "start": 0.12,
-        "end": 0.931
+        "end": 0.709
       },
       {
         "word": "serotonin",
-        "start": 0.931,
-        "end": 1.49
+        "start": 0.709,
+        "end": 1.382
       },
       {
         "word": "itu",
-        "start": 1.49,
-        "end": 1.6
+        "start": 1.382,
+        "end": 1.688
       },
       {
         "word": "malah",
-        "start": 1.6,
-        "end": 2.017
+        "start": 1.688,
+        "end": 1.987
       },
       {
         "word": "nyalain",
-        "start": 2.017,
-        "end": 2.49
+        "start": 1.987,
+        "end": 2.507
       },
       {
         "word": "saraf",
-        "start": 2.49,
-        "end": 2.86
+        "start": 2.507,
+        "end": 2.912
       },
       {
         "word": "gatal.",
-        "start": 2.86,
-        "end": 3.521
+        "start": 2.912,
+        "end": 3.402
       },
       {
         "word": "jadilah",
-        "start": 3.521,
-        "end": 3.907
+        "start": 3.402,
+        "end": 3.922
       },
       {
         "word": "gatal",
-        "start": 3.907,
-        "end": 4.23
+        "start": 3.922,
+        "end": 4.297
       },
       {
         "word": "lagi.",
-        "start": 4.23,
+        "start": 4.297,
         "end": 4.91
+      }
+    ]
+  },
+  "q3": {
+    "file": "vo/garuk-gatal/q3.wav",
+    "duration": 1.61,
+    "source": [
+      25.17,
+      26.78
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "terus",
+        "start": 0.12,
+        "end": 0.441
+      },
+      {
+        "word": "aku",
+        "start": 0.441,
+        "end": 0.757
+      },
+      {
+        "word": "harus",
+        "start": 0.757,
+        "end": 0.992
+      },
+      {
+        "word": "gimana?",
+        "start": 0.992,
+        "end": 1.61
       }
     ]
   },
   "tips": {
     "file": "vo/garuk-gatal/tips.wav",
-    "duration": 5.04,
+    "duration": 5.05,
     "source": [
-      19.59,
-      24.63
+      27.69,
+      32.74
     ],
-    "match": 1,
+    "match": 0.89,
     "words": [
       {
         "word": "tipsnya,",
-        "start": 0.12,
-        "end": 1.753
+        "start": 0.06,
+        "end": 0.12
       },
       {
         "word": "kompres",
-        "start": 1.753,
-        "end": 2.214
+        "start": 0.12,
+        "end": 0.684
       },
       {
         "word": "dingin,",
-        "start": 2.214,
-        "end": 2.652
+        "start": 0.684,
+        "end": 1.336
       },
       {
         "word": "atau",
-        "start": 2.652,
-        "end": 2.879
+        "start": 1.336,
+        "end": 1.512
       },
       {
         "word": "tepuk",
-        "start": 2.879,
-        "end": 3.207
+        "start": 1.512,
+        "end": 1.977
       },
       {
         "word": "pelan",
-        "start": 3.207,
-        "end": 3.535
+        "start": 1.977,
+        "end": 2.297
       },
       {
         "word": "aja.",
-        "start": 3.535,
-        "end": 3.777
+        "start": 2.297,
+        "end": 2.64
       },
       {
         "word": "jangan",
-        "start": 3.777,
-        "end": 4.262
+        "start": 2.64,
+        "end": 3.645
       },
       {
         "word": "digaruk.",
-        "start": 4.262,
-        "end": 5.04
+        "start": 3.645,
+        "end": 5.05
       }
     ]
   },
@@ -268,59 +356,59 @@
     "file": "vo/garuk-gatal/komen.wav",
     "duration": 3.75,
     "source": [
-      25.59,
-      29.34
+      33.7,
+      37.45
     ],
     "match": 1,
     "words": [
       {
         "word": "kamu",
         "start": 0.12,
-        "end": 0.207
+        "end": 0.695
       },
       {
         "word": "tim",
-        "start": 0.207,
-        "end": 0.665
+        "start": 0.695,
+        "end": 0.823
       },
       {
         "word": "garuk",
-        "start": 0.665,
-        "end": 0.918
+        "start": 0.823,
+        "end": 1.106
       },
       {
         "word": "terus,",
-        "start": 0.918,
-        "end": 1.369
+        "start": 1.106,
+        "end": 1.518
       },
       {
         "word": "atau",
-        "start": 1.369,
-        "end": 1.795
+        "start": 1.518,
+        "end": 1.861
       },
       {
         "word": "tim",
-        "start": 1.795,
-        "end": 2.033
+        "start": 1.861,
+        "end": 2.101
       },
       {
         "word": "tahan?",
-        "start": 2.033,
-        "end": 2.436
+        "start": 2.101,
+        "end": 2.504
       },
       {
         "word": "tulis",
-        "start": 2.436,
-        "end": 2.926
+        "start": 2.504,
+        "end": 2.984
       },
       {
         "word": "di",
-        "start": 2.926,
-        "end": 3.052
+        "start": 2.984,
+        "end": 3.078
       },
       {
         "word": "komen.",
-        "start": 3.052,
+        "start": 3.078,
         "end": 3.75
       }
     ]

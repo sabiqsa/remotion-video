@@ -2,6 +2,7 @@
 // kata "NGIIING" (hook & p3); panel kiri: 🐚 koklea + sel rambut muncul berurutan (p1), 😩/🔊 → sel bengkok +
 // sinyal zig-zag ngawur (p2), 🧠 → "nging~" (p3); tips: kartu ⏱️ normal & ⏳ dokter; komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -122,7 +123,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="8,14,22" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       <RingWaves at={BEATS.ring} />
       <RingWaves at={BEATS.nging} />
       <PopWord at={BEATS.ring} until={S("p1") - 0.2} pos={{ x: e.x - 60, y: e.y - 240 }} text="NGIIING" size={84} color={MINT} rot={-8 + wobble(t, BEATS.ring, 4, 1.5, 60)} />
@@ -146,7 +147,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

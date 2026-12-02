@@ -6,7 +6,7 @@ export const BEATS = {
   // hook: menoleh kiri → kanan → MEMBEKU (glitch, bayangan ganda) → "pernah…?"
   lookL: 0.15,
   lookR: 0.55,
-  freeze: beat("hook", "deja", 0.9),
+  freeze: beat("hook", "kayak", 0.9),
   ever: beat("hook", "pernah", 1.8),
   // p1: tempat baru ≈ ingatan lama → gak sadar
   place: beat("p1", "tempat", 0.8),

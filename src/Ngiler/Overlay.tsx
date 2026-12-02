@@ -2,6 +2,7 @@
 // berurutan "tetap jalan" (p1), meter otot mulut rileks + "glek: jarang" (p2), ↘️ miring + 😮 mangap → 💧 keluar
 // (p3); tips: kartu 🛌 telentang & 👃→🩺; komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -85,7 +86,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="6,8,24" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       {[0.1, 0.4, 0.7].map((at, i) => (
         <PopWord key={i} at={at} until={BEATS.wake - 0.05} pos={{ x: f.x - 150 - i * 60, y: f.y - 200 - i * 70 }} text="z" size={60 + i * 16} color="#ffffff" rot={-10} />
       ))}
@@ -110,7 +111,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

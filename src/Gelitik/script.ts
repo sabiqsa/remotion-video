@@ -6,6 +6,7 @@
 // - Geli terkait unsur tak terduga; sentuhan yang bisa ditebak terasa jauh kurang geli.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
+import type { AskId, AskLine } from "../brand/short/askers";
 import { buildScript, FPS } from "../brand/short/script";
 import { VO } from "./vo.generated";
 
@@ -14,6 +15,7 @@ export { FPS };
 export const SCRIPT = buildScript(
   [
     { id: "hook", duration: 3.0, lines: [{ text: "gelitik sendiri *gak geli* 😐", at: 0.15, sync: "kenapa", style: "hook", instant: true }] },
+    { id: "q1", duration: 1.8, lines: [] },
     { id: "p1", point: 1, duration: 4.5, lines: [{ text: "otak *tahu duluan*", at: 0.15, sync: "pertama", style: "title" }] },
     {
       id: "p2",
@@ -24,6 +26,7 @@ export const SCRIPT = buildScript(
         { text: "rasanya diredam", at: 2.8, sync: "jadi", style: "body" },
       ],
     },
+    { id: "q2", duration: 1.9, lines: [] },
     {
       id: "p3",
       point: 3,
@@ -33,6 +36,7 @@ export const SCRIPT = buildScript(
         { text: "ketebak = gak geli", at: 2.8, sync: "kalau", style: "body" },
       ],
     },
+    { id: "q3", duration: 1.8, lines: [] },
     { id: "tips", duration: 4.8, lines: [{ text: "orang lain = *ngakak* 🤣", at: 0.15, sync: "makanya", style: "title" }] },
     {
       id: "komen",
@@ -47,6 +51,14 @@ export const SCRIPT = buildScript(
 );
 
 export const { SCENES, sceneById, beat, END, S, CONTENT_SECONDS, TOTAL_SECONDS } = SCRIPT;
+/** format "warga bertanya" gaya dracin: A menyela di q1 & q3, B di q2 (gelar dracin + topik) */
+export const ASK_LINES: Record<AskId, AskLine> = {
+  q1: {"text": "sini, aku yang gelitikin!", "gesture": "point", "name": "PENDEKAR GELI", "role": "ahli gelitik dari utara", "hit": "gelitikin!"},
+  q2: {"text": "terus kenapa jadi gak geli?!", "gesture": "chin", "name": "TABIB KEBAL", "role": "tak mempan digelitik", "hit": "geli?!"},
+  q3: {"text": "berarti harus orang lain dong?!", "gesture": "plead", "hit": "orang"},
+};
+export const HOOK_LINE = "kenapa aku gak bisa gelitikin diri sendiri?!";
+
 export const SOURCE = { name: "blakemore dkk. 1998 · 2000", note: "info umum" };
 
 /** Cover: judul + si biru menggelitik hidung sendiri, muka datar:

@@ -12,12 +12,14 @@ import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import type { ReachSpec } from "../brand/reachIK";
 import { hold, pr, punch, strokes } from "../brand/short/anim";
+import { askRig, AskSpec, makeAsk } from "../brand/short/askers";
 import { FOV, makeCameraRig, P } from "../brand/short/camera";
 import { PALETTES, SetLights, SetRoom } from "../brand/short/sets";
 import type { Wardrobe } from "../brand/wardrobe";
 import { EASE } from "../lib/motion";
 import { BEATS, PUNCHES, SHAKES } from "./beats";
-import { END, S, SCENES } from "./script";
+import { ASK_LINES, END, S, SCENES, SCRIPT } from "./script";
+import { VO } from "./vo.generated";
 
 const PAL = PALETTES.mint;
 const WARDROBE: Wardrobe = { hair: "spiky", outfit: "tee", accessories: [] };
@@ -28,13 +30,24 @@ const FRIEND_X = 1.35;
 /** titik ketiak kiri si biru (sisi kanan layar) yang digelitik teman */
 const ARMPIT: [number, number, number] = [0.55, 1.72, 0.3];
 
-export const { Camera, faceScreen, toScreen } = makeCameraRig({
+/** penanya: A di kiri (menghadap kanan), B di kanan (menghadap kiri) */
+const ASK_SPEC: AskSpec = {
+  a: { x: -2.05, z: 0.4, rot: 0.6, wardrobe: {"hair": "ponytail", "outfit": "hoodie", "accessories": []}, colors: {"shirt": "#ff7eb6", "hair": "#e8c15a", "pants": "#2f3a4b"} },
+  b: { x: 2.05, z: 0.5, rot: -0.6, wardrobe: {"hair": "side", "outfit": "doctor", "accessories": ["stethoscope"]}, colors: {"shirt": "#ffffff", "hair": "#1b1b22", "pants": "#2f3a4b"} },
+  lines: ASK_LINES,
+};
+
+const RIG = makeCameraRig(askRig(ASK_SPEC, {
   scenes: SCENES,
   shakes: SHAKES,
   punches: PUNCHES,
   // tips: mundur sedikit supaya teman ikut masuk bingkai
   poses: { tips: P(0.65, 2.5, 6.1, 2.0, 0.65) },
-});
+}));
+export const { Camera, toScreen } = RIG;
+export const ASK = makeAsk({ script: SCRIPT, vo: VO, spec: ASK_SPEC, toScreen, baseFace: (t) => RIG.faceScreen(t), votes: [BEATS.teamA, BEATS.teamB] });
+/** wajah yang disorot: si biru, atau penanya di gilirannya */
+export const faceScreen = ASK.faceScreen;
 export const friendFaceScreen = (t: number) => toScreen(t, [FRIEND_X - 0.1, 3.05, 0.6]);
 
 /* ------------------------------ ketukan tubuh ------------------------------ */
@@ -104,7 +117,7 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
   return (
     <Character3D
       look="cartoon"
-      face={faceAt(t)}
+      face={ASK.speak(faceAt(t), t)}
       wardrobe={WARDROBE}
       colors={COLORS}
       t={t}
@@ -239,6 +252,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
         <Decor />
       </SetRoom>
       <SiBiru t={t} onPosed={onPosed} />
+      <ASK.Askers t={t} />
       <Friend t={t} onPosed={friendPosed} />
       <Feather groupRef={myFeather} />
       <Feather groupRef={friendFeather} color="#8fd3ff" />

@@ -2,6 +2,7 @@
 // bawah) + garis malu "///" (hook); panel kiri: 😳 → 💉 adrenalin + ❤️ berdebar (p1), pembuluh melebar & darah
 // mengalir sekali (p2), lapisan kulit tipis + banyak pembuluh → 👀 (p3); tips: kartu 😊 jujur; komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -153,7 +154,7 @@ export const Overlay: React.FC = () => {
       <FaceBlush />
       <Scrim tint="24,10,18" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       <Tease />
       <ShyLines />
       <InfoPanel
@@ -176,7 +177,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

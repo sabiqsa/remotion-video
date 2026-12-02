@@ -10,18 +10,31 @@ import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import type { ReachSpec } from "../brand/reachIK";
 import { hold, punch } from "../brand/short/anim";
+import { askRig, AskSpec, makeAsk } from "../brand/short/askers";
 import { FOV, makeCameraRig } from "../brand/short/camera";
 import { PALETTES, SetLights, SetRoom } from "../brand/short/sets";
 import type { Wardrobe } from "../brand/wardrobe";
 import { BEATS, PUNCHES, SHAKES } from "./beats";
-import { END, S, SCENES } from "./script";
+import { ASK_LINES, END, S, SCENES, SCRIPT } from "./script";
+import { VO } from "./vo.generated";
 
 const PAL = { ...PALETTES.night, seat: "#ff8f6b", seat2: "#ffb08f" };
 const WARDROBE: Wardrobe = { hair: "curly", outfit: "jacket", accessories: [] };
 const COLORS = { shirt: "#3ecf8e", hair: "#1b1b22", pants: "#2f3a4b" };
 const FACE: [number, number, number] = [0.12, 2.32, 0.42];
 
-export const { Camera, faceScreen, toScreen } = makeCameraRig({ scenes: SCENES, shakes: SHAKES, punches: PUNCHES });
+/** penanya: A di kiri (menghadap kanan), B di kanan (menghadap kiri) */
+const ASK_SPEC: AskSpec = {
+  a: { x: -2.05, z: 0.4, rot: 0.6, wardrobe: {"hair": "ponytail", "outfit": "jacket", "accessories": ["headphones"]}, colors: {"shirt": "#ff9f43", "hair": "#e5484d", "pants": "#2f3a4b"} },
+  b: { x: 2.05, z: 0.5, rot: -0.6, wardrobe: {"hair": "bowl", "outfit": "doctor", "accessories": ["stethoscope"]}, colors: {"shirt": "#ffffff", "hair": "#8a8a8a", "pants": "#2f3a4b"} },
+  lines: ASK_LINES,
+};
+
+const RIG = makeCameraRig(askRig(ASK_SPEC, { scenes: SCENES, shakes: SHAKES, punches: PUNCHES }));
+export const { Camera, toScreen } = RIG;
+export const ASK = makeAsk({ script: SCRIPT, vo: VO, spec: ASK_SPEC, toScreen, baseFace: (t) => RIG.faceScreen(t), votes: [BEATS.teamA, BEATS.teamB] });
+/** wajah yang disorot: si biru, atau penanya di gilirannya */
+export const faceScreen = ASK.faceScreen;
 /** telinga kanan si biru (kiri layar) untuk gelombang nging */
 export const earScreen = (t: number) => toScreen(t, [FACE[0] - 0.72, FACE[1] + 0.05, FACE[2] - 0.2]);
 
@@ -72,7 +85,7 @@ const SiBiru: React.FC<{ t: number }> = ({ t }) => {
   return (
     <Character3D
       look="cartoon"
-      face={faceAt(t)}
+      face={ASK.speak(faceAt(t), t)}
       wardrobe={WARDROBE}
       colors={COLORS}
       t={t}
@@ -121,6 +134,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
         <Speaker t={t} />
       </SetRoom>
       <SiBiru t={t} />
+      <ASK.Askers t={t} />
     </ThreeCanvas>
   );
 };

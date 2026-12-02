@@ -2,8 +2,8 @@
 cd /Users/sabiqsa/Documents/Remotion-Video
 O=out/Des-Week-1-2026
 set -e
-npx remotion render KagetTidur "$O/1-Kenapa Kaget Kayak Jatuh Pas Mau Tidur.mp4" --codec=h264 --crf=18 --audio-bitrate=320k
-npx remotion render KagetTidur "$O/1-Kenapa Kaget Kayak Jatuh Pas Mau Tidur-yt.mp4" --codec=h264 --crf=18 --audio-bitrate=320k --props='{"cta":"subscribe"}'
+npx remotion render KagetTidur "$O/1-Kenapa Mimpi Jatuh Bikin Kaget Kebangun.mp4" --codec=h264 --crf=18 --audio-bitrate=320k
+npx remotion render KagetTidur "$O/1-Kenapa Mimpi Jatuh Bikin Kaget Kebangun-yt.mp4" --codec=h264 --crf=18 --audio-bitrate=320k --props='{"cta":"subscribe"}'
 npx remotion render Gelitik "$O/2-Kenapa Gak Bisa Gelitikin Diri Sendiri.mp4" --codec=h264 --crf=18 --audio-bitrate=320k
 npx remotion render Gelitik "$O/2-Kenapa Gak Bisa Gelitikin Diri Sendiri-yt.mp4" --codec=h264 --crf=18 --audio-bitrate=320k --props='{"cta":"subscribe"}'
 npx remotion render Kepentok "$O/3-Kenapa Kelingking Kaki Kepentok Sakit Banget.mp4" --codec=h264 --crf=18 --audio-bitrate=320k

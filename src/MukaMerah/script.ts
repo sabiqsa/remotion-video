@@ -7,6 +7,7 @@
 // - Dijk dkk. (2011, Emotion): orang yang tersipu dinilai lebih bisa dipercaya / tulus.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
+import type { AskId, AskLine } from "../brand/short/askers";
 import { buildScript, FPS } from "../brand/short/script";
 import { VO } from "./vo.generated";
 
@@ -15,6 +16,7 @@ export { FPS };
 export const SCRIPT = buildScript(
   [
     { id: "hook", duration: 3.0, lines: [{ text: "malu = *muka merah* 😳", at: 0.15, sync: "kenapa", style: "hook", instant: true }] },
+    { id: "q1", duration: 1.8, lines: [] },
     { id: "p1", point: 1, duration: 4.0, lines: [{ text: "tubuh keluarin *adrenalin*", at: 0.15, sync: "pertama", style: "title" }] },
     {
       id: "p2",
@@ -25,6 +27,7 @@ export const SCRIPT = buildScript(
         { text: "darah ngalir lebih banyak", at: 3.0, sync: "darah", style: "body" },
       ],
     },
+    { id: "q2", duration: 1.9, lines: [] },
     {
       id: "p3",
       point: 3,
@@ -34,6 +37,7 @@ export const SCRIPT = buildScript(
         { text: "jadi merahnya kelihatan", at: 3.0, sync: "jadi", style: "body" },
       ],
     },
+    { id: "q3", duration: 1.8, lines: [] },
     { id: "tips", duration: 4.0, lines: [{ text: "kelihatan *lebih jujur* 😊", at: 0.15, sync: "tapi", style: "title" }] },
     {
       id: "komen",
@@ -48,6 +52,14 @@ export const SCRIPT = buildScript(
 );
 
 export const { SCENES, sceneById, beat, END, S, CONTENT_SECONDS, TOTAL_SECONDS } = SCRIPT;
+/** format "warga bertanya" gaya dracin: A menyela di q1 & q3, B di q2 (gelar dracin + topik) */
+export const ASK_LINES: Record<AskId, AskLine> = {
+  q1: {"text": "aku juga! merah kayak tomat!", "gesture": "cheeks", "name": "NONA TOMAT", "role": "merah tiap dipuji", "hit": "tomat!"},
+  q2: {"text": "kok bisa kelihatan banget?!", "gesture": "chin", "name": "JENDERAL MUKA DATAR", "role": "ekspresi tak pernah berubah", "hit": "kelihatan"},
+  q3: {"text": "malu-maluin gak sih?!", "gesture": "plead", "hit": "malu-maluin"},
+};
+export const HOOK_LINE = "kenapa mukaku merah pas malu?!";
+
 export const SOURCE = { name: "APA · dijk dkk. 2011 (emotion)", note: "info umum" };
 
 /** Cover: judul + si biru memerah menutup pipi:

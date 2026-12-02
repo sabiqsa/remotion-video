@@ -1,128 +1,169 @@
 {
   "hook": {
     "file": "vo/kaget-tidur/hook.wav",
-    "duration": 3.26,
+    "duration": 3.06,
     "source": [
-      0.16,
-      3.42
+      0.14,
+      3.2
     ],
     "match": 1,
     "words": [
       {
         "word": "kenapa",
         "start": 0.12,
-        "end": 0.376
+        "end": 0.318
       },
       {
-        "word": "pas",
-        "start": 0.376,
-        "end": 0.558
+        "word": "kalau",
+        "start": 0.318,
+        "end": 0.643
       },
       {
-        "word": "mau",
-        "start": 0.558,
-        "end": 0.768
+        "word": "mimpi",
+        "start": 0.643,
+        "end": 0.967
       },
       {
-        "word": "tidur",
-        "start": 0.768,
-        "end": 1.252
+        "word": "jatuh,",
+        "start": 0.967,
+        "end": 1.589
       },
       {
-        "word": "tiba-tiba",
-        "start": 1.252,
-        "end": 1.891
+        "word": "serasa",
+        "start": 1.589,
+        "end": 1.896
       },
       {
-        "word": "kaget",
-        "start": 1.891,
-        "end": 2.238
+        "word": "jatuh",
+        "start": 1.896,
+        "end": 2.256
       },
       {
-        "word": "kayak",
-        "start": 2.238,
-        "end": 2.594
+        "word": "beneran?",
+        "start": 2.256,
+        "end": 3.06
+      }
+    ]
+  },
+  "q1": {
+    "file": "vo/kaget-tidur/q1.wav",
+    "duration": 1.85,
+    "source": [
+      4.19,
+      6.04
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "hah?",
+        "start": 0.12,
+        "end": 0.578
       },
       {
-        "word": "jatuh?",
-        "start": 2.594,
-        "end": 3.26
+        "word": "aku",
+        "start": 0.578,
+        "end": 0.599
+      },
+      {
+        "word": "juga",
+        "start": 0.599,
+        "end": 1.072
+      },
+      {
+        "word": "sering!",
+        "start": 1.072,
+        "end": 1.85
       }
     ]
   },
   "p1": {
     "file": "vo/kaget-tidur/p1.wav",
-    "duration": 5.21,
+    "duration": 6.66,
     "source": [
-      4.45,
-      9.66
+      7.2,
+      13.86
     ],
-    "match": 0.88,
+    "match": 0.82,
     "words": [
       {
         "word": "pertama,",
         "start": 0.12,
-        "end": 0.995
+        "end": 1.023
       },
       {
         "word": "pas",
-        "start": 0.995,
-        "end": 1.276
+        "start": 1.023,
+        "end": 1.204
+      },
+      {
+        "word": "baru",
+        "start": 1.204,
+        "end": 1.623
       },
       {
         "word": "mulai",
-        "start": 1.276,
-        "end": 1.76
+        "start": 1.623,
+        "end": 2.091
       },
       {
         "word": "tidur,",
-        "start": 1.76,
-        "end": 2.393
-      },
-      {
-        "word": "otot",
-        "start": 2.393,
-        "end": 2.639
-      },
-      {
-        "word": "rileks",
-        "start": 2.639,
-        "end": 2.885
-      },
-      {
-        "word": "mendadak.",
-        "start": 2.885,
-        "end": 3.416
+        "start": 2.091,
+        "end": 2.699
       },
       {
         "word": "otak",
-        "start": 3.416,
-        "end": 3.549
-      },
-      {
-        "word": "salah",
-        "start": 3.549,
-        "end": 3.916
-      },
-      {
-        "word": "kira",
-        "start": 3.916,
-        "end": 4.19
+        "start": 2.699,
+        "end": 2.896
       },
       {
         "word": "kamu",
-        "start": 4.19,
-        "end": 4.416
+        "start": 2.896,
+        "end": 3.093
       },
       {
-        "word": "lagi",
-        "start": 4.416,
-        "end": 4.705
+        "word": "masih",
+        "start": 3.093,
+        "end": 3.347
       },
       {
-        "word": "jatuh.",
-        "start": 4.705,
-        "end": 5.21
+        "word": "setengah",
+        "start": 3.347,
+        "end": 3.733
+      },
+      {
+        "word": "sadar.",
+        "start": 3.733,
+        "end": 4.018
+      },
+      {
+        "word": "otot",
+        "start": 4.018,
+        "end": 4.303
+      },
+      {
+        "word": "rileks",
+        "start": 4.303,
+        "end": 4.588
+      },
+      {
+        "word": "mendadak,",
+        "start": 4.588,
+        "end": 5.245
+      },
+      {
+        "word": "dikira",
+        "start": 5.245,
+        "end": 5.639
+      },
+      {
+        "word": "jatuh",
+        "start": 5.639,
+        "end": 5.967
+      },
+      {
+        "word": "beneran.",
+        "start": 5.967,
+        "end": 6.66
       }
     ]
   },
@@ -130,8 +171,8 @@
     "file": "vo/kaget-tidur/p2.wav",
     "duration": 4.36,
     "source": [
-      10.59,
-      14.95
+      14.77,
+      19.13
     ],
     "match": 0.99,
     "words": [
@@ -143,52 +184,88 @@
       {
         "word": "otak",
         "start": 0.571,
-        "end": 0.877
+        "end": 0.847
       },
       {
         "word": "langsung",
-        "start": 0.877,
+        "start": 0.847,
         "end": 1.352
       },
       {
         "word": "refleks",
         "start": 1.352,
-        "end": 1.811
+        "end": 1.803
       },
       {
         "word": "nyentak",
-        "start": 1.811,
-        "end": 2.278
+        "start": 1.803,
+        "end": 2.255
       },
       {
         "word": "badan,",
-        "start": 2.278,
-        "end": 2.584
+        "start": 2.255,
+        "end": 2.599
       },
       {
         "word": "biar",
-        "start": 2.584,
+        "start": 2.599,
         "end": 2.844
       },
       {
         "word": "kamu",
         "start": 2.844,
-        "end": 3.104
+        "end": 3.096
       },
       {
         "word": "gak",
-        "start": 3.104,
+        "start": 3.096,
         "end": 3.295
       },
       {
         "word": "jatuh",
         "start": 3.295,
-        "end": 3.617
+        "end": 3.594
       },
       {
         "word": "beneran.",
-        "start": 3.617,
+        "start": 3.594,
         "end": 4.36
+      }
+    ]
+  },
+  "q2": {
+    "file": "vo/kaget-tidur/q2.wav",
+    "duration": 1.61,
+    "source": [
+      20,
+      21.61
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "kok",
+        "start": 0.12,
+        "end": 0.623
+      },
+      {
+        "word": "kalian",
+        "start": 0.623,
+        "end": 0.653
+      },
+      {
+        "word": "makin",
+        "start": 0.653,
+        "end": 0.901
+      },
+      {
+        "word": "sering",
+        "start": 0.901,
+        "end": 1.232
+      },
+      {
+        "word": "sih?",
+        "start": 1.232,
+        "end": 1.61
       }
     ]
   },
@@ -196,60 +273,96 @@
     "file": "vo/kaget-tidur/p3.wav",
     "duration": 5.02,
     "source": [
-      15.95,
-      20.97
+      22.83,
+      27.85
     ],
-    "match": 0.85,
+    "match": 1,
     "words": [
       {
         "word": "ketiga,",
         "start": 0.12,
-        "end": 0.943
+        "end": 1.065
       },
       {
         "word": "makin",
-        "start": 0.943,
-        "end": 1.091
+        "start": 1.065,
+        "end": 1.571
       },
       {
         "word": "capek,",
-        "start": 1.091,
-        "end": 1.647
+        "start": 1.571,
+        "end": 2.213
       },
       {
         "word": "stres,",
-        "start": 1.647,
-        "end": 2.384
+        "start": 2.213,
+        "end": 2.515
       },
       {
         "word": "atau",
-        "start": 2.384,
-        "end": 2.431
+        "start": 2.515,
+        "end": 2.757
       },
       {
         "word": "banyak",
-        "start": 2.431,
-        "end": 3.042
+        "start": 2.757,
+        "end": 3.127
       },
       {
         "word": "kafein,",
-        "start": 3.042,
-        "end": 3.653
+        "start": 3.127,
+        "end": 3.649
       },
       {
         "word": "makin",
-        "start": 3.653,
-        "end": 4.013
+        "start": 3.649,
+        "end": 3.921
       },
       {
         "word": "sering",
-        "start": 4.013,
-        "end": 4.311
+        "start": 3.921,
+        "end": 4.299
       },
       {
         "word": "kejadian.",
-        "start": 4.311,
+        "start": 4.299,
         "end": 5.02
+      }
+    ]
+  },
+  "q3": {
+    "file": "vo/kaget-tidur/q3.wav",
+    "duration": 1.95,
+    "source": [
+      28.69,
+      30.64
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "terus",
+        "start": 0.12,
+        "end": 0.288
+      },
+      {
+        "word": "biar",
+        "start": 0.288,
+        "end": 0.604
+      },
+      {
+        "word": "gak",
+        "start": 0.604,
+        "end": 0.841
+      },
+      {
+        "word": "kaget",
+        "start": 0.841,
+        "end": 1.315
+      },
+      {
+        "word": "gimana?",
+        "start": 1.315,
+        "end": 1.95
       }
     ]
   },
@@ -257,74 +370,74 @@
     "file": "vo/kaget-tidur/tips.wav",
     "duration": 4.62,
     "source": [
-      22.02,
-      26.64
+      31.72,
+      36.34
     ],
     "match": 1,
     "words": [
       {
         "word": "tipsnya,",
         "start": 0.12,
-        "end": 0.926
+        "end": 1.002
       },
       {
         "word": "kurangi",
-        "start": 0.926,
-        "end": 1.195
+        "start": 1.002,
+        "end": 1.32
       },
       {
         "word": "kopi",
-        "start": 1.195,
-        "end": 1.471
+        "start": 1.32,
+        "end": 1.614
       },
       {
         "word": "sore,",
-        "start": 1.471,
-        "end": 1.733
+        "start": 1.614,
+        "end": 1.916
       },
       {
         "word": "dan",
-        "start": 1.733,
-        "end": 1.934
+        "start": 1.916,
+        "end": 2.139
       },
       {
         "word": "tidur",
-        "start": 1.934,
-        "end": 2.27
+        "start": 2.139,
+        "end": 2.512
       },
       {
         "word": "di",
-        "start": 2.27,
-        "end": 2.427
+        "start": 2.512,
+        "end": 2.663
       },
       {
         "word": "jam",
-        "start": 2.427,
-        "end": 2.606
+        "start": 2.663,
+        "end": 2.886
       },
       {
         "word": "yang",
-        "start": 2.606,
-        "end": 2.875
+        "start": 2.886,
+        "end": 3.196
       },
       {
         "word": "sama.",
-        "start": 2.875,
-        "end": 3.599
+        "start": 3.196,
+        "end": 3.808
       },
       {
         "word": "ini",
-        "start": 3.599,
-        "end": 3.606
+        "start": 3.808,
+        "end": 3.808
       },
       {
         "word": "normal",
-        "start": 3.606,
-        "end": 4.009
+        "start": 3.808,
+        "end": 4.213
       },
       {
         "word": "kok.",
-        "start": 4.009,
+        "start": 4.213,
         "end": 4.62
       }
     ]
@@ -333,64 +446,64 @@
     "file": "vo/kaget-tidur/komen.wav",
     "duration": 3.71,
     "source": [
-      27.59,
-      31.3
+      37.29,
+      41
     ],
     "match": 1,
     "words": [
       {
         "word": "kamu",
         "start": 0.12,
-        "end": 0.198
+        "end": 0.19
       },
       {
         "word": "tim",
-        "start": 0.198,
-        "end": 0.414
+        "start": 0.19,
+        "end": 0.623
       },
       {
         "word": "sering",
-        "start": 0.414,
-        "end": 0.865
+        "start": 0.623,
+        "end": 0.84
       },
       {
         "word": "kaget,",
-        "start": 0.865,
-        "end": 1.227
+        "start": 0.84,
+        "end": 1.188
       },
       {
         "word": "atau",
-        "start": 1.227,
-        "end": 1.541
+        "start": 1.188,
+        "end": 1.482
       },
       {
         "word": "tim",
-        "start": 1.541,
-        "end": 1.805
+        "start": 1.482,
+        "end": 1.745
       },
       {
         "word": "gak",
-        "start": 1.805,
-        "end": 1.982
+        "start": 1.745,
+        "end": 1.954
       },
       {
         "word": "pernah?",
-        "start": 1.982,
-        "end": 2.667
+        "start": 1.954,
+        "end": 2.659
       },
       {
         "word": "tulis",
-        "start": 2.667,
-        "end": 2.814
+        "start": 2.659,
+        "end": 3.007
       },
       {
         "word": "di",
-        "start": 2.814,
-        "end": 3.001
+        "start": 3.007,
+        "end": 3.108
       },
       {
         "word": "komen.",
-        "start": 3.001,
+        "start": 3.108,
         "end": 3.71
       }
     ]

@@ -8,7 +8,10 @@ import React from "react";
 import { interpolate } from "remotion";
 import { EASE } from "../lib/motion";
 
-const { fontFamily: DRACIN_FONT } = loadFont("normal", { weights: ["400"], subsets: ["latin"] });
+const { fontFamily: DRACIN_FONT } = loadFont("normal", {
+  weights: ["400"],
+  subsets: ["latin"],
+});
 export { DRACIN_FONT };
 
 export const DRACIN_RED = "#c8102e";
@@ -17,10 +20,19 @@ export const DRACIN_GOLD = "#f5c542";
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 type Ease = (x: number) => number;
 const pr = (t: number, start: number, dur: number, ease: Ease = EASE.out) =>
-  interpolate(t, [start, start + Math.max(0.001, dur)], [0, 1], { ...CLAMP, easing: ease });
+  interpolate(t, [start, start + Math.max(0.001, dur)], [0, 1], {
+    ...CLAMP,
+    easing: ease,
+  });
 
 /** 0..1: aktif dari `from` sampai `to` (masuk instan bila from ≤ 0 supaya frame 0 sudah dracin). */
-export const dracinOn = (t: number, from: number, to: number, inDur = 0.15, outDur = 0.2) =>
+export const dracinOn = (
+  t: number,
+  from: number,
+  to: number,
+  inDur = 0.15,
+  outDur = 0.2,
+) =>
   Math.min(from <= 0 ? 1 : pr(t, from, inDur), 1 - pr(t, to, outDur, EASE.in));
 
 /* ------------------------------ zoom dramatis ------------------------------ */
@@ -30,7 +42,12 @@ export const dracinOn = (t: number, from: number, to: number, inDur = 0.15, outD
  * lalu di `release` kembali ke 1 dalam 0.18 dtk. Pakai sebagai CSS scale di pembungkus scene 3D,
  * transform-origin = posisi wajah di layar.
  */
-export const dracinZoom = (t: number, steps: number[], release: number, amount = 0.16) => {
+export const dracinZoom = (
+  t: number,
+  steps: number[],
+  release: number,
+  amount = 0.16,
+) => {
   let z = 1;
   for (const s of steps) z += amount * pr(t, s, 0.07, EASE.back);
   const back = pr(t, release, 0.18, EASE.inOut);
@@ -42,7 +59,12 @@ export const dracinJolt = (t: number, steps: number[], px = 10) =>
   steps.reduce((acc, s) => {
     const dt = t - s;
     if (dt < 0 || dt > 0.15) return acc;
-    return acc + px * (1 - dt / 0.15) * [1, -0.7, 0.45, -0.2][Math.min(3, Math.floor(dt / 0.04))];
+    return (
+      acc +
+      px *
+        (1 - dt / 0.15) *
+        [1, -0.7, 0.45, -0.2][Math.min(3, Math.floor(dt / 0.04))]
+    );
   }, 0);
 
 /** Pembungkus scene: zoom ke titik wajah + sentakan. */
@@ -73,18 +95,36 @@ export const DracinZoomWrap: React.FC<{
 
 /* ------------------------------ tampilan sinematik ------------------------------ */
 
-/** Bar hitam atas-bawah + grade hangat keemasan + vignette. */
-export const DracinLook: React.FC<{ t: number; from: number; to: number; bar?: number }> = ({ t, from, to, bar = 120 }) => {
+/**
+ * Bar hitam atas-bawah + grade hangat keemasan + vignette.
+ * `cine` (format warga bertanya): grade teal-oranye ala film (bayangan teal, kulit hangat), vignette lebih pekat,
+ * dan letterbox yang MENUTUP pelan (0.4 dtk) dari atas-bawah, bukan langsung muncul.
+ */
+export const DracinLook: React.FC<{
+  t: number;
+  from: number;
+  to: number;
+  bar?: number;
+  cine?: boolean;
+}> = ({ t, from, to, bar, cine = false }) => {
   const k = dracinOn(t, from, to);
   if (k <= 0) return null;
-  const h = bar * k;
+  const barK = cine
+    ? Math.min(
+        from <= 0 ? 1 : pr(t, from, 0.4, EASE.out),
+        1 - pr(t, to, 0.2, EASE.in),
+      )
+    : k;
+  const h = (bar ?? (cine ? 150 : 120)) * barK;
   return (
     <>
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(180deg, rgba(255,190,90,0.55) 0%, rgba(200,60,40,0.35) 100%)",
+          background: cine
+            ? "radial-gradient(ellipse at 50% 42%, rgba(255,170,80,0.55) 0%, rgba(255,140,60,0.25) 40%, rgba(0,95,120,0.55) 100%)"
+            : "linear-gradient(180deg, rgba(255,190,90,0.55) 0%, rgba(200,60,40,0.35) 100%)",
           mixBlendMode: "soft-light",
           opacity: k,
           pointerEvents: "none",
@@ -94,24 +134,73 @@ export const DracinLook: React.FC<{ t: number; from: number; to: number; bar?: n
         style={{
           position: "absolute",
           inset: 0,
-          background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(20,5,0,0.55) 100%)",
+          background: cine
+            ? "radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 38%, rgba(2,12,18,0.72) 100%)"
+            : "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(20,5,0,0.55) 100%)",
           opacity: k,
           pointerEvents: "none",
         }}
       />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: h, background: "#000" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h, background: "#000" }} />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 0,
+          height: h,
+          background: "#000",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: h,
+          background: "#000",
+        }}
+      />
     </>
   );
 };
 
+/** Sapuan cahaya emas diagonal SEKALI melintas layar (kiri → kanan, 0.7 dtk) — momen tokoh diperkenalkan. */
+export const LightSweep: React.FC<{
+  t: number;
+  at: number;
+  dur?: number;
+  reverse?: boolean;
+}> = ({ t, at, dur = 0.7, reverse = false }) => {
+  const u = pr(t, at, dur, EASE.inOut);
+  if (u <= 0 || u >= 1) return null;
+  const x = (reverse ? 1 - u : u) * 2200 - 1100;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: -300,
+        width: 520,
+        height: 2520,
+        transform: "rotate(18deg)",
+        background:
+          "linear-gradient(90deg, rgba(255,214,120,0) 0%, rgba(255,214,120,0.55) 45%, rgba(255,250,220,0.8) 50%, rgba(255,214,120,0.55) 55%, rgba(255,214,120,0) 100%)",
+        mixBlendMode: "screen",
+        opacity: Math.sin(u * Math.PI),
+        pointerEvents: "none",
+      }}
+    />
+  );
+};
+
 /** Kelopak bunga jatuh SEKALI tertiup angin dari kanan atas ke kiri bawah (≈1.6 dtk per kelopak). */
-export const DracinPetals: React.FC<{ t: number; from: number; count?: number; color?: string }> = ({
-  t,
-  from,
-  count = 16,
-  color = "#ffb7c9",
-}) => (
+export const DracinPetals: React.FC<{
+  t: number;
+  from: number;
+  count?: number;
+  color?: string;
+}> = ({ t, from, count = 16, color = "#ffb7c9" }) => (
   <>
     {new Array(count).fill(0).map((_, i) => {
       // posisi awal & kecepatan deterministik per kelopak
@@ -194,14 +283,31 @@ export const DracinStamp: React.FC<{
 };
 
 /** "VS" berkilat di antara dua pilihan komen: kilat zig-zag + huruf kuas pop. Taruh di antara dua tombol. */
-export const DracinVs: React.FC<{ t: number; at: number; size?: number }> = ({ t, at, size = 96 }) => {
+export const DracinVs: React.FC<{ t: number; at: number; size?: number }> = ({
+  t,
+  at,
+  size = 96,
+}) => {
   if (t < at) return null;
   const k = pr(t, at, 0.14, EASE.back);
   const bolt = 1 - pr(t, at + 0.05, 0.3);
   return (
-    <div style={{ position: "relative", height: size * 1.15, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <div
+      style={{
+        position: "relative",
+        height: size * 1.15,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       {bolt > 0 ? (
-        <svg width={520} height={size * 1.6} style={{ position: "absolute", opacity: bolt }} viewBox="0 0 520 150">
+        <svg
+          width={520}
+          height={size * 1.6}
+          style={{ position: "absolute", opacity: bolt }}
+          viewBox="0 0 520 150"
+        >
           <polyline
             points="0,75 90,40 150,95 230,30 300,110 370,45 440,90 520,60"
             fill="none"
@@ -209,7 +315,12 @@ export const DracinVs: React.FC<{ t: number; at: number; size?: number }> = ({ t
             strokeWidth={10}
             strokeLinejoin="miter"
           />
-          <polyline points="0,75 90,40 150,95 230,30 300,110 370,45 440,90 520,60" fill="none" stroke={DRACIN_GOLD} strokeWidth={4} />
+          <polyline
+            points="0,75 90,40 150,95 230,30 300,110 370,45 440,90 520,60"
+            fill="none"
+            stroke={DRACIN_GOLD}
+            strokeWidth={4}
+          />
         </svg>
       ) : null}
       <div

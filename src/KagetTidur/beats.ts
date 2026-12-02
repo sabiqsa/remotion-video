@@ -3,11 +3,14 @@ import type { DracinSpec } from "../brand/short/overlay";
 import { beat, S } from "./script";
 
 export const BEATS = {
-  // hook: terkantuk (Z muncul satu-satu) → kepala jatuh → TERSENTAK
-  z: [0.1, 0.35, 0.6],
-  droop: 0.75,
-  jolt: beat("hook", "kaget", 1.3),
-  // p1: otot rileks → badan merosot, mata terpejam → otak: "jatuh!?"
+  // hook: frame 0 sudah terkantuk (Z sudah ada) → TERSENTAK di 0.3 dtk → bertanya sambil pegang dada;
+  // kata "beneran" = sentakan ulang kecil + stempel KAGET!!
+  z: [-0.3, -0.15, 0.0],
+  droop: -0.5,
+  jolt: 0.3,
+  kaget: beat("hook", "beneran", 2.3),
+  // p1: setengah sadar (mata sayu, kepala terangguk pelan) → otot rileks → badan merosot, mata terpejam → otak: "jatuh!?"
+  half: beat("p1", "setengah", 2.4),
   relax: beat("p1", "rileks", 1.4),
   sudden: beat("p1", "mendadak", 1.9),
   fall: beat("p1", "jatuh", 3.6),
@@ -29,7 +32,7 @@ export const BEATS = {
   teamB: beat("komen", "pernah", 1.6),
 };
 
-export const PUNCHES = [BEATS.jolt, BEATS.fall, BEATS.jerk, BEATS.coffee, BEATS.normal];
+export const PUNCHES = [BEATS.jolt, BEATS.kaget, BEATS.fall, BEATS.jerk, BEATS.coffee, BEATS.normal];
 export const SHAKES = [
   { at: BEATS.jolt, amp: 0.06 },
   { at: BEATS.fall, amp: 0.02 },
@@ -39,6 +42,7 @@ export const SHAKES = [
 export const DRACIN: DracinSpec = {
   zoom: [0.1, 0.3, 0.5],
   release: 0.75,
-  stamp: { at: BEATS.jolt, until: S("p1") - 0.15, text: "KAGET!!", size: 150 },
+  stamp: { at: BEATS.kaget, until: S("q1") - 0.15, text: "KAGET!!", size: 150 },
   vs: S("komen") + 0.5,
 };
+

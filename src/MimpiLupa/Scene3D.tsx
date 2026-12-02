@@ -11,17 +11,30 @@ import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import type { ReachSpec } from "../brand/reachIK";
 import { hold, pr, punch, strokes } from "../brand/short/anim";
+import { askRig, AskSpec, makeAsk } from "../brand/short/askers";
 import { FOV, makeCameraRig } from "../brand/short/camera";
 import { PALETTES, SetLights, SetRoom } from "../brand/short/sets";
 import type { Wardrobe } from "../brand/wardrobe";
 import { BEATS, PUNCHES, SHAKES } from "./beats";
-import { END, S, SCENES } from "./script";
+import { ASK_LINES, END, S, SCENES, SCRIPT } from "./script";
+import { VO } from "./vo.generated";
 
 const PAL = { ...PALETTES.night, seat: "#e9e4f5", seat2: "#ffd84d" };
 const WARDROBE: Wardrobe = { hair: "side", outfit: "shirt", accessories: [] };
 const COLORS = { shirt: "#2b3a6b", hair: "#b5523b", pants: "#2b3a6b" };
 
-export const { Camera, faceScreen, toScreen } = makeCameraRig({ scenes: SCENES, shakes: SHAKES, punches: PUNCHES, closeDist: 3.6 });
+/** penanya: A di kiri (menghadap kanan), B di kanan (menghadap kiri) */
+const ASK_SPEC: AskSpec = {
+  a: { x: -2.05, z: 0.4, rot: 0.6, wardrobe: {"hair": "ponytail", "outfit": "hoodie", "accessories": []}, colors: {"shirt": "#c9a0ff", "hair": "#e8c15a", "pants": "#2f3a4b"} },
+  b: { x: 2.05, z: 0.5, rot: -0.6, wardrobe: {"hair": "side", "outfit": "doctor", "accessories": ["glasses_square"]}, colors: {"shirt": "#ffffff", "hair": "#5a3420", "pants": "#2f3a4b"} },
+  lines: ASK_LINES,
+};
+
+const RIG = makeCameraRig(askRig(ASK_SPEC, { scenes: SCENES, shakes: SHAKES, punches: PUNCHES, closeDist: 3.6 }));
+export const { Camera, toScreen } = RIG;
+export const ASK = makeAsk({ script: SCRIPT, vo: VO, spec: ASK_SPEC, toScreen, baseFace: (t) => RIG.faceScreen(t), votes: [BEATS.teamA, BEATS.teamB] });
+/** wajah yang disorot: si biru, atau penanya di gilirannya */
+export const faceScreen = ASK.faceScreen;
 
 const sleepAt = (t: number) => (t < BEATS.wake ? 1 : 1 - pr(t, BEATS.wake, 0.12));
 const scratchAt = (t: number) => Math.max(hold(t, BEATS.forget - 0.25, S("p1") + 0.1, 0.25, 0.3), hold(t, BEATS.cover - 0.1, END("p3") - 0.15, 0.25, 0.25));
@@ -79,7 +92,7 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
   return (
     <Character3D
       look="cartoon"
-      face={faceAt(t)}
+      face={ASK.speak(faceAt(t), t)}
       wardrobe={WARDROBE}
       colors={COLORS}
       t={t}
@@ -164,6 +177,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
         <MoonWindow />
       </SetRoom>
       <SiBiru t={t} onPosed={onPosed} />
+      <ASK.Askers t={t} />
       <Notebook bookRef={bookRef} penRef={penRef} />
     </ThreeCanvas>
   );

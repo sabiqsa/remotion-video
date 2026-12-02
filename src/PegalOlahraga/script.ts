@@ -8,6 +8,7 @@
 // - Tips: tetap bergerak ringan; naikkan intensitas bertahap; nyeri hebat/bengkak/urine gelap → dokter.
 // Waktu dalam DETIK. Tandai kata kunci dengan *bintang*; `sync` = kata narasi pemicu.
 
+import type { AskId, AskLine } from "../brand/short/askers";
 import { buildScript, FPS } from "../brand/short/script";
 import { VO } from "./vo.generated";
 
@@ -16,6 +17,7 @@ export { FPS };
 export const SCRIPT = buildScript(
   [
     { id: "hook", duration: 3.2, lines: [{ text: "pegalnya *telat* 2 hari 😩", at: 0.15, sync: "kenapa", style: "hook", instant: true }] },
+    { id: "q1", duration: 1.8, lines: [] },
     { id: "p1", point: 1, duration: 4.4, lines: [{ text: "otot *robek kecil*", at: 0.15, sync: "pertama", style: "title" }] },
     {
       id: "p2",
@@ -26,7 +28,9 @@ export const SCRIPT = buildScript(
         { text: "(masih diteliti)", at: 3.4, sync: "prosesnya", style: "note" },
       ],
     },
+    { id: "q2", duration: 1.9, lines: [] },
     { id: "p3", point: 3, duration: 5.2, lines: [{ text: "puncaknya *H+1–2*", at: 0.15, sync: "ketiga", style: "title" }] },
+    { id: "q3", duration: 1.8, lines: [] },
     {
       id: "tips",
       duration: 4.6,
@@ -48,6 +52,14 @@ export const SCRIPT = buildScript(
 );
 
 export const { SCENES, sceneById, beat, END, S, CONTENT_SECONDS, TOTAL_SECONDS } = SCRIPT;
+/** format "warga bertanya" gaya dracin: A menyela di q1 & q3, B di q2 (gelar dracin + topik) */
+export const ASK_LINES: Record<AskId, AskLine> = {
+  q1: {"text": "aku juga! padahal olahraganya lusa!", "gesture": "cheeks", "name": "PENDEKAR REBAHAN", "role": "olahraga setahun sekali", "hit": "lusa!"},
+  q2: {"text": "kok nunggu dua hari dulu?!", "gesture": "chin", "name": "GURU ANGKAT BESI", "role": "otot baja tiap hari", "hit": "dua"},
+  q3: {"text": "terus berhenti olahraga aja?!", "gesture": "plead", "hit": "berhenti"},
+};
+export const HOOK_LINE = "kenapa pegalnya baru kerasa sekarang?!";
+
 export const SOURCE = { name: "ACSM (DOMS)", note: "info umum" };
 
 /** Cover: judul + si biru meringis gagal angkat lengan, kalender H+2:

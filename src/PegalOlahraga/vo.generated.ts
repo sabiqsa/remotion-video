@@ -4,32 +4,47 @@ import type { VoClip } from "../brand/voiceover";
 export const VO: Partial<Record<string, VoClip>> = {
   "hook": {
     file: "vo/pegal-olahraga/hook.wav",
-    duration: 3.16,
-    words: [{"word":"kenapa","start":0.12,"end":0.326},{"word":"pegal","start":0.326,"end":0.67},{"word":"baru","start":0.67,"end":0.945},{"word":"terasa","start":0.945,"end":1.255},{"word":"dua","start":1.255,"end":1.565},{"word":"hari","start":1.565,"end":1.84},{"word":"setelah","start":1.84,"end":2.321},{"word":"olahraga?","start":2.321,"end":3.16}],
+    duration: 2.08,
+    words: [{"word":"kenapa","start":0.12,"end":0.364},{"word":"pegalnya","start":0.364,"end":0.812},{"word":"baru","start":0.812,"end":1.036},{"word":"kerasa","start":1.036,"end":1.361},{"word":"sekarang?","start":1.361,"end":2.08}],
+  },
+  "q1": {
+    file: "vo/pegal-olahraga/q1.wav",
+    duration: 3.19,
+    words: [{"word":"aku","start":0.12,"end":0.342},{"word":"juga!","start":0.342,"end":1.407},{"word":"padahal","start":1.407,"end":1.777},{"word":"olahraganya","start":1.777,"end":2.509},{"word":"lusa!","start":2.509,"end":3.19}],
   },
   "p1": {
     file: "vo/pegal-olahraga/p1.wav",
     duration: 3.68,
-    words: [{"word":"pertama,","start":0.12,"end":1.382},{"word":"otot","start":1.382,"end":1.617},{"word":"kena","start":1.617,"end":1.851},{"word":"robekan","start":1.851,"end":2.262},{"word":"kecil","start":2.262,"end":2.563},{"word":"pas","start":2.563,"end":2.732},{"word":"kamu","start":2.732,"end":2.966},{"word":"olahraga.","start":2.966,"end":3.68}],
+    words: [{"word":"pertama,","start":0.12,"end":1.571},{"word":"otot","start":1.571,"end":1.778},{"word":"kena","start":1.778,"end":2.007},{"word":"robekan","start":2.007,"end":2.34},{"word":"kecil","start":2.34,"end":2.562},{"word":"pas","start":2.562,"end":2.747},{"word":"kamu","start":2.747,"end":2.91},{"word":"olahraga.","start":2.91,"end":3.68}],
   },
   "p2": {
     file: "vo/pegal-olahraga/p2.wav",
-    duration: 4.37,
-    words: [{"word":"kedua,","start":0.12,"end":0.428},{"word":"tubuh","start":0.428,"end":0.828},{"word":"memperbaiki","start":0.828,"end":1.66},{"word":"robekan","start":1.66,"end":2.199},{"word":"itu,","start":2.199,"end":2.561},{"word":"dan","start":2.561,"end":2.653},{"word":"prosesnya","start":2.653,"end":3.184},{"word":"bikin","start":3.184,"end":3.485},{"word":"bengkak","start":3.485,"end":3.824},{"word":"kecil.","start":3.824,"end":4.37}],
+    duration: 4.38,
+    words: [{"word":"kedua,","start":0.12,"end":0.508},{"word":"tubuh","start":0.508,"end":1.036},{"word":"memperbaiki","start":1.036,"end":1.828},{"word":"robekan","start":1.828,"end":2.402},{"word":"itu,","start":2.402,"end":2.775},{"word":"dan","start":2.775,"end":2.821},{"word":"prosesnya","start":2.821,"end":3.248},{"word":"bikin","start":3.248,"end":3.481},{"word":"bengkak","start":3.481,"end":3.838},{"word":"kecil.","start":3.838,"end":4.38}],
+  },
+  "q2": {
+    file: "vo/pegal-olahraga/q2.wav",
+    duration: 1.54,
+    words: [{"word":"kok","start":0.12,"end":0.287},{"word":"nunggu","start":0.287,"end":0.534},{"word":"dua","start":0.534,"end":0.781},{"word":"hari","start":0.781,"end":1.017},{"word":"dulu?","start":1.017,"end":1.54}],
   },
   "p3": {
     file: "vo/pegal-olahraga/p3.wav",
     duration: 4.26,
-    words: [{"word":"ketiga,","start":0.12,"end":0.675},{"word":"bengkaknya","start":0.675,"end":1.231},{"word":"puncak","start":1.231,"end":1.609},{"word":"sehari","start":1.609,"end":1.89},{"word":"dua","start":1.89,"end":2.171},{"word":"hari","start":2.171,"end":2.423},{"word":"kemudian,","start":2.423,"end":2.919},{"word":"makanya","start":2.919,"end":3.364},{"word":"baru","start":3.364,"end":3.623},{"word":"pegal.","start":3.623,"end":4.26}],
+    words: [{"word":"ketiga,","start":0.12,"end":0.608},{"word":"bengkaknya","start":0.608,"end":1.238},{"word":"puncak","start":1.238,"end":1.666},{"word":"sehari","start":1.666,"end":1.91},{"word":"dua","start":1.91,"end":2.154},{"word":"hari","start":2.154,"end":2.401},{"word":"kemudian,","start":2.401,"end":2.897},{"word":"makanya","start":2.897,"end":3.332},{"word":"baru","start":3.332,"end":3.58},{"word":"pegal.","start":3.58,"end":4.26}],
+  },
+  "q3": {
+    file: "vo/pegal-olahraga/q3.wav",
+    duration: 1.92,
+    words: [{"word":"terus","start":0.12,"end":0.397},{"word":"berhenti","start":0.397,"end":0.939},{"word":"olahraga","start":0.939,"end":1.476},{"word":"aja?","start":1.476,"end":1.92}],
   },
   "tips": {
     file: "vo/pegal-olahraga/tips.wav",
     duration: 3.69,
-    words: [{"word":"tipsnya,","start":0.12,"end":0.846},{"word":"tetap","start":0.846,"end":1.028},{"word":"gerak","start":1.028,"end":1.573},{"word":"ringan,","start":1.573,"end":2.037},{"word":"dan","start":2.037,"end":2.309},{"word":"naikin","start":2.309,"end":2.854},{"word":"latihan","start":2.854,"end":3.272},{"word":"pelan-pelan.","start":3.272,"end":3.69}],
+    words: [{"word":"tipsnya,","start":0.12,"end":0.745},{"word":"tetap","start":0.745,"end":1.187},{"word":"gerak","start":1.187,"end":1.603},{"word":"ringan,","start":1.603,"end":2.124},{"word":"dan","start":2.124,"end":2.384},{"word":"naikin","start":2.384,"end":2.891},{"word":"latihan","start":2.891,"end":3.291},{"word":"pelan-pelan.","start":3.291,"end":3.69}],
   },
   "komen": {
     file: "vo/pegal-olahraga/komen.wav",
     duration: 4.31,
-    words: [{"word":"kamu","start":0.12,"end":0.437},{"word":"tim","start":0.437,"end":0.853},{"word":"rajin","start":0.853,"end":1.08},{"word":"olahraga,","start":1.08,"end":1.714},{"word":"atau","start":1.714,"end":2.07},{"word":"tim","start":2.07,"end":2.281},{"word":"rebahan?","start":2.281,"end":3.15},{"word":"tulis","start":3.15,"end":3.498},{"word":"di","start":3.498,"end":3.619},{"word":"komen.","start":3.619,"end":4.31}],
+    words: [{"word":"kamu","start":0.12,"end":0.2},{"word":"tim","start":0.2,"end":0.679},{"word":"rajin","start":0.679,"end":0.838},{"word":"olahraga,","start":0.838,"end":1.477},{"word":"atau","start":1.477,"end":1.804},{"word":"tim","start":1.804,"end":2.043},{"word":"rebahan?","start":2.043,"end":3.152},{"word":"tulis","start":3.152,"end":3.4},{"word":"di","start":3.4,"end":3.599},{"word":"komen.","start":3.599,"end":4.31}],
   },
 };

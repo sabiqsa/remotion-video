@@ -2,6 +2,7 @@
 // panel kiri: kurva frekuensi + pita 2–4 kHz "paling peka" (p1), 👂 → 📢 diperkeras (p2), 🧠 amigdala ON + 🚨
 // (p3); tips: 3 kartu (🙉 tutup, 🏃 jauhin, 🚫 jangan dicoba); komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -120,7 +121,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="10,14,24" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       {[BEATS.scratch1, BEATS.scratch2].map((at, i) => (
         <PopWord key={i} at={at + 0.1} until={at + 0.95} pos={{ x: b.x + 40 + i * 30, y: b.y - 200 - i * 40 }} text="KRIIIT" size={84} color={RED} rot={-8 + wobble(t, at + 0.1, 6, 0.8, 60)} />
       ))}
@@ -144,7 +145,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

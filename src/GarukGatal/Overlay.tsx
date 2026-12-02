@@ -2,6 +2,7 @@
 // kecil → 😌 gatal hilang (p1), 🧠 → 💊 serotonin + meter sakit turun (p2), serotonin → 🔥 saraf gatal → 🔁 (p3);
 // tips: 3 kartu (🧊 kompres, 👋 tepuk, 🚫 garuk); komen: tim + VS.
 
+import { ASK_SNAP } from "../brand/short/askers";
 import React from "react";
 import { pr, wobble } from "../brand/short/anim";
 import {
@@ -102,7 +103,7 @@ export const Overlay: React.FC = () => {
     <>
       <Scrim tint="8,20,12" />
       <Vignette />
-      <DracinLayer dracin={DRACIN} hookEnd={S("p1")} komen={{ start: S("komen"), end: END("komen") }} />
+      <DracinLayer dracin={DRACIN} hookEnd={S("q1")} komen={{ start: S("komen"), end: END("komen") }} />
       <ItchMarks />
       {srek.map((at, i) => (
         <PopWord key={i} at={at} until={at + 0.4} pos={{ x: a.x + (i % 2 ? 240 : -240), y: a.y - 160 - i * 40 }} text="srek" size={60} color="#ffffff" rot={i % 2 ? 10 : -10} />
@@ -126,7 +127,7 @@ export const Overlay: React.FC = () => {
         ]}
         vsAt={DRACIN.vs}
       />
-      <WhipCuts scenes={SCENES} />
+      <WhipCuts scenes={SCENES} snap={ASK_SNAP} />
     </>
   );
 };

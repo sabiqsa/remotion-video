@@ -12,12 +12,14 @@ import type { FaceState } from "../brand/cartoonBody";
 import { BoneOverride, Character3D } from "../brand/Character3D";
 import type { ReachSpec } from "../brand/reachIK";
 import { hold, pr, punch, strokes } from "../brand/short/anim";
+import { askRig, AskSpec, makeAsk } from "../brand/short/askers";
 import { FOV, makeCameraRig, P } from "../brand/short/camera";
 import { PALETTES, SetLights, SetRoom } from "../brand/short/sets";
 import type { Wardrobe } from "../brand/wardrobe";
 import { EASE } from "../lib/motion";
 import { BEATS, PUNCHES, SHAKES } from "./beats";
-import { END, S, SCENES } from "./script";
+import { ASK_LINES, END, S, SCENES, SCRIPT } from "./script";
+import { VO } from "./vo.generated";
 
 const PAL = PALETTES.warm;
 const WARDROBE: Wardrobe = { hair: "bowl", outfit: "jacket", accessories: [] };
@@ -25,14 +27,25 @@ const COLORS = { shirt: "#ffd84d", hair: "#b5523b", pants: "#2f3a4b" };
 /** sudut kaki meja yang ditendang */
 export const TABLE_CORNER: [number, number, number] = [-0.3, 0.12, 1.15];
 
-export const { Camera, faceScreen, toScreen } = makeCameraRig({
+/** penanya: A di kiri (menghadap kanan), B di kanan (menghadap kiri) */
+const ASK_SPEC: AskSpec = {
+  a: { x: -2.05, z: 0.4, rot: 0.6, wardrobe: {"hair": "curly", "outfit": "tee", "accessories": []}, colors: {"shirt": "#7ef0c8", "hair": "#6b3f22", "pants": "#2f3a4b"} },
+  b: { x: 2.05, z: 0.5, rot: -0.6, wardrobe: {"hair": "spiky", "outfit": "jacket", "accessories": ["sunglasses"]}, colors: {"shirt": "#3e7bfa", "hair": "#1b1b22", "pants": "#2f3a4b"} },
+  lines: ASK_LINES,
+};
+
+const RIG = makeCameraRig(askRig(ASK_SPEC, {
   scenes: SCENES,
   shakes: SHAKES,
   punches: PUNCHES,
   closeUp: false,
   // hook: seluruh badan (berdiri) terlihat, termasuk kaki & meja
   poses: { hook: P(-0.15, 2.0, 8.4, 1.45, -0.15), tips: P(0.05, 1.95, 5.6, 1.25, 0.05) },
-});
+}));
+export const { Camera, toScreen } = RIG;
+export const ASK = makeAsk({ script: SCRIPT, vo: VO, spec: ASK_SPEC, toScreen, baseFace: (t) => headScreen(t), votes: [BEATS.teamA, BEATS.teamB] });
+/** wajah yang disorot: si biru, atau penanya di gilirannya */
+export const faceScreen = ASK.faceScreen;
 const STAND_FACE: [number, number, number] = [0, 3.15, 0.85];
 const SIT_FACE: [number, number, number] = [0.12, 2.32, 0.42];
 export const headScreen = (t: number) => toScreen(t, t < S("p1") ? STAND_FACE : SIT_FACE);
@@ -117,7 +130,7 @@ const SiBiru: React.FC<{ t: number; onPosed: Posed }> = ({ t, onPosed }) => {
   return (
     <Character3D
       look="cartoon"
-      face={faceAt(t)}
+      face={ASK.speak(faceAt(t), t)}
       wardrobe={WARDROBE}
       colors={COLORS}
       t={t}
@@ -203,6 +216,7 @@ export const Scene3D: React.FC<{ width: number; height: number }> = ({ width, he
         <CoffeeTable t={t} />
       </SetRoom>
       <SiBiru t={t} onPosed={onPosed} />
+      <ASK.Askers t={t} />
       <ToeGlow t={t} groupRef={glowRef} />
     </ThreeCanvas>
   );
