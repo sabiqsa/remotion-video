@@ -6,7 +6,7 @@
 //   node scripts/voicebox_voiceover.mjs scripts/voiceover/<video>.json [--lang en] [--seed 42] [--only hook,p1]
 //
 // Profil diambil dari VOICEBOX_PROFILE_ID di .env (default: profil "day.one.eight narator").
-// Klip boleh berupa objek { text, voice?, pitch? } untuk tokoh lain (mis. penanya gaya dracin):
+// Klip boleh berupa objek { text, say?, voice?, pitch? } untuk tokoh lain (mis. penanya gaya dracin):
 // `voice` = nama profil Voicebox, `pitch` = faktor nada (1.2 lebih tinggi, 0.85 lebih berat; durasi tetap).
 // Semua lokal — tidak ada yang dikirim ke internet.
 
@@ -121,7 +121,8 @@ const ids = Object.keys(config.clips).filter((id) => !ONLY?.length || ONLY.inclu
 console.log(`• Voicebox ${BASE}, profil ${profileId}, bahasa ${LANG}, seed ${SEED}`);
 for (const id of ids) {
   const clip = typeof config.clips[id] === "string" ? { text: config.clips[id] } : config.clips[id];
-  const text = clip.text;
+  // `say` = ejaan khusus untuk TTS (mis. "pilék", "sup") bila pelafalan `text` kurang jelas; `text` tetap dipakai matcher & subtitle
+  const text = clip.say ?? clip.text;
   const clipProfile = clip.voice ? profileByName(clip.voice) : profileId;
   const t0 = Date.now();
   // Qwen3-TTS sering berhenti 1 token terlalu cepat → suku kata terakhir terpotong. Pad " .."
@@ -136,11 +137,21 @@ for (const id of ids) {
     const pad = PAD ? pads[attempt % pads.length] : "";
     const g = await (await api("/generate", { profile_id: clipProfile, text: text + pad, language: LANG, seed })).json();
     st = g;
-    for (let i = 0; i < 600 && !["completed", "failed", "error"].includes(st.status); i++) {
+    // Qwen3 kadang "kebablasan" (tidak berhenti) di teks pendek → antrean tertahan berjam-jam.
+    // Batasi waktu per generate; lewat batas → batalkan lewat API lalu coba seed berikutnya.
+    const limit = Math.max(60, 20 + text.length * 1.2);
+    let i = 0;
+    for (; i < limit && !["completed", "failed", "error", "cancelled"].includes(st.status); i++) {
       await new Promise((r) => setTimeout(r, 1000));
       st = await (await api(`/history/${g.id}`)).json();
     }
-    if (st.status !== "completed") throw new Error(`${id}: ${st.status} ${st.error ?? ""}`);
+    if (st.status !== "completed") {
+      if (i >= limit) await api(`/generate/${g.id}/cancel`, {}).catch(() => {});
+      console.log(`  ${id}: ${i >= limit ? `macet > ${Math.round(limit)} dtk, dibatalkan` : st.status} (seed ${seed}), coba ulang`);
+      if (attempt === 5) throw new Error(`${id}: gagal 6× (${st.status} ${st.error ?? ""})`);
+      chk = { cut: true, tailMs: 0 };
+      continue;
+    }
     audio = Buffer.from(await (await api(`/history/${g.id}/export-audio`)).arrayBuffer());
     chk = isCut(readWav(audio));
     if (!chk.cut) break;

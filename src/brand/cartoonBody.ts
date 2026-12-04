@@ -143,7 +143,7 @@ const buildHead = (c: CartoonColors, w: Wardrobe) => {
 
   add(new THREE.SphereGeometry(0.46 * K, 40, 32), skin, [0, 0, 0]);
   buildHair(add, K, w.hair ?? "bowl", c.hair);
-  buildHeadAccessories(add, K, (w.accessories ?? []).filter((a) => a !== "stethoscope"));
+  buildHeadAccessories(add, K, (w.accessories ?? []).filter((a) => a !== "stethoscope" && a !== "pearls"));
   for (const s of [-1, 1]) {
     add(new THREE.SphereGeometry(0.1 * K, 16, 12), skin, [s * 0.45, 0, 0], [0.5, 1, 0.8]);
   }
@@ -472,6 +472,21 @@ const buildStethoscope = (P: Pos, attach: Attach) => {
   attach("spine_03", disk);
 };
 
+/** kalung mutiara: untaian butir putih mengkilap melingkari leher, menjuntai sedikit di dada */
+const buildPearls = (P: Pos, attach: Attach) => {
+  const pearl = mat("#fbf6ec", { roughness: 0.15, metalness: 0.1 });
+  const neck = P("neck_01");
+  const n = 22;
+  for (let i = 0; i < n; i++) {
+    // busur depan-samping (belakang leher tertutup kepala), turun di tengah depan
+    const a = -Math.PI * 0.85 + (i / (n - 1)) * Math.PI * 1.7;
+    const dip = Math.cos(a / 1.7) * 0.05;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.019, 12, 10), pearl);
+    m.position.copy(neck.clone().add(v3(Math.sin(a) * 0.115, -0.02 - dip, Math.cos(a) * 0.1 + 0.01)));
+    attach("spine_03", m);
+  }
+};
+
 /**
  * Sembunyikan mesh Mannequin lalu tempel tubuh kartun ke tulangnya.
  * Panggil sekali pada clone yang masih di rest pose (sebelum mixer berjalan).
@@ -518,6 +533,7 @@ export const buildCartoonBody = (
   buildOutfitDetails(outfit, P, attach, shirt, accent);
   if (outfit === "dino") buildDino(P, attach, accent);
   if ((wardrobe.accessories ?? []).includes("stethoscope")) buildStethoscope(P, attach);
+  if ((wardrobe.accessories ?? []).includes("pearls")) buildPearls(P, attach);
   attach("neck_01", capsuleBetween(P("neck_01"), P("Head"), 0.05, skin));
 
   // kepala besar ala chibi

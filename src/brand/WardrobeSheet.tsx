@@ -40,6 +40,9 @@ const ACC_LABEL: Record<Accessory, string> = {
   stethoscope: "stetoskop",
   dino_hood: "tudung dino",
   chef_hat: "topi koki",
+  crown: "mahkota",
+  official_hat: "topi pejabat",
+  pearls: "kalung mutiara",
 };
 
 const OrthoCam: React.FC<{ y: number; zoom: number }> = ({ y, zoom }) => {

@@ -1,0 +1,14 @@
+{
+  "out": "public/vo/drama-bocil-mules",
+  "module": "src/GugupMules/vo.generated.ts",
+  "clips": {
+    "d1": { "text": "ambil ini... dan tinggalkan anakku.", "pitch": 1.32 },
+    "d2": { "text": "aku tidak butuh uangmu...", "pitch": 1.28 },
+    "d3": { "text": "tapi aku butuh toilet.", "pitch": 1.28 },
+    "p1": { "text": "pertama, pas gugup, otak nyalain mode darurat. lawan, atau kabur.", "pitch": 1.12 },
+    "p2": { "text": "kedua, darah dialihkan dari perut ke otot. pencernaan jadi kacau.", "pitch": 1.12 },
+    "p3": { "text": "ketiga, otak dan usus terhubung saraf. jadi pas otak panik, ususmu ikut panik.", "pitch": 1.12 },
+    "tips": { "text": "tipsnya, tarik napas pelan. empat detik masuk, empat detik keluar.", "pitch": 1.12 },
+    "komen": { "text": "kamu tim mules, atau tim keringetan? tulis di komen.", "pitch": 1.12 }
+  }
+}

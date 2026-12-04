@@ -6,9 +6,12 @@
 //   node scripts/voicebox_voiceover.mjs scripts/voiceover/<video>.json [--lang en] [--seed 42] [--only hook,p1]
 //
 // Profil diambil dari VOICEBOX_PROFILE_ID di .env (default: profil "day.one.eight narator").
+// Klip boleh berupa objek { text, say?, voice?, pitch? } untuk tokoh lain (mis. penanya gaya dracin):
+// `voice` = nama profil Voicebox, `pitch` = faktor nada (1.2 lebih tinggi, 0.85 lebih berat; durasi tetap).
 // Semua lokal — tidak ada yang dikirim ke internet.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), "..");
@@ -48,9 +51,15 @@ const api = async (path, body) => {
   return res;
 };
 
+const profiles = await (await api("/profiles")).json();
+const profileByName = (name) => {
+  const p = profiles.find((x) => x.name === name);
+  if (!p) throw new Error(`Profil Voicebox "${name}" tidak ditemukan`);
+  return p.id;
+};
+
 const profileId = await (async () => {
   if (process.env.VOICEBOX_PROFILE_ID) return process.env.VOICEBOX_PROFILE_ID;
-  const profiles = await (await api("/profiles")).json();
   const p = profiles.find((x) => x.name === "day.one.eight narator");
   if (!p) throw new Error('Profil "day.one.eight narator" tidak ditemukan; set VOICEBOX_PROFILE_ID di .env');
   return p.id;
@@ -111,7 +120,10 @@ const isCut = ({ sr, ch, pcm }) => {
 const ids = Object.keys(config.clips).filter((id) => !ONLY?.length || ONLY.includes(id));
 console.log(`• Voicebox ${BASE}, profil ${profileId}, bahasa ${LANG}, seed ${SEED}`);
 for (const id of ids) {
-  const text = config.clips[id];
+  const clip = typeof config.clips[id] === "string" ? { text: config.clips[id] } : config.clips[id];
+  // `say` = ejaan khusus untuk TTS (mis. "pilék", "sup") bila pelafalan `text` kurang jelas; `text` tetap dipakai matcher & subtitle
+  const text = clip.say ?? clip.text;
+  const clipProfile = clip.voice ? profileByName(clip.voice) : profileId;
   const t0 = Date.now();
   // Qwen3-TTS sering berhenti 1 token terlalu cepat → suku kata terakhir terpotong. Pad " .."
   // di akhir teks memberi model ruang meluruh alami (bagian hening dibuang matcher). Bila ekor
@@ -123,13 +135,23 @@ for (const id of ids) {
   for (let attempt = 0; attempt < 6; attempt++) {
     const seed = SEED + attempt;
     const pad = PAD ? pads[attempt % pads.length] : "";
-    const g = await (await api("/generate", { profile_id: profileId, text: text + pad, language: LANG, seed })).json();
+    const g = await (await api("/generate", { profile_id: clipProfile, text: text + pad, language: LANG, seed })).json();
     st = g;
-    for (let i = 0; i < 600 && !["completed", "failed", "error"].includes(st.status); i++) {
+    // Qwen3 kadang "kebablasan" (tidak berhenti) di teks pendek → antrean tertahan berjam-jam.
+    // Batasi waktu per generate; lewat batas → batalkan lewat API lalu coba seed berikutnya.
+    const limit = Math.max(60, 20 + text.length * 1.2);
+    let i = 0;
+    for (; i < limit && !["completed", "failed", "error", "cancelled"].includes(st.status); i++) {
       await new Promise((r) => setTimeout(r, 1000));
       st = await (await api(`/history/${g.id}`)).json();
     }
-    if (st.status !== "completed") throw new Error(`${id}: ${st.status} ${st.error ?? ""}`);
+    if (st.status !== "completed") {
+      if (i >= limit) await api(`/generate/${g.id}/cancel`, {}).catch(() => {});
+      console.log(`  ${id}: ${i >= limit ? `macet > ${Math.round(limit)} dtk, dibatalkan` : st.status} (seed ${seed}), coba ulang`);
+      if (attempt === 5) throw new Error(`${id}: gagal 6× (${st.status} ${st.error ?? ""})`);
+      chk = { cut: true, tailMs: 0 };
+      continue;
+    }
     audio = Buffer.from(await (await api(`/history/${g.id}/export-audio`)).arrayBuffer());
     chk = isCut(readWav(audio));
     if (!chk.cut) break;
@@ -137,6 +159,13 @@ for (const id of ids) {
   }
   if (chk.cut) console.log(`  ⚠ ${id}: kata terakhir kemungkinan terpotong, dengar & ganti teks`);
   writeFileSync(join(rawDir, `${id}.wav`), audio);
+  if (clip.pitch && clip.pitch !== 1) {
+    // geser nada tanpa mengubah durasi: asetrate (nada+tempo) lalu atempo balik
+    const { sr: rate } = readWav(audio);
+    const tmp = join(rawDir, `${id}.pitch.wav`);
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", join(rawDir, `${id}.wav`), "-af", `asetrate=${Math.round(rate * clip.pitch)},aresample=${rate},atempo=${(1 / clip.pitch).toFixed(4)}`, "-ac", "1", "-c:a", "pcm_s16le", tmp]);
+    renameSync(tmp, join(rawDir, `${id}.wav`));
+  }
   // perkiraan wajar: ±13 karakter/detik; jauh lebih panjang = kemungkinan ocehan tambahan
   const expect = text.length / 13;
   const warn = st.duration > expect * 1.8 ? "  ⚠ jauh lebih panjang dari perkiraan, cek ocehan" : "";

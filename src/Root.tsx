@@ -1,4 +1,10 @@
 import { DEFAULT_CTA } from "./brand/BrandClosingPixel";
+import { IstanaTubuh } from "./IstanaTubuh";
+import { GugupMules } from "./GugupMules";
+import { TOTAL_SECONDS as GM_TOTAL } from "./GugupMules/script";
+import { PilekHambar } from "./PilekHambar";
+import { TOTAL_SECONDS as PH_TOTAL } from "./PilekHambar/script";
+import { TOTAL_SECONDS as IT_TOTAL } from "./IstanaTubuh/script";
 import { Composition, Folder, Still } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
@@ -42,6 +48,7 @@ import { FPS as PN_FPS, TOTAL_SECONDS as PN_TOTAL } from "./PedasNagih/script";
 import { BersinMatahari } from "./BersinMatahari";
 import { FPS as BM_FPS, TOTAL_SECONDS as BM_TOTAL } from "./BersinMatahari/script";
 import { DES_WEEK_1 } from "./desWeek1";
+import { plainFrames, plainOf } from "./brand/short/plain";
 import { LaguNempel } from "./LaguNempel";
 import { FPS as LN_FPS, TOTAL_SECONDS as LN_TOTAL } from "./LaguNempel/script";
 import { FPS as ML_FPS, TOTAL_SECONDS as ML_TOTAL } from "./MerindingLagu/script";
@@ -307,6 +314,37 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
         />
       </Folder>
+      <Folder name="Special-Week">
+        <Composition
+          id="IstanaTubuh"
+          component={IstanaTubuh}
+          defaultProps={{ cta: DEFAULT_CTA }}
+          durationInFrames={Math.round(IT_TOTAL * 60)}
+          fps={60}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Des-Week-2-2026">
+        <Composition
+          id="GugupMules"
+          component={GugupMules}
+          defaultProps={{ cta: DEFAULT_CTA }}
+          durationInFrames={Math.round(GM_TOTAL * 60)}
+          fps={60}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="PilekHambar"
+          component={PilekHambar}
+          defaultProps={{ cta: DEFAULT_CTA }}
+          durationInFrames={Math.round(PH_TOTAL * 60)}
+          fps={60}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
       <Folder name="Des-Week-1-2026">
         {DES_WEEK_1.map((v) => (
           <Composition
@@ -315,6 +353,20 @@ export const RemotionRoot: React.FC = () => {
             component={v.component}
             defaultProps={{ cta: DEFAULT_CTA }}
             durationInFrames={Math.round(v.total * 60)}
+            fps={60}
+            width={1080}
+            height={1920}
+          />
+        ))}
+      </Folder>
+      <Folder name="Uji-Format-Lama">
+        {DES_WEEK_1.map((v) => (
+          <Composition
+            key={v.id}
+            id={`${v.id}-Polos`}
+            component={plainOf(v.component, v.scenes, v.total)}
+            defaultProps={{ cta: DEFAULT_CTA }}
+            durationInFrames={plainFrames(v.scenes, v.total)}
             fps={60}
             width={1080}
             height={1920}

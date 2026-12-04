@@ -6,6 +6,7 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { EASE } from "../../lib/motion";
 import { BRAND_TAG_CORNER, BrandTag } from "../BrandTag";
 import { DracinLook, DracinPetals, DracinStamp, DracinVs } from "../Dracin";
+import { PlainContext } from "./plain";
 import { FONT, INK, YELLOW } from "../WordText";
 import { pr, wobble } from "./anim";
 import type { Scene } from "./script";
@@ -229,13 +230,16 @@ export const DracinLayer: React.FC<{ dracin: DracinSpec; hookEnd: number; komen:
 }) => {
   const t = useT();
   const cine = React.useContext(CineContext) || asks.length > 0;
+  // versi polos (uji format lama): tanpa letterbox & grade sinematik sama sekali
+  const plain = React.useContext(PlainContext);
   return (
     <>
-      <DracinLook t={t} from={0} to={hookEnd - 0.15} cine={cine} />
-      {asks.map((a, i) => (
-        <DracinLook key={i} t={t} from={a.start} to={a.end - 0.12} cine />
-      ))}
-      <DracinLook t={t} from={komen.start} to={komen.end - 0.15} cine={cine} />
+      {!plain && <DracinLook t={t} from={0} to={hookEnd - 0.15} cine={cine} />}
+      {!plain &&
+        asks.map((a, i) => (
+          <DracinLook key={i} t={t} from={a.start} to={a.end - 0.12} cine />
+        ))}
+      {!plain && <DracinLook t={t} from={komen.start} to={komen.end - 0.15} cine={cine} />}
       <DracinPetals t={t} from={0} />
       <DracinPetals t={t} from={komen.start + 0.1} count={10} />
       {dracin.stamp && (

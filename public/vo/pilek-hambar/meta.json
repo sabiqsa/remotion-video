@@ -1,0 +1,701 @@
+{
+  "d1": {
+    "file": "vo/pilek-hambar/d1.wav",
+    "duration": 2.02,
+    "source": [
+      -0.01,
+      2.01
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "ini",
+        "start": 0.12,
+        "end": 0.273
+      },
+      {
+        "word": "masakan",
+        "start": 0.273,
+        "end": 0.867
+      },
+      {
+        "word": "apa?!",
+        "start": 0.867,
+        "end": 1.289
+      },
+      {
+        "word": "hambar!",
+        "start": 1.289,
+        "end": 2.02
+      }
+    ]
+  },
+  "d2": {
+    "file": "vo/pilek-hambar/d2.wav",
+    "duration": 2.39,
+    "source": [
+      2.97,
+      5.36
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "tapi",
+        "start": 0.12,
+        "end": 0.12
+      },
+      {
+        "word": "bu...",
+        "start": 0.12,
+        "end": 0.634
+      },
+      {
+        "word": "garamnya",
+        "start": 0.634,
+        "end": 1.027
+      },
+      {
+        "word": "udah",
+        "start": 1.027,
+        "end": 1.336
+      },
+      {
+        "word": "segenggam...",
+        "start": 1.336,
+        "end": 2.39
+      }
+    ]
+  },
+  "d3": {
+    "file": "vo/pilek-hambar/d3.wav",
+    "duration": 2.16,
+    "source": [
+      6.57,
+      8.73
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "ibu",
+        "start": 0.12,
+        "end": 0.247
+      },
+      {
+        "word": "lagi",
+        "start": 0.247,
+        "end": 0.506
+      },
+      {
+        "word": "pilek,",
+        "start": 0.506,
+        "end": 0.956
+      },
+      {
+        "word": "hidungnya",
+        "start": 0.956,
+        "end": 1.545
+      },
+      {
+        "word": "mampet.",
+        "start": 1.545,
+        "end": 2.16
+      }
+    ]
+  },
+  "d4": {
+    "file": "vo/pilek-hambar/d4.wav",
+    "duration": 3.63,
+    "source": [
+      9.62,
+      13.25
+    ],
+    "match": 0.71,
+    "words": [
+      {
+        "word": "ibu",
+        "start": 0.12,
+        "end": 0.495
+      },
+      {
+        "word": "nggak",
+        "start": 0.495,
+        "end": 0.87
+      },
+      {
+        "word": "pilek!",
+        "start": 0.87,
+        "end": 1.775
+      },
+      {
+        "word": "lidah",
+        "start": 1.775,
+        "end": 1.937
+      },
+      {
+        "word": "ibu",
+        "start": 1.937,
+        "end": 2.123
+      },
+      {
+        "word": "paling",
+        "start": 2.123,
+        "end": 2.425
+      },
+      {
+        "word": "tajam",
+        "start": 2.425,
+        "end": 2.873
+      },
+      {
+        "word": "se-kompleks!",
+        "start": 2.873,
+        "end": 3.63
+      }
+    ]
+  },
+  "d5": {
+    "file": "vo/pilek-hambar/d5.wav",
+    "duration": 3.98,
+    "source": [
+      14.26,
+      18.24
+    ],
+    "match": 0.97,
+    "words": [
+      {
+        "word": "kalau",
+        "start": 0.12,
+        "end": 1.039
+      },
+      {
+        "word": "gitu,",
+        "start": 1.039,
+        "end": 1.304
+      },
+      {
+        "word": "bu...",
+        "start": 1.304,
+        "end": 1.921
+      },
+      {
+        "word": "coba",
+        "start": 1.921,
+        "end": 2.043
+      },
+      {
+        "word": "tutup",
+        "start": 2.043,
+        "end": 2.366
+      },
+      {
+        "word": "hidung,",
+        "start": 2.366,
+        "end": 2.617
+      },
+      {
+        "word": "terus",
+        "start": 2.617,
+        "end": 2.883
+      },
+      {
+        "word": "makan",
+        "start": 2.883,
+        "end": 3.163
+      },
+      {
+        "word": "permen",
+        "start": 3.163,
+        "end": 3.514
+      },
+      {
+        "word": "ini.",
+        "start": 3.514,
+        "end": 3.98
+      }
+    ]
+  },
+  "d6": {
+    "file": "vo/pilek-hambar/d6.wav",
+    "duration": 1.64,
+    "source": [
+      19.22,
+      20.86
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "kok...",
+        "start": 0.12,
+        "end": 0.314
+      },
+      {
+        "word": "kayak",
+        "start": 0.314,
+        "end": 0.734
+      },
+      {
+        "word": "makan",
+        "start": 0.734,
+        "end": 0.971
+      },
+      {
+        "word": "kertas?",
+        "start": 0.971,
+        "end": 1.64
+      }
+    ]
+  },
+  "d7": {
+    "file": "vo/pilek-hambar/d7.wav",
+    "duration": 4.8,
+    "source": [
+      21.87,
+      26.67
+    ],
+    "match": 0.98,
+    "words": [
+      {
+        "word": "rasa",
+        "start": 0.12,
+        "end": 0.458
+      },
+      {
+        "word": "makanan",
+        "start": 0.458,
+        "end": 1.047
+      },
+      {
+        "word": "itu",
+        "start": 1.047,
+        "end": 1.299
+      },
+      {
+        "word": "sebagian",
+        "start": 1.299,
+        "end": 2.022
+      },
+      {
+        "word": "besar",
+        "start": 2.022,
+        "end": 2.399
+      },
+      {
+        "word": "dari",
+        "start": 2.399,
+        "end": 2.737
+      },
+      {
+        "word": "hidung,",
+        "start": 2.737,
+        "end": 3.28
+      },
+      {
+        "word": "bu.",
+        "start": 3.28,
+        "end": 3.759
+      },
+      {
+        "word": "bukan",
+        "start": 3.759,
+        "end": 4.026
+      },
+      {
+        "word": "cuma",
+        "start": 4.026,
+        "end": 4.301
+      },
+      {
+        "word": "lidah.",
+        "start": 4.301,
+        "end": 4.8
+      }
+    ]
+  },
+  "d8": {
+    "file": "vo/pilek-hambar/d8.wav",
+    "duration": 6.04,
+    "source": [
+      27.64,
+      33.68
+    ],
+    "match": 0.87,
+    "words": [
+      {
+        "word": "lidah",
+        "start": 0.12,
+        "end": 0.345
+      },
+      {
+        "word": "cuma",
+        "start": 0.345,
+        "end": 0.629
+      },
+      {
+        "word": "kenal",
+        "start": 0.629,
+        "end": 0.913
+      },
+      {
+        "word": "lima",
+        "start": 0.913,
+        "end": 1.197
+      },
+      {
+        "word": "rasa.",
+        "start": 1.197,
+        "end": 1.619
+      },
+      {
+        "word": "manis,",
+        "start": 1.619,
+        "end": 2.108
+      },
+      {
+        "word": "asin,",
+        "start": 2.108,
+        "end": 2.529
+      },
+      {
+        "word": "asam,",
+        "start": 2.529,
+        "end": 2.951
+      },
+      {
+        "word": "pahit,",
+        "start": 2.951,
+        "end": 3.431
+      },
+      {
+        "word": "gurih.",
+        "start": 3.431,
+        "end": 4.351
+      },
+      {
+        "word": "sisanya,",
+        "start": 4.351,
+        "end": 4.694
+      },
+      {
+        "word": "kerjaan",
+        "start": 4.694,
+        "end": 5.282
+      },
+      {
+        "word": "hidung.",
+        "start": 5.282,
+        "end": 6.04
+      }
+    ]
+  },
+  "d9": {
+    "file": "vo/pilek-hambar/d9.wav",
+    "duration": 3.52,
+    "source": [
+      34.77,
+      38.29
+    ],
+    "match": 0.81,
+    "words": [
+      {
+        "word": "terus...",
+        "start": 0.12,
+        "end": 0.717
+      },
+      {
+        "word": "kenapa",
+        "start": 0.717,
+        "end": 0.972
+      },
+      {
+        "word": "sop",
+        "start": 0.972,
+        "end": 1.507
+      },
+      {
+        "word": "kamu",
+        "start": 1.507,
+        "end": 1.569
+      },
+      {
+        "word": "tetap",
+        "start": 1.569,
+        "end": 1.91
+      },
+      {
+        "word": "nggak",
+        "start": 1.91,
+        "end": 2.251
+      },
+      {
+        "word": "ada",
+        "start": 2.251,
+        "end": 2.506
+      },
+      {
+        "word": "rasanya?!",
+        "start": 2.506,
+        "end": 3.52
+      }
+    ]
+  },
+  "d10": {
+    "file": "vo/pilek-hambar/d10.wav",
+    "duration": 5.62,
+    "source": [
+      39.31,
+      44.93
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "aroma",
+        "start": 0.12,
+        "end": 0.446
+      },
+      {
+        "word": "makanan",
+        "start": 0.446,
+        "end": 1.074
+      },
+      {
+        "word": "naik",
+        "start": 1.074,
+        "end": 1.217
+      },
+      {
+        "word": "ke",
+        "start": 1.217,
+        "end": 1.36
+      },
+      {
+        "word": "hidung",
+        "start": 1.36,
+        "end": 1.781
+      },
+      {
+        "word": "lewat",
+        "start": 1.781,
+        "end": 2.13
+      },
+      {
+        "word": "belakang",
+        "start": 2.13,
+        "end": 2.687
+      },
+      {
+        "word": "tenggorokan,",
+        "start": 2.687,
+        "end": 3.449
+      },
+      {
+        "word": "bu.",
+        "start": 3.449,
+        "end": 3.783
+      },
+      {
+        "word": "pas",
+        "start": 3.783,
+        "end": 3.958
+      },
+      {
+        "word": "pilek,",
+        "start": 3.958,
+        "end": 4.236
+      },
+      {
+        "word": "jalurnya",
+        "start": 4.236,
+        "end": 4.689
+      },
+      {
+        "word": "ketutup",
+        "start": 4.689,
+        "end": 5.086
+      },
+      {
+        "word": "ingus.",
+        "start": 5.086,
+        "end": 5.62
+      }
+    ]
+  },
+  "d11": {
+    "file": "vo/pilek-hambar/d11.wav",
+    "duration": 3.49,
+    "source": [
+      46.19,
+      49.68
+    ],
+    "match": 0.78,
+    "words": [
+      {
+        "word": "makanya",
+        "start": 0.12,
+        "end": 0.886
+      },
+      {
+        "word": "saya",
+        "start": 0.886,
+        "end": 1.051
+      },
+      {
+        "word": "bikinin",
+        "start": 1.051,
+        "end": 1.319
+      },
+      {
+        "word": "sop",
+        "start": 1.319,
+        "end": 1.586
+      },
+      {
+        "word": "jahe",
+        "start": 1.586,
+        "end": 1.883
+      },
+      {
+        "word": "hangat.",
+        "start": 1.883,
+        "end": 2.438
+      },
+      {
+        "word": "wanginya",
+        "start": 2.438,
+        "end": 3.013
+      },
+      {
+        "word": "kuat.",
+        "start": 3.013,
+        "end": 3.49
+      }
+    ]
+  },
+  "d12": {
+    "file": "vo/pilek-hambar/d12.wav",
+    "duration": 0.85,
+    "source": [
+      50.96,
+      51.81
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "enak!",
+        "start": 0.12,
+        "end": 0.85
+      }
+    ]
+  },
+  "d13": {
+    "file": "vo/pilek-hambar/d13.wav",
+    "duration": 1.98,
+    "source": [
+      52.92,
+      54.9
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "tapi",
+        "start": 0.12,
+        "end": 0.12
+      },
+      {
+        "word": "yang",
+        "start": 0.12,
+        "end": 0.661
+      },
+      {
+        "word": "tadi",
+        "start": 0.661,
+        "end": 0.762
+      },
+      {
+        "word": "tetap",
+        "start": 0.762,
+        "end": 1.169
+      },
+      {
+        "word": "keasinan.",
+        "start": 1.169,
+        "end": 1.98
+      }
+    ]
+  },
+  "d14": {
+    "file": "vo/pilek-hambar/d14.wav",
+    "duration": 4.54,
+    "source": [
+      56.6,
+      61.14
+    ],
+    "match": 1,
+    "words": [
+      {
+        "word": "pas",
+        "start": 0.12,
+        "end": 0.366
+      },
+      {
+        "word": "pilek,",
+        "start": 0.366,
+        "end": 1.007
+      },
+      {
+        "word": "kamu",
+        "start": 1.007,
+        "end": 1.076
+      },
+      {
+        "word": "tim",
+        "start": 1.076,
+        "end": 1.283
+      },
+      {
+        "word": "nambah",
+        "start": 1.283,
+        "end": 1.698
+      },
+      {
+        "word": "sambel,",
+        "start": 1.698,
+        "end": 2.122
+      },
+      {
+        "word": "atau",
+        "start": 2.122,
+        "end": 2.407
+      },
+      {
+        "word": "tim",
+        "start": 2.407,
+        "end": 2.615
+      },
+      {
+        "word": "nambah",
+        "start": 2.615,
+        "end": 3.068
+      },
+      {
+        "word": "kecap?",
+        "start": 3.068,
+        "end": 3.393
+      },
+      {
+        "word": "tulis",
+        "start": 3.393,
+        "end": 3.719
+      },
+      {
+        "word": "di",
+        "start": 3.719,
+        "end": 3.847
+      },
+      {
+        "word": "komen.",
+        "start": 3.847,
+        "end": 4.54
+      }
+    ]
+  }
+}

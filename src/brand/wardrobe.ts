@@ -16,7 +16,10 @@ export type Accessory =
   | "headphones"
   | "stethoscope"
   | "dino_hood"
-  | "chef_hat";
+  | "chef_hat"
+  | "crown"
+  | "official_hat"
+  | "pearls";
 
 export type Wardrobe = {
   hair?: HairStyle;
@@ -36,6 +39,9 @@ export const ACCESSORIES: Accessory[] = [
   "stethoscope",
   "dino_hood",
   "chef_hat",
+  "crown",
+  "official_hat",
+  "pearls",
 ];
 
 /** Warna baju bawaan tiap outfit (bisa ditimpa lewat `colors.shirt`). */
@@ -221,6 +227,26 @@ export const buildHeadAccessories = (add: Add, K: number, list: Accessory[]) => 
       for (const s of [-1, 1]) {
         add(new THREE.TorusGeometry(0.08 * K, 0.008 * K, 6, 16), mat("#ffffff"), [s * 0.42, -0.06, 0.08], [1, 1, 1], [0, Math.PI / 2, 0]);
       }
+    }
+    if (a === "crown") {
+      // mahkota kaisar: cincin emas + 5 gerigi runcing berujung mutiara merah, duduk di ubun-ubun
+      const gold = mat("#f5c542", { roughness: 0.3, metalness: 0.6 });
+      add(new THREE.CylinderGeometry(0.3 * K, 0.33 * K, 0.14 * K, 32, 1, true), mat("#f5c542", { roughness: 0.3, metalness: 0.6, side: THREE.DoubleSide }), [0, 0.5, -0.04], [1, 1, 1], [-0.12, 0, 0]);
+      for (let i = 0; i < 5; i++) {
+        const ang = (i / 5) * Math.PI * 2;
+        add(new THREE.ConeGeometry(0.07 * K, 0.2 * K, 12), gold, [Math.sin(ang) * 0.3, 0.63, Math.cos(ang) * 0.3 - 0.05]);
+        add(new THREE.SphereGeometry(0.035 * K, 12, 10), mat("#c8102e", { roughness: 0.2 }), [Math.sin(ang) * 0.3, 0.74, Math.cos(ang) * 0.3 - 0.05]);
+      }
+    }
+    if (a === "official_hat") {
+      // topi pejabat/kasim: kopiah hitam tinggi + dua "sayap" pipih ke samping
+      const b = mat("#1b1b22", { roughness: 0.5, side: THREE.DoubleSide });
+      add(new THREE.SphereGeometry(0.5 * K, 36, 18, 0, Math.PI * 2, 0, Math.PI * 0.42), b, [0, 0.04, -0.02], [1, 1, 1], [-0.2, 0, 0]);
+      add(new THREE.CylinderGeometry(0.22 * K, 0.26 * K, 0.3 * K, 24), b, [0, 0.55, -0.12]);
+      for (const s of [-1, 1]) {
+        add(new THREE.BoxGeometry(0.42 * K, 0.1 * K, 0.02 * K), b, [s * 0.42, 0.55, -0.2], [1, 1, 1], [0, 0, s * 0.12]);
+      }
+      add(new THREE.BoxGeometry(0.5 * K, 0.05 * K, 0.02 * K), mat("#f5c542", { roughness: 0.3, metalness: 0.5 }), [0, 0.42, 0.28], [1, 1, 1], [-0.3, 0, 0]);
     }
     if (a === "headphones") {
       const band = mat("#26282e", { roughness: 0.4 });

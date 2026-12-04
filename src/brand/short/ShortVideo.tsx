@@ -27,6 +27,7 @@ import { VO_LEAD, VoClip } from "../voiceover";
 import { WordText } from "../WordText";
 import type { AskKit } from "./askers";
 import { CineContext, DracinSpec } from "./overlay";
+import { PlainContext } from "./plain";
 import type { ShortScript } from "./script";
 
 /** Gain global efek suara (menjaga true peak ≤ −1.5 dBTP). */
@@ -135,7 +136,8 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
   const inAsk = ask ? ask.ranges.some((r) => t >= r.start && t < r.end) : false;
   const slow = ask && dracin.stamp ? slowmoAt(t, dracin.stamp.at) : { t, k: 0 };
   // grade sinematik di scene 3D (hook, penanya, komen): kontras & saturasi naik; saat slow-mo agak pudar + kontras
-  const cineK = !ask
+  const plain = React.useContext(PlainContext);
+  const cineK = !ask || plain
     ? 0
     : t < sceneById("hook").start + sceneById("hook").duration ||
         inAsk ||
@@ -165,7 +167,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
   };
 
   return (
-    <CineContext.Provider value={!!ask}>
+    <CineContext.Provider value={!!ask && !plain}>
       <AbsoluteFill style={{ background }}>
         <Sequence
           durationInFrames={sec(CONTENT_SECONDS, fps)}

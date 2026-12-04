@@ -1,0 +1,20 @@
+{
+  "out": "public/vo/pilek-hambar",
+  "module": "src/PilekHambar/vo.generated.ts",
+  "clips": {
+    "d1": {"text": "ini masakan apa?! hambar!", "pitch": 1.08},
+    "d2": {"text": "tapi bu... garamnya udah segenggam...", "pitch": 1.15},
+    "d3": {"text": "ibu lagi pilek, hidungnya mampet.", "pitch": 1.15, "say": "ibu lagi pilék, hidungnya mampet."},
+    "d4": {"text": "ibu nggak pilek! lidah ibu paling tajam se-kompleks!", "pitch": 1.08, "say": "ibu nggak pilék! lidah ibu paling tajam se-kompleks!"},
+    "d5": {"text": "kalau gitu, bu... coba tutup hidung, terus makan permen ini.", "pitch": 1.15},
+    "d6": {"text": "kok... kayak makan kertas?", "pitch": 1.08},
+    "d7": {"text": "rasa makanan itu sebagian besar dari hidung, bu. bukan cuma lidah.", "pitch": 1.15},
+    "d8": {"text": "lidah cuma kenal lima rasa. manis, asin, asam, pahit, gurih. sisanya, kerjaan hidung.", "pitch": 1.15},
+    "d9": {"text": "terus... kenapa sop kamu tetap nggak ada rasanya?!", "pitch": 1.08},
+    "d10": {"text": "aroma makanan naik ke hidung lewat belakang tenggorokan, bu. pas pilek, jalurnya ketutup ingus.", "pitch": 1.15},
+    "d11": {"text": "makanya saya bikinin sop jahe hangat. wanginya kuat.", "pitch": 1.15, "say": "makanya saya bikinin sup jahe hangat. wanginya kuat."},
+    "d12": {"text": "enak!", "pitch": 1.08, "say": "enaaak!"},
+    "d13": {"text": "tapi yang tadi tetap keasinan.", "pitch": 1.08, "say": "tapi yang tadi tetap ke-asinan."},
+    "d14": {"text": "pas pilek, kamu tim nambah sambel, atau tim nambah kecap? tulis di komen.", "pitch": 1.15, "say": "pas pilék, kamu tim nambah sambel, atau tim nambah kecap? tulis di komen."}
+  }
+}
